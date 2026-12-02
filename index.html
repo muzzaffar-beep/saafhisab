@@ -108,8 +108,12 @@ main{padding:20px 0 40px}
 .b-grey{background:var(--grey-soft);color:#475569}
 
 /* quick entry */
-.qe{display:grid;grid-template-columns:1.2fr 2fr 1fr 1fr 1fr auto;gap:10px;align-items:end}
-@media(max-width:1000px){.qe{grid-template-columns:1fr 1fr}.qe .span2{grid-column:span 2}.qe button{grid-column:span 2}}
+.qe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px;align-items:end}
+.qe .qe-wide{grid-column:span 2}
+.qe button[type=submit]{height:38px;align-self:end}
+.qe .fld>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:800px){.qe{grid-template-columns:repeat(2,minmax(0,1fr))}.qe button[type=submit]{grid-column:span 2}}
+@media(max-width:420px){.qe{grid-template-columns:minmax(0,1fr)}.qe .qe-wide,.qe button[type=submit]{grid-column:span 1}}
 
 /* accounts */
 .acc{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line2);gap:10px}
@@ -146,7 +150,7 @@ td.act{text-align:right;white-space:nowrap}
 .fc td,.fc th{padding:9px 8px}
 .fc tr.warn td{background:#FFF5F5}
 .assume{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
-.assume input{width:70px;display:inline-block;padding:4px 6px;margin:0 4px}
+.assume input{width:58px;display:inline-block;padding:4px 6px;margin:0 4px}
 
 /* import */
 .imp-actions{display:flex;flex-wrap:wrap;gap:8px}
@@ -194,7 +198,10 @@ footer{padding:10px 0 40px}
 
 /* print */
 .print-only{display:none}
+.show-sm{display:none}
+@media(max-width:560px){.hide-sm{display:none}.show-sm{display:block}td.act .btn-sm{padding:5px 7px}#rvBody td.act{white-space:normal;text-align:center}#rvBody td.act .lnk{display:block;margin:4px auto 0}td,th{padding:8px 5px}.fc th,.fc td{padding:8px 5px;font-size:11.5px}.fc th{white-space:normal}td.desc{max-width:none;white-space:normal;word-break:break-word}.map-grid{grid-template-columns:1fr}}
 @media print{
+  .print-only[style]{display:inline!important}
   .no-print{display:none!important}
   .print-only{display:block}
   body{background:#fff;font-size:12px}
@@ -215,7 +222,7 @@ footer{padding:10px 0 40px}
       <div><b>SaafHisab</b><small data-i18n="tagline">Har rupay ka saaf hisab</small></div>
     </div>
     <div class="tools">
-      <select id="bookSel" title="Business book" style="width:auto;max-width:220px"></select>
+      <select id="bookSel" title="Business book" style="width:auto;max-width:280px"></select>
       <button class="btn" id="langBtn" type="button">Roman Urdu</button>
       <details class="menu">
         <summary class="btn" data-i18n="more">More ▾</summary>
@@ -315,15 +322,11 @@ footer{padding:10px 0 40px}
           <option value="transfer" data-i18n="o_tr">Transfer (e.g. galla → bank)</option>
         </select>
       </label>
-      <div class="span2" style="display:flex;gap:8px;min-width:0">
-        <label class="fld hidden" id="qeRecvWrap" style="flex:1;min-width:0"><span data-i18n="f_which">Which udhaar?</span><select id="qeRecv"></select></label>
-        <label class="fld" style="flex:1;min-width:0"><span data-i18n="f_desc">Party / description</span><input id="qeDesc" type="text" maxlength="120" placeholder="e.g. Bolton stock, K-Electric bill, Ali Traders"></label>
-      </div>
+      <label class="fld qe-wide hidden" id="qeRecvWrap"><span data-i18n="f_which">Which udhaar?</span><select id="qeRecv"></select></label>
+      <label class="fld qe-wide" id="qeDescWrap"><span data-i18n="f_desc">Party / description</span><input id="qeDesc" type="text" maxlength="120" placeholder="e.g. Bolton stock, K-Electric bill, Ali Traders"></label>
       <label class="fld"><span data-i18n="f_amt">Amount (PKR)</span><input id="qeAmt" type="number" min="0" step="any" inputmode="decimal" required></label>
-      <div style="display:flex;gap:8px;min-width:0">
-        <label class="fld" id="qeAccWrap" style="flex:1;min-width:0"><span id="qeAccLbl" data-i18n="f_acc">Account</span><select id="qeAcc"></select></label>
-        <label class="fld hidden" id="qeToWrap" style="flex:1;min-width:0"><span data-i18n="f_to">To</span><select id="qeTo"></select></label>
-      </div>
+      <label class="fld" id="qeAccWrap"><span id="qeAccLbl">Account</span><select id="qeAcc"></select></label>
+      <label class="fld hidden" id="qeToWrap"><span data-i18n="f_to">To account</span><select id="qeTo"></select></label>
       <label class="fld"><span data-i18n="f_date">Date</span><input id="qeDate" type="date"></label>
       <button class="btn btn-primary" type="submit" data-i18n="add">+ Add</button>
     </form>
@@ -365,7 +368,7 @@ footer{padding:10px 0 40px}
     <div class="sumline" id="rvSum"></div>
     <div class="tabs no-print" id="rvTabs"></div>
     <div class="tbl-wrap"><table>
-      <thead><tr><th data-i18n="t_ref">Tracking / party</th><th data-i18n="t_src">Source</th><th data-i18n="t_date">Date</th><th class="num" data-i18n="t_net">Net due</th><th class="num" data-i18n="t_recd">Received</th><th class="num" data-i18n="t_out">Outstanding</th><th data-i18n="t_status">Status</th><th class="act"></th></tr></thead>
+      <thead><tr><th data-i18n="t_ref">Tracking / party</th><th class="hide-sm" data-i18n="t_src">Source</th><th class="hide-sm" data-i18n="t_date">Date</th><th class="num hide-sm" data-i18n="t_net">Net due</th><th class="num hide-sm" data-i18n="t_recd">Received</th><th class="num" data-i18n="t_out">Outstanding</th><th class="hide-sm" data-i18n="t_status">Status</th><th class="act"></th></tr></thead>
       <tbody id="rvBody"></tbody>
     </table></div>
   </section>
@@ -381,7 +384,7 @@ footer{padding:10px 0 40px}
       <select id="lgCat"></select>
     </div>
     <div class="tbl-wrap"><table>
-      <thead><tr><th data-i18n="t_date">Date</th><th data-i18n="t_desc">Description</th><th data-i18n="t_acc">Account</th><th data-i18n="t_cat">Category</th><th class="num" data-i18n="t_amt">Amount</th><th class="num" data-i18n="t_bal">Balance</th><th class="act"></th></tr></thead>
+      <thead><tr><th class="hide-sm" data-i18n="t_date">Date</th><th data-i18n="t_desc">Description</th><th class="hide-sm" data-i18n="t_acc">Account</th><th class="hide-sm" data-i18n="t_cat">Category</th><th class="num" data-i18n="t_amt">Amount</th><th class="num hide-sm" data-i18n="t_bal">Balance</th><th class="act"></th></tr></thead>
       <tbody id="lgBody"></tbody>
     </table></div>
     <div class="more no-print" id="lgMore"></div>
@@ -529,8 +532,8 @@ const I18N = {
     book_name: 'Karobar ka naam', period: 'Muddat', p_all: 'Shuru se ab tak', p_m0: 'Is mahine', p_m1: 'Pichle mahine', p_d90: 'Pichle 90 din', p_y0: 'Is saal',
     k1: 'Kul cash — galla + bank (aaj)', k2: 'Karobar ka cash flow', k3: 'Phansa hua paisa (COD + udhaar)', k4: 'Cash kitne mahine chalega',
     qe_title: 'Nayi entry', qe_sub: 'Sale, maal, kharcha, udhaar, maalik ka paisa ya galla se bank transfer.',
-    f_type: 'Qisam', f_which: 'Kaunsa udhaar?', f_desc: 'Party / tafseel', f_amt: 'Raqam (PKR)', f_acc: 'Account', f_to: 'Kis account mein', f_date: 'Tareekh', add: '+ Shamil karein',
-    o_sale: 'Sale ka paisa aaya (+)', o_stock: 'Maal / supplier ko payment (−)', o_exp: 'Kharcha (−)', o_ugive: 'Udhaar diya (wasool karna hai)', o_ugive2: '', o_uget: 'Udhaar wasool hua (+)',
+    f_type: 'Qisam', f_which: 'Kaunsa udhaar?', f_desc: 'Party / tafseel', f_amt: 'Raqam (PKR)', f_acc: 'Account', f_to: 'Kis account mein', f_from: 'Kis account se', f_date: 'Tareekh', add: '+ Shamil karein',
+    o_sale: 'Sale ka paisa aaya (+)', o_stock: 'Maal / supplier ko payment (−)', o_exp: 'Kharcha (−)', o_ugive: 'Udhaar diya (lena hai)', o_ugive2: '', o_uget: 'Udhaar wasool hua (+)',
     o_oin: 'Maalik ne paisa daala (+)', o_oout: 'Maalik ne nikala / ghar kharcha (−)', o_tr: 'Transfer (galla → bank)',
     acc_title: 'Accounts', acc_sub: 'Aaj ka balance aur statement check', edit: 'Badlein',
     ch1: 'Paisa aaya vs paisa gaya', fc_title: '90 din ka cash forecast', fc_sub: 'Agar haal jaisa chal raha hai waisa chale to cash kahan jayega',
@@ -544,6 +547,32 @@ const I18N = {
     disclaimer: 'SaafHisab ke figures sirf karobar ke diye hue data se bante hain. Yeh audit ya review nahi hote, kisi accounting framework ke mutabiq tayyar nahi kiye jaate, aur in ki durustagi ki koi zamanat nahi. Yeh sirf intizami madad ke liye hain; aham faislon se pehle apne record se tasdeeq karein. Tayyar karne wala in figures par kiye gaye faislon ka zimmedar nahi.'
   }
 };
+const DYN = {
+  'Overdrawn': 'Minus mein', 'account below zero': 'account minus mein', 'Liquid': 'Theek', 'No entries': 'Koi entry nahi',
+  'Cash positive': 'Bachat mein', 'Burning cash': 'Nuqsan mein', 'All collected': 'Sab wasool', 'overdue': 'late', 'To collect': 'Wasool karna hai',
+  'Not enough data': 'Data kam hai', 'Healthy': 'Mazboot', 'Critical': 'Khatra', 'Watch': 'Dhyan dein', 'OK': 'Theek',
+  'In': 'Aaya', 'Out': 'Gaya', 'Net change incl. owner & loans': 'Maalik/qarz samet kul farq', 'open': 'baaqi', 'in transit': 'raste mein',
+  'Avg monthly surplus': 'Ausat mahana bachat', 'Avg monthly burn': 'Ausat mahana kharch', 'last': 'pichle', 'mo': 'mahine',
+  'Courier return rate': 'Courier wapsi', 'months': 'mahine', 'Opening': 'Opening', 'entries': 'entries',
+  'Matches statement balance on': 'Statement se match —', 'Differs from statement': 'Statement se farq', 'by': '',
+  'Money in': 'Paisa aaya', 'Money out': 'Paisa gaya', 'Monthly totals (transfers excluded)': 'Mahana total (transfer shamil nahi)',
+  'Daily totals (transfers excluded)': 'Rozana total (transfer shamil nahi)', 'No entries in this period yet.': 'Is muddat mein koi entry nahi.',
+  'No payments in this period.': 'Is muddat mein koi payment nahi.', 'Period': 'Muddat', 'Expected in': 'Andazan aamad', 'Expected out': 'Andazan kharch',
+  'Stuck money recovered': 'Phansa paisa wasool', 'Closing': 'Closing', 'Next 30 days': 'Agle 30 din', 'Days 31–60': '31–60 din', 'Days 61–90': '61–90 din',
+  'Open': 'Baaqi', 'Overdue': 'Late', 'In transit': 'Raste mein', 'Returned': 'Wapas', 'Settled': 'Wasool', 'All': 'Sab', 'Udhaar': 'Udhaar',
+  'Delivered': 'Deliver', 'Received': 'Mil gaya', 'Edit': 'Badlein', 'Nothing here.': 'Yahan kuch nahi.', 'Returned parcels': 'Wapas parcels',
+  'courier fees lost': 'courier fee ka nuqsan', 'Overdue >14 days': '14 din se late', 'in stmt': 'statement mein',
+  'All accounts': 'Sab accounts', 'All categories': 'Sab categories', 'Show more': 'Aur dikhayein', 'left': 'baaqi',
+  'No entries match these filters.': 'In filters par koi entry nahi.', 'No entries yet — add one above or import a statement.': 'Abhi koi entry nahi — upar entry karein ya statement import karein.',
+  'collection': 'wasooli', 'Search description, amount, category…': 'Tafseel, raqam ya category dhoondein…',
+  'Add at least one month of entries to see a forecast.': 'Forecast ke liye kam az kam ek mahine ki entries karein.',
+  'e.g. Counter sale, Daraz payout': 'maslan Counter sale, Daraz payout', 'e.g. Bolton stock, packaging': 'maslan Bolton ka maal, packing',
+  'e.g. K-Electric bill, rider, ads': 'maslan K-Electric bill, rider, ads', 'Party name, e.g. Ali Mobile Shop': 'Party ka naam, maslan Ali Mobile Shop',
+  'Party name (if not in list)': 'Party ka naam (agar list mein nahi)', 'e.g. Own savings put in': 'maslan apni bachat daali',
+  'e.g. Ghar kharcha': 'maslan ghar kharcha', 'Optional note, e.g. Galla deposited': 'Note (zaroori nahi), maslan galla jama kiya',
+  '— Not in list (type name) —': '— List mein nahi (naam likhein) —'
+};
+function T(s) { return (DB && DB.lang === 'ur' && DYN[s] != null) ? DYN[s] : s; }
 function t(key, fallback) { return (DB && DB.lang === 'ur' && I18N.ur[key]) || fallback; }
 const EN_TEXT = {};
 function applyLang() {
@@ -855,9 +884,9 @@ function renderKPIs() {
   const negAcc = b.accounts.filter(a => (L.closing[a.id] || 0) < 0);
   $('k1v').textContent = fmt(total);
   $('k1n').textContent = b.accounts.map(a => `${a.name.split(/[\/(]/)[0].trim()} ${fmtShort(L.closing[a.id] || 0)}`).join(' · ');
-  if (total < 0) setBadge('k1b', 'Overdrawn', 'b-red');
-  else if (negAcc.length) setBadge('k1b', `${negAcc.length} account below zero`, 'b-amber');
-  else setBadge('k1b', 'Liquid', 'b-green');
+  if (total < 0) setBadge('k1b', T('Overdrawn'), 'b-red');
+  else if (negAcc.length) setBadge('k1b', `${negAcc.length} ${T('account below zero')}`, 'b-amber');
+  else setBadge('k1b', T('Liquid'), 'b-green');
 
   const tx = b.txns.filter(inPeriod);
   let opIn = 0, opOut = 0, netAll = 0;
@@ -869,9 +898,9 @@ function renderKPIs() {
   const op = opIn - opOut;
   $('k2v').textContent = (op > 0 ? '+' : '') + fmt(op);
   $('k2v').style.color = op < 0 ? 'var(--red)' : 'var(--ink)';
-  $('k2n').textContent = `In ${fmtShort(opIn)} · Out ${fmtShort(opOut)} · Net change incl. owner & loans ${fmtShort(netAll)}`;
-  if (!tx.length) setBadge('k2b', 'No entries', 'b-grey');
-  else setBadge('k2b', op >= 0 ? 'Cash positive' : 'Burning cash', op >= 0 ? 'b-green' : 'b-red');
+  $('k2n').textContent = `${T('In')} ${fmtShort(opIn)} · ${T('Out')} ${fmtShort(opOut)} · ${T('Net change incl. owner & loans')} ${fmtShort(netAll)}`;
+  if (!tx.length) setBadge('k2b', T('No entries'), 'b-grey');
+  else setBadge('k2b', T(op >= 0 ? 'Cash positive' : 'Burning cash'), op >= 0 ? 'b-green' : 'b-red');
 
   let stuck = 0, stuckN = 0, overdue = 0, overdueN = 0, transit = 0, cDel = 0, cRet = 0;
   b.recv.forEach(r => {
@@ -882,10 +911,10 @@ function renderKPIs() {
     if (r.kind === 'courier') { if (r.status === 'Returned') cRet++; else if (r.status === 'Delivered') cDel++; }
   });
   $('k3v').textContent = fmt(stuck);
-  $('k3n').textContent = `${stuckN} open · ${overdueN} overdue (${fmtShort(overdue)})` + (transit ? ` · in transit ${fmtShort(transit)}` : '');
-  if (!stuckN) setBadge('k3b', 'All collected', 'b-green');
-  else if (overdueN) setBadge('k3b', `${overdueN} overdue`, 'b-red');
-  else setBadge('k3b', 'To collect', 'b-amber');
+  $('k3n').textContent = `${stuckN} ${T('open')} · ${overdueN} ${T('overdue')} (${fmtShort(overdue)})` + (transit ? ` · ${T('in transit')} ${fmtShort(transit)}` : '');
+  if (!stuckN) setBadge('k3b', T('All collected'), 'b-green');
+  else if (overdueN) setBadge('k3b', `${overdueN} ${T('overdue')}`, 'b-red');
+  else setBadge('k3b', T('To collect'), 'b-amber');
   CUR.stuck = stuck; CUR.transit = transit; CUR.overdue = overdue; CUR.overdueN = overdueN; CUR.stuckN = stuckN;
   CUR.returnRate = (cDel + cRet) ? cRet / (cDel + cRet) : 0;
   CUR.total = total; CUR.op = op;
@@ -894,18 +923,19 @@ function renderKPIs() {
   CUR.mo = mo;
   let runwayText = '—', rnote = '', rb = ['Not enough data', 'b-grey'];
   if (mo.months.length) {
-    if (mo.avgNet >= 0) { runwayText = 'Cash positive'; rb = ['Healthy', 'b-green']; rnote = `Avg monthly surplus ${fmtShort(mo.avgNet)} (last ${mo.months.length} mo)`; }
+    const lastN = `(${T('last')} ${mo.months.length} ${T('mo')})`;
+    if (mo.avgNet >= 0) { runwayText = T('Cash positive'); rb = ['Healthy', 'b-green']; rnote = `${T('Avg monthly surplus')} ${fmtShort(mo.avgNet)} ${lastN}`; }
     else {
       const months = total > 0 ? total / -mo.avgNet : 0;
-      runwayText = months >= 36 ? '36+ months' : `${months.toFixed(1)} months`;
+      runwayText = months >= 36 ? `36+ ${T('months')}` : `${months.toFixed(1)} ${T('months')}`;
       rb = months < 3 ? ['Critical', 'b-red'] : months < 6 ? ['Watch', 'b-amber'] : ['OK', 'b-green'];
-      rnote = `Avg monthly burn ${fmtShort(-mo.avgNet)} (last ${mo.months.length} mo)`;
+      rnote = `${T('Avg monthly burn')} ${fmtShort(-mo.avgNet)} ${lastN}`;
     }
   }
-  if (cDel + cRet) rnote += ` · Courier return rate ${(CUR.returnRate * 100).toFixed(1)}%`;
+  if (cDel + cRet) rnote += `${rnote ? ' · ' : ''}${T('Courier return rate')} ${(CUR.returnRate * 100).toFixed(1)}%`;
   $('k4v').textContent = runwayText;
   $('k4n').textContent = rnote;
-  setBadge('k4b', rb[0], rb[1]);
+  setBadge('k4b', T(rb[0]), rb[1]);
 }
 
 function renderAccounts() {
@@ -917,11 +947,11 @@ function renderAccounts() {
       const ours = balanceAt(b, a.id, a.stmtDate);
       const diff = Math.round(ours - a.stmtBalance);
       check = diff === 0
-        ? `<div class="check pos">✓ Matches statement balance on ${fmtDate(a.stmtDate)}</div>`
-        : `<div class="check neg">⚠ Differs from statement (${fmtDate(a.stmtDate)}) by ${fmt(diff)}</div>`;
+        ? `<div class="check pos">✓ ${T('Matches statement balance on')} ${fmtDate(a.stmtDate)}</div>`
+        : `<div class="check neg">⚠ ${T('Differs from statement')} (${fmtDate(a.stmtDate)}): ${fmt(diff)}</div>`;
     }
     const n = b.txns.filter(x => x.account === a.id).length;
-    return `<div class="acc"><div><div class="nm">${esc(a.name)}</div><div class="muted small">Opening ${fmt(a.opening || 0)} · ${n} entries</div>${check}</div><div class="bal ${bal < 0 ? 'neg' : ''}">${fmt(bal)}</div></div>`;
+    return `<div class="acc"><div><div class="nm">${esc(a.name)}</div><div class="muted small">${T('Opening')} ${fmt(a.opening || 0)} · ${n} ${T('entries')}</div>${check}</div><div class="bal ${bal < 0 ? 'neg' : ''}">${fmt(bal)}</div></div>`;
   }).join('');
 }
 
@@ -935,7 +965,7 @@ function renderCharts() {
   const showEmpty = (key, msg) => { $(key + 'Chart').classList.add('hidden'); const e = $(key + 'Empty'); e.textContent = msg; e.classList.remove('hidden'); };
   const showChart = key => { $(key + 'Chart').classList.remove('hidden'); $(key + 'Empty').classList.add('hidden'); };
   if (!ok) { showEmpty('flow', 'Charts could not load (no internet?). Your numbers are still correct.'); showEmpty('out', ''); return; }
-  if (!tx.length) { showEmpty('flow', 'No entries in this period yet.'); showEmpty('out', 'No payments in this period.'); $('ch1sub').textContent = ''; return; }
+  if (!tx.length) { showEmpty('flow', T('No entries in this period yet.')); showEmpty('out', T('No payments in this period.')); $('ch1sub').textContent = ''; return; }
 
   const dates = tx.map(x => x.date).sort();
   const byMonth = daysBetween(dates[0], dates[dates.length - 1]) > 45;
@@ -947,15 +977,15 @@ function renderCharts() {
     if (x.amount >= 0) v.in += x.amount; else v.out += -x.amount;
   });
   const keys = [...agg.keys()].sort();
-  $('ch1sub').textContent = byMonth ? 'Monthly totals (transfers excluded)' : 'Daily totals (transfers excluded)';
+  $('ch1sub').textContent = T(byMonth ? 'Monthly totals (transfers excluded)' : 'Daily totals (transfers excluded)');
   showChart('flow');
   charts.flow = new Chart($('flowChart'), {
     type: 'bar',
     data: {
       labels: keys.map(k => (byMonth ? monthLabel(k) : fmtDate(k).slice(0, 6))),
       datasets: [
-        { label: 'Money in', data: keys.map(k => Math.round(agg.get(k).in)), backgroundColor: '#1F7A4D', borderRadius: 5, maxBarThickness: 34 },
-        { label: 'Money out', data: keys.map(k => Math.round(agg.get(k).out)), backgroundColor: '#D97706', borderRadius: 5, maxBarThickness: 34 }
+        { label: T('Money in'), data: keys.map(k => Math.round(agg.get(k).in)), backgroundColor: '#1F7A4D', borderRadius: 5, maxBarThickness: 34 },
+        { label: T('Money out'), data: keys.map(k => Math.round(agg.get(k).out)), backgroundColor: '#D97706', borderRadius: 5, maxBarThickness: 34 }
       ]
     },
     options: {
@@ -968,7 +998,7 @@ function renderCharts() {
   const cat = {};
   tx.forEach(x => { if (x.amount < 0) cat[x.category] = (cat[x.category] || 0) + -x.amount; });
   const ck = Object.keys(cat).sort((a, c) => cat[c] - cat[a]);
-  if (!ck.length) { showEmpty('out', 'No payments in this period.'); return; }
+  if (!ck.length) { showEmpty('out', T('No payments in this period.')); return; }
   showChart('out');
   charts.out = new Chart($('outChart'), {
     type: 'doughnut',
@@ -982,26 +1012,34 @@ function renderCharts() {
 
 function renderForecast() {
   const { mo, total, stuck, transit, returnRate } = CUR;
-  if (!mo.months.length) { $('fcBody').innerHTML = '<div class="empty">Add at least one month of entries to see a forecast.</div>'; return; }
+  if (!mo.months.length) { $('fcBody').innerHTML = `<div class="empty">${T('Add at least one month of entries to see a forecast.')}</div>`; return; }
   const pct = Math.min(100, Math.max(0, +UI.collectPct || 0)) / 100;
   const recovery = stuck * pct + transit * (1 - returnRate) * pct;
   let open = total;
-  const rows = [['Next 30 days', recovery], ['Days 31–60', 0], ['Days 61–90', 0]].map(([lbl, rec]) => {
+  const rows = [[T('Next 30 days'), recovery], [T('Days 31–60'), 0], [T('Days 61–90'), 0]].map(([lbl, rec]) => {
     const close = open + mo.avgIn - mo.avgOut + rec;
     const r = { lbl, open, inn: mo.avgIn, out: mo.avgOut, rec, close };
     open = close;
     return r;
   });
   const firstNeg = rows.find(r => r.close < 0);
+  const ur = DB.lang === 'ur';
+  const pctInput = `<input type="number" id="fcPct" min="0" max="100" value="${Math.round(pct * 100)}" class="no-print"><b class="print-only" style="display:none">${Math.round(pct * 100)}</b>`;
+  const monthsTxt = mo.months.map(monthLabel).join(', ');
+  const assume = ur
+    ? `Andaze ki bunyaad: mahana aamad/kharch = ${monthsTxt} ka ausat (sirf karobari; maalik ka paisa, qarz aur transfer shamil nahi). Pehle 30 din mein phanse hue paise ka ${pctInput}% wasool hone ka andaza${transit ? ' (raste wale parcels samet, wapsi nikaal kar)' : ''}. Yeh sirf andaza hai, zamanat nahi.`
+    : `Assumptions: monthly money in/out = average of ${monthsTxt} (operating only; owner money, loans and transfers excluded). In the first 30 days we expect to collect ${pctInput}% of stuck money${transit ? ' and parcels in transit (after expected returns)' : ''}. This is a projection, not a guarantee.`;
+  const warn = firstNeg ? (ur
+    ? `<b>⚠ “${firstNeg.lbl}” mein cash kam par jayega.</b> Pehle late COD/udhaar wasool karein, phir ghair-zaroori maal ki khareed rokein ya waqt par funding ka intizam karein.`
+    : `<b>⚠ Cash runs short in “${firstNeg.lbl}”.</b> Chase overdue COD/udhaar first, then delay non-urgent stock buying or arrange funding early.`) : '';
   $('fcBody').innerHTML = `
     <div class="tbl-wrap"><table class="fc">
-      <thead><tr><th>Period</th><th class="num">Opening</th><th class="num">Expected in</th><th class="num">Expected out</th><th class="num">Stuck money recovered</th><th class="num">Closing</th></tr></thead>
-      <tbody>${rows.map(r => `<tr class="${r.close < 0 ? 'warn' : ''}"><td class="nowrap"><b>${r.lbl}</b></td><td class="num">${num(r.open)}</td><td class="num pos">+${num(r.inn)}</td><td class="num neg">−${num(r.out)}</td><td class="num">${r.rec ? '+' + num(r.rec) : '—'}</td><td class="num ${r.close < 0 ? 'neg' : ''}"><b>${num(r.close)}</b></td></tr>`).join('')}</tbody>
+      <thead><tr><th>${T('Period')}</th><th class="num hide-sm">${T('Opening')}</th><th class="num">${T('Expected in')}</th><th class="num">${T('Expected out')}</th><th class="num hide-sm">${T('Stuck money recovered')}</th><th class="num">${T('Closing')}</th></tr></thead>
+      <tbody>${rows.map(r => `<tr class="${r.close < 0 ? 'warn' : ''}"><td class="nowrap"><b>${r.lbl}</b></td><td class="num hide-sm">${num(r.open)}</td><td class="num pos">+${num(r.inn)}</td><td class="num neg">−${num(r.out)}</td><td class="num hide-sm">${r.rec ? '+' + num(r.rec) : '—'}</td><td class="num ${r.close < 0 ? 'neg' : ''}"><b>${num(r.close)}</b></td></tr>`).join('')}</tbody>
     </table></div>
-    ${firstNeg ? `<p class="small neg" style="margin:10px 0 0"><b>⚠ Cash runs short in “${firstNeg.lbl}”.</b> Chase overdue COD/udhaar first, then delay non-urgent stock buying or arrange funding early.</p>` : ''}
-    <div class="assume">Assumptions: monthly money in/out = average of ${mo.months.map(monthLabel).join(', ')} (operating only; owner money, loans and transfers excluded).
-      In the first 30 days we expect to collect <input type="number" id="fcPct" min="0" max="100" value="${Math.round(pct * 100)}" class="no-print">% of stuck money${transit ? ' and parcels in transit (after expected returns)' : ''}.
-      This is a projection, not a guarantee.</div>`;
+    ${recovery ? `<p class="small muted show-sm" style="margin:8px 0 0">${ur ? `Agle 30 din ke closing mein phansa paisa wasool +${num(recovery)} shamil hai.` : `Next 30 days closing includes +${num(recovery)} of stuck money recovered.`}</p>` : ''}
+    ${warn ? `<p class="small neg" style="margin:10px 0 0">${warn}</p>` : ''}
+    <div class="assume">${assume}</div>`;
   $('fcPct').onchange = e => { UI.collectPct = +e.target.value; renderForecast(); };
 }
 
@@ -1010,30 +1048,30 @@ function renderRecv() {
   const { b, pm, today } = CUR;
   const list = b.recv.map(r => ({ r, i: recvInfo(r, pm, today) }));
   const ret = list.filter(z => z.i.state === 'returned');
-  $('rvSum').innerHTML = `<span>Open <b>${fmt(CUR.stuck)}</b></span><span>Overdue &gt;${CONFIG.overdueDays} days <b class="neg">${fmt(CUR.overdue)}</b> (${CUR.overdueN})</span><span>In transit <b>${fmt(CUR.transit)}</b></span><span>Returned parcels <b>${ret.length}</b>${ret.length ? ` (courier fees lost ${fmt(ret.reduce((s, z) => s + (+z.r.fee || 0), 0))})` : ''}</span>`;
-  $('rvTabs').innerHTML = RV_TABS.map(([k, l]) => `<button type="button" class="${UI.rvTab === k ? 'on' : ''}" onclick="UI.rvTab='${k}';renderRecv()">${l}</button>`).join('');
+  $('rvSum').innerHTML = `<span>${T('Open')} <b>${fmt(CUR.stuck)}</b></span><span>${esc(T('Overdue >14 days'))} <b class="neg">${fmt(CUR.overdue)}</b> (${CUR.overdueN})</span><span>${T('In transit')} <b>${fmt(CUR.transit)}</b></span><span>${T('Returned parcels')} <b>${ret.length}</b>${ret.length ? ` (${T('courier fees lost')} ${fmt(ret.reduce((s, z) => s + (+z.r.fee || 0), 0))})` : ''}</span>`;
+  $('rvTabs').innerHTML = RV_TABS.map(([k, l]) => `<button type="button" class="${UI.rvTab === k ? 'on' : ''}" onclick="UI.rvTab='${k}';renderRecv()">${T(l)}</button>`).join('');
   let rows = list;
   if (UI.rvTab === 'open') rows = list.filter(z => z.i.state === 'open');
   else if (UI.rvTab === 'overdue') rows = list.filter(z => z.i.overdue);
   else if (UI.rvTab !== 'all') rows = list.filter(z => z.i.state === UI.rvTab);
   rows.sort((x, y) => (y.i.overdue - x.i.overdue) || (x.r.date < y.r.date ? -1 : 1));
-  if (!rows.length) { $('rvBody').innerHTML = `<tr><td colspan="8" class="empty">Nothing here.</td></tr>`; return; }
+  if (!rows.length) { $('rvBody').innerHTML = `<tr><td colspan="8" class="empty">${T('Nothing here.')}</td></tr>`; return; }
   $('rvBody').innerHTML = rows.map(({ r, i }) => {
-    const st = i.state === 'settled' ? '<span class="badge b-green">Settled</span>'
-      : i.state === 'returned' ? '<span class="badge b-red">Returned</span>'
-      : i.state === 'transit' ? '<span class="badge b-grey">In transit</span>'
-      : i.overdue ? `<span class="badge b-red">Overdue ${i.age}d</span>`
-      : `<span class="badge b-amber">${r.kind === 'credit' ? 'Udhaar' : 'Delivered'} · ${i.age}d</span>`;
+    const st = i.state === 'settled' ? `<span class="badge b-green">${T('Settled')}</span>`
+      : i.state === 'returned' ? `<span class="badge b-red">${T('Returned')}</span>`
+      : i.state === 'transit' ? `<span class="badge b-grey">${T('In transit')}</span>`
+      : i.overdue ? `<span class="badge b-red">${T('Overdue')} ${i.age}d</span>`
+      : `<span class="badge b-amber">${T(r.kind === 'credit' ? 'Udhaar' : 'Delivered')} · ${i.age}d</span>`;
     const canPay = i.state === 'open' || i.state === 'transit';
     return `<tr>
-      <td class="desc" title="${esc(r.note || r.ref)}">${esc(r.ref)}</td>
-      <td class="muted nowrap">${esc(r.source)}</td>
-      <td class="muted nowrap">${fmtDate(r.date)}</td>
-      <td class="num">${num(i.net)}</td>
-      <td class="num muted">${i.paid ? num(i.paid) : (r.settledExt ? 'in stmt' : '—')}</td>
-      <td class="num"><b>${i.outstanding ? num(i.outstanding) : '—'}</b></td>
-      <td>${st}</td>
-      <td class="act">${canPay ? `<button class="btn btn-sm btn-soft" onclick="receiveRecv('${r.id}')">Received</button>` : ''} <button class="lnk" onclick="editRecv('${r.id}')">Edit</button></td>
+      <td class="desc" title="${esc(r.note || r.ref)}">${esc(r.ref)}<div class="muted small show-sm" style="font-weight:400">${esc(r.source)} · ${fmtDate(r.date)}</div></td>
+      <td class="muted nowrap hide-sm">${esc(r.source)}</td>
+      <td class="muted nowrap hide-sm">${fmtDate(r.date)}</td>
+      <td class="num hide-sm">${num(i.net)}</td>
+      <td class="num muted hide-sm">${i.paid ? num(i.paid) : (r.settledExt ? T('in stmt') : '—')}</td>
+      <td class="num"><b>${i.outstanding ? num(i.outstanding) : '—'}</b><div class="show-sm" style="margin-top:3px">${st}</div></td>
+      <td class="hide-sm">${st}</td>
+      <td class="act">${canPay ? `<button class="btn btn-sm btn-soft" onclick="receiveRecv('${r.id}')">${T('Received')}</button>` : ''} <button class="lnk" onclick="editRecv('${r.id}')">${T('Edit')}</button></td>
     </tr>`;
   }).join('');
 }
@@ -1043,8 +1081,8 @@ function renderLedger() {
   const cats = [...new Set(b.txns.map(x => x.category))].sort();
   if (UI.lgAcc && !b.accounts.some(a => a.id === UI.lgAcc)) UI.lgAcc = '';
   if (UI.lgCat && !cats.includes(UI.lgCat)) UI.lgCat = '';
-  $('lgAcc').innerHTML = '<option value="">All accounts</option>' + b.accounts.map(a => `<option value="${esc(a.id)}" ${UI.lgAcc === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
-  $('lgCat').innerHTML = '<option value="">All categories</option>' + cats.map(c => `<option ${UI.lgCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  $('lgAcc').innerHTML = `<option value="">${T('All accounts')}</option>` + b.accounts.map(a => `<option value="${esc(a.id)}" ${UI.lgAcc === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
+  $('lgCat').innerHTML = `<option value="">${T('All categories')}</option>` + cats.map(c => `<option ${UI.lgCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('');
   const q = UI.lgSearch.trim().toLowerCase();
   let rows = L.sorted.slice().reverse().filter(inPeriod);
   if (UI.lgAcc) rows = rows.filter(x => x.account === UI.lgAcc);
@@ -1055,18 +1093,19 @@ function renderLedger() {
     const cls = x.category === 'Transfer' ? 'chip tr' : NON_OPERATING.has(x.category) ? 'chip nonop' : 'chip';
     const bal = L.bal.get(x.id);
     return `<tr>
-      <td class="muted nowrap">${fmtDate(x.date)}</td>
-      <td class="desc" title="${esc(x.desc)}">${esc(x.desc)}${x.recvId ? '<span class="tag">collection</span>' : ''}</td>
-      <td class="muted nowrap">${esc(accName(b, x.account))}</td>
-      <td><span class="${cls}">${esc(x.category)}</span></td>
+      <td class="muted nowrap hide-sm">${fmtDate(x.date)}</td>
+      <td class="desc" title="${esc(x.desc)}">${esc(x.desc)}${x.recvId ? `<span class="tag">${T('collection')}</span>` : ''}<div class="muted small show-sm" style="font-weight:400">${fmtDate(x.date)} · ${esc(accName(b, x.account))}</div><div class="show-sm" style="margin-top:3px"><span class="${cls}">${esc(x.category)}</span></div></td>
+      <td class="muted nowrap hide-sm">${esc(accName(b, x.account))}</td>
+      <td class="hide-sm"><span class="${cls}">${esc(x.category)}</span></td>
       <td class="num ${x.amount >= 0 ? 'pos' : 'neg'}"><b>${x.amount >= 0 ? '+' : '−'}${num(Math.abs(x.amount))}</b></td>
-      <td class="num ${bal < 0 ? 'neg' : 'muted'}">${num(bal)}</td>
-      <td class="act"><button class="lnk" onclick="editTxn('${x.id}')">Edit</button></td>
+      <td class="num hide-sm ${bal < 0 ? 'neg' : 'muted'}">${num(bal)}</td>
+      <td class="act"><button class="lnk" onclick="editTxn('${x.id}')">${T('Edit')}</button></td>
     </tr>`;
-  }).join('') : `<tr><td colspan="7" class="empty">${b.txns.length ? 'No entries match these filters.' : 'No entries yet — add one above or import a statement.'}</td></tr>`;
+  }).join('') : `<tr><td colspan="7" class="empty">${T(b.txns.length ? 'No entries match these filters.' : 'No entries yet — add one above or import a statement.')}</td></tr>`;
   $('lgMore').innerHTML = rows.length > shown.length
-    ? `<button class="btn btn-sm" onclick="UI.ledgerLimit+=100;renderLedger()">Show more (${rows.length - shown.length} left)</button>`
-    : (rows.length ? `<span class="muted small">${rows.length} entries</span>` : '');
+    ? `<button class="btn btn-sm" onclick="UI.ledgerLimit+=100;renderLedger()">${T('Show more')} (${rows.length - shown.length} ${T('left')})</button>`
+    : (rows.length ? `<span class="muted small">${rows.length} ${T('entries')}</span>` : '');
+  $('lgSearch').placeholder = T('Search description, amount, category…');
 }
 
 function renderCTA() {
@@ -1086,7 +1125,7 @@ function renderQeSelects() {
   if (!$('qeTo').value && b.accounts[1]) $('qeTo').value = b.accounts[1].id;
   const pm = paidMap(b), td = todayLocal();
   const open = b.recv.filter(r => r.kind === 'credit').map(r => ({ r, i: recvInfo(r, pm, td) })).filter(z => z.i.outstanding > 0);
-  $('qeRecv').innerHTML = '<option value="">— Not in list (type name) —</option>' + open.map(({ r, i }) => `<option value="${esc(r.id)}" ${keep.rv === r.id ? 'selected' : ''}>${esc(r.ref)} — ${fmt(i.outstanding)}</option>`).join('');
+  $('qeRecv').innerHTML = `<option value="">${T('— Not in list (type name) —')}</option>` + open.map(({ r, i }) => `<option value="${esc(r.id)}" ${keep.rv === r.id ? 'selected' : ''}>${esc(r.ref)} — ${fmt(i.outstanding)}</option>`).join('');
   if (!$('qeDate').value) $('qeDate').value = todayLocal();
   qeTypeChange();
 }
@@ -1095,13 +1134,14 @@ function qeTypeChange() {
   $('qeRecvWrap').classList.toggle('hidden', ty !== 'udhaar_get');
   $('qeToWrap').classList.toggle('hidden', ty !== 'transfer');
   $('qeAccWrap').classList.toggle('hidden', ty === 'udhaar_give');
-  $('qeAccLbl').textContent = ty === 'transfer' ? 'From' : t('f_acc', 'Account');
+  $('qeDescWrap').classList.toggle('qe-wide', ty !== 'udhaar_get');
+  $('qeAccLbl').textContent = ty === 'transfer' ? t('f_from', 'From account') : t('f_acc', 'Account');
   const ph = {
     sale: 'e.g. Counter sale, Daraz payout', stock: 'e.g. Bolton stock, packaging', expense: 'e.g. K-Electric bill, rider, ads',
     udhaar_give: 'Party name, e.g. Ali Mobile Shop', udhaar_get: 'Party name (if not in list)', owner_in: 'e.g. Own savings put in',
     owner_out: 'e.g. Ghar kharcha', transfer: 'Optional note, e.g. Galla deposited'
   };
-  $('qeDesc').placeholder = ph[ty] || '';
+  $('qeDesc').placeholder = T(ph[ty] || '');
 }
 function qeSubmit(e) {
   e.preventDefault();
