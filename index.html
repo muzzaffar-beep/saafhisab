@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaafHisab — Har rupay ka saaf hisab | Cash, COD &amp; Udhaar for Karachi businesses</title>
+<meta name="description" content="Track galla, bank and wallet cash, stuck courier COD and udhaar in one place. Free, private, works in your browser.">
+<meta name="theme-color" content="#14532D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314532D'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#F4F6F1; --card:#fff; --line:#E2E7E0; --line2:#EEF1EC; --ink:#16211A; --muted:#5A675F;
+  --brand:#14532D; --brand2:#1F7A4D; --brand-soft:#E7F1E9;
+  --amber:#A16207; --amber-soft:#FEF3C7; --red:#B91C1C; --red-soft:#FDE4E4; --green:#15803D; --green-soft:#DCFCE7;
+  --grey-soft:#EEF0F2; --r:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
+button,input,select{font:inherit;color:inherit}
+.hidden{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)} .small{font-size:12px} .nowrap{white-space:nowrap}
+.pos{color:var(--green)} .neg{color:var(--red)}
+
+/* top bar */
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.5px}
+.brand b{font-size:16px;letter-spacing:-.2px}
+.brand small{display:block;font-size:11px;color:var(--muted);margin-top:-2px}
+.tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+
+/* buttons */
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.btn:hover{background:#F7F8F6;border-color:#CBD3CC}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-primary:hover{background:#0F4123;border-color:#0F4123}
+.btn-soft{background:var(--brand-soft);border-color:var(--brand-soft);color:var(--brand)}
+.btn-soft:hover{background:#D9E9DD;border-color:#D9E9DD}
+.btn-danger{background:var(--red);border-color:var(--red);color:#fff}
+.btn-danger:hover{background:#991B1B}
+.btn-danger-ghost{color:var(--red);border-color:transparent;background:transparent}
+.btn-danger-ghost:hover{background:var(--red-soft);border-color:var(--red-soft)}
+.btn-sm{padding:5px 9px;font-size:12px;border-radius:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.lnk{background:none;border:0;color:var(--brand2);font-weight:600;cursor:pointer;padding:2px 4px;font-size:12px}
+.lnk:hover{text-decoration:underline}
+.lnk.red{color:var(--red)}
+.wa{background:#128C4A;border-color:#128C4A;color:#fff}
+.wa:hover{background:#0E733C;border-color:#0E733C}
+
+/* dropdown */
+details.menu{position:relative}
+details.menu summary{list-style:none}
+details.menu summary::-webkit-details-marker{display:none}
+details.menu .menu-list{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:6px;min-width:230px;z-index:40}
+.menu-list button,.menu-list label{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px}
+.menu-list button:hover,.menu-list label:hover{background:#F3F5F2}
+.menu-list hr{border:0;border-top:1px solid var(--line2);margin:4px 0}
+
+/* inputs */
+input[type=text],input[type=number],input[type=date],input:not([type]),select{border:1px solid #CFD8D1;border-radius:10px;padding:8px 10px;background:#fff;width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid #A7D3B6;outline-offset:0;border-color:var(--brand2)}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
+.fld input,.fld select{font-weight:500;color:var(--ink);font-size:13px}
+
+/* layout */
+main{padding:20px 0 40px}
+.stack>*+*{margin-top:18px}
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3-1{grid-template-columns:2fr 1fr}
+.g1-2{grid-template-columns:1fr 2fr}
+@media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3-1,.g1-2{grid-template-columns:1fr}}
+@media(max-width:560px){.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 1px 6px rgba(22,33,26,.03);min-width:0}
+.card h2,.card h3{margin:0;font-size:15px;letter-spacing:-.1px}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.card-head p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+
+/* hero */
+.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand2);margin:0}
+.hero h1{margin:4px 0 4px;font-size:26px;letter-spacing:-.4px;line-height:1.2}
+.hero p.sub{margin:0;color:var(--muted);font-size:13px}
+.hero-ctl{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
+.hero-ctl .fld{min-width:160px}
+@media(max-width:560px){.hero h1{font-size:21px}.hero-ctl{width:100%}.hero-ctl .fld{flex:1}}
+
+/* banners */
+.banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;font-size:13px}
+.banner.demo{background:#FFF7E0;border:1px solid #F5DFA0;color:#6B4E07}
+.banner.backup{background:#EEF4FF;border:1px solid #CFDDF8;color:#1E3A6E}
+
+/* KPIs */
+.kpi .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi .lbl{font-size:12px;font-weight:600;color:var(--muted)}
+.kpi .val{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .note{font-size:12px;color:var(--muted);margin-top:4px}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.b-green{background:var(--green-soft);color:#166534}
+.b-amber{background:var(--amber-soft);color:#92400E}
+.b-red{background:var(--red-soft);color:#991B1B}
+.b-grey{background:var(--grey-soft);color:#475569}
+
+/* quick entry */
+.qe{display:grid;grid-template-columns:1.2fr 2fr 1fr 1fr 1fr auto;gap:10px;align-items:end}
+@media(max-width:1000px){.qe{grid-template-columns:1fr 1fr}.qe .span2{grid-column:span 2}.qe button{grid-column:span 2}}
+
+/* accounts */
+.acc{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line2);gap:10px}
+.acc:first-of-type{border-top:0}
+.acc .nm{font-weight:600}
+.acc .bal{font-weight:800;white-space:nowrap}
+.check{font-size:11px;margin-top:2px}
+.acc-row{display:grid;grid-template-columns:1.6fr 1fr auto;gap:8px;margin-bottom:8px;align-items:center}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;font-weight:700;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+tr:hover td{background:#FAFBF9}
+td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.desc{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+td.act{text-align:right;white-space:nowrap}
+.chip{display:inline-block;padding:2px 8px;border-radius:7px;background:#EFF3EF;color:#2B5A41;font-size:11px;font-weight:600;white-space:nowrap}
+.chip.nonop{background:#EEF0F7;color:#3B4A7A}
+.chip.tr{background:#F1F1F1;color:#555}
+.tag{font-size:10px;font-weight:700;color:#3B4A7A;background:#EEF0F7;padding:1px 6px;border-radius:6px;margin-left:4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.filters input,.filters select{width:auto;flex:1;min-width:140px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
+.tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.sumline{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin-bottom:10px}
+.sumline b{color:var(--ink)}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
+.more{text-align:center;margin-top:10px}
+
+/* forecast */
+.fc td,.fc th{padding:9px 8px}
+.fc tr.warn td{background:#FFF5F5}
+.assume{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.5}
+.assume input{width:70px;display:inline-block;padding:4px 6px;margin:0 4px}
+
+/* import */
+.imp-actions{display:flex;flex-wrap:wrap;gap:8px}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mapper{margin-top:16px;padding:16px;border:1px dashed #B9CBBE;border-radius:12px;background:#FAFCFA}
+.map-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+@media(max-width:800px){.map-grid{grid-template-columns:repeat(2,1fr)}}
+.preview{margin-top:8px}
+
+/* charts */
+.chart-box{position:relative;height:260px}
+.chart-note{font-size:12px;color:var(--muted);padding:40px 10px;text-align:center}
+
+/* CTA */
+.cta{background:linear-gradient(135deg,#14532D,#1F7A4D);color:#fff;border:0}
+.cta h3{font-size:18px;color:#fff}
+.cta p{color:#D7EBDD;margin:6px 0 14px;font-size:13px;max-width:640px}
+.cta .btn{background:#fff;color:var(--brand);border-color:#fff}
+
+/* footer */
+footer{padding:10px 0 40px}
+.disclaimer{font-size:11.5px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);padding-top:14px}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(15,23,18,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:16px;width:100%;max-width:560px;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.2)}
+.modal-head{padding:16px 18px 6px;font-weight:700;font-size:16px}
+.modal-body{padding:8px 18px;overflow:auto}
+.modal-body p{margin:6px 0}
+.modal-foot{padding:12px 18px 16px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.modal-foot .left{margin-right:auto}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-grid .span2{grid-column:span 2}
+@media(max-width:480px){.form-grid{grid-template-columns:1fr}.form-grid .span2{grid-column:span 1}}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;margin-top:10px;color:var(--ink)}
+.chk input{width:auto;margin-top:3px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#16211A;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;display:flex;gap:12px;align-items:center;transition:all .2s;z-index:200;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast.err{background:#7F1D1D}
+.toast button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:3px 9px;font-weight:700;cursor:pointer}
+
+/* print */
+.print-only{display:none}
+@media print{
+  .no-print{display:none!important}
+  .print-only{display:block}
+  body{background:#fff;font-size:12px}
+  .topbar{position:static}
+  .card{box-shadow:none;break-inside:avoid;border-color:#D1D5DB}
+  td.act,th.act{display:none}
+  .wrap{max-width:none}
+  .g3-1,.g1-2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar no-print">
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo">SH</div>
+      <div><b>SaafHisab</b><small data-i18n="tagline">Har rupay ka saaf hisab</small></div>
+    </div>
+    <div class="tools">
+      <select id="bookSel" title="Business book" style="width:auto;max-width:220px"></select>
+      <button class="btn" id="langBtn" type="button">Roman Urdu</button>
+      <details class="menu">
+        <summary class="btn" data-i18n="more">More ▾</summary>
+        <div class="menu-list">
+          <button type="button" onclick="loadDemo('ecom')" data-i18n="demo_ecom">Try demo: online store (COD)</button>
+          <button type="button" onclick="loadDemo('wholesale')" data-i18n="demo_whole">Try demo: wholesale / udhaar</button>
+          <hr>
+          <button type="button" onclick="downloadBackup()" data-i18n="backup">Download backup (all books)</button>
+          <label><span data-i18n="restore">Restore from backup…</span><input type="file" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></label>
+          <button type="button" onclick="exportLedgerCsv()" data-i18n="export_csv">Export this book's ledger (CSV)</button>
+          <hr>
+          <button type="button" onclick="editAccounts()" data-i18n="edit_accounts">Accounts &amp; opening balances</button>
+          <button type="button" onclick="deleteBookFlow()" style="color:var(--red)" data-i18n="delete_book">Delete this book…</button>
+        </div>
+      </details>
+      <button class="btn" type="button" onclick="window.print()" data-i18n="pdf">PDF</button>
+      <button class="btn wa" type="button" onclick="shareWhatsApp()" data-i18n="wa">WhatsApp report</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap stack">
+
+  <div id="demoBanner" class="banner demo no-print hidden">
+    <span data-i18n="demo_banner">You are looking at demo data. Your own books are never overwritten by demos.</span>
+    <button class="btn btn-sm btn-primary" type="button" onclick="createBookFlow()" data-i18n="start_own">Start my own book</button>
+  </div>
+  <div id="backupBanner" class="banner backup no-print hidden">
+    <span id="backupText"></span>
+    <button class="btn btn-sm" type="button" onclick="downloadBackup()" data-i18n="backup_now">Download backup</button>
+  </div>
+
+  <div class="print-only">
+    <h2 id="printTitle" style="margin:0"></h2>
+    <p id="printMeta" class="muted small" style="margin:2px 0 10px"></p>
+  </div>
+
+  <section class="hero no-print">
+    <div>
+      <p class="kicker" data-i18n="kicker">Cash, COD &amp; Udhaar — one clear view</p>
+      <h1 data-i18n="hero_title">Know where every rupee is: galla, bank, couriers and udhaar</h1>
+      <p class="sub" data-i18n="hero_sub">Saved only on this device. Nothing is uploaded. Download a backup regularly.</p>
+    </div>
+    <div class="hero-ctl">
+      <label class="fld"><span data-i18n="book_name">Business name</span><input id="bookName" type="text"></label>
+      <label class="fld"><span data-i18n="period">Period</span>
+        <select id="periodSel">
+          <option value="all" data-i18n="p_all">All time</option>
+          <option value="m0" data-i18n="p_m0">This month</option>
+          <option value="m1" data-i18n="p_m1">Last month</option>
+          <option value="d90" data-i18n="p_d90">Last 90 days</option>
+          <option value="y0" data-i18n="p_y0">This year</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <!-- KPIs -->
+  <section class="grid g4">
+    <div class="card kpi">
+      <div class="top"><span class="lbl" data-i18n="k1">Total cash &amp; bank (today)</span><span id="k1b" class="badge b-green"></span></div>
+      <div class="val" id="k1v">PKR 0</div>
+      <div class="note" id="k1n"></div>
+    </div>
+    <div class="card kpi">
+      <div class="top"><span class="lbl" data-i18n="k2">Operating cash flow</span><span id="k2b" class="badge"></span></div>
+      <div class="val" id="k2v">PKR 0</div>
+      <div class="note" id="k2n"></div>
+    </div>
+    <div class="card kpi">
+      <div class="top"><span class="lbl" data-i18n="k3">Stuck money (COD + udhaar)</span><span id="k3b" class="badge"></span></div>
+      <div class="val" id="k3v" style="color:var(--amber)">PKR 0</div>
+      <div class="note" id="k3n"></div>
+    </div>
+    <div class="card kpi">
+      <div class="top"><span class="lbl" data-i18n="k4">Cash runway</span><span id="k4b" class="badge"></span></div>
+      <div class="val" id="k4v">—</div>
+      <div class="note" id="k4n"></div>
+    </div>
+  </section>
+
+  <!-- Quick entry -->
+  <section class="card no-print">
+    <div class="card-head">
+      <div><h2 data-i18n="qe_title">Add an entry</h2><p data-i18n="qe_sub">Sales, stock, kharcha, udhaar, owner money or a transfer between galla and bank.</p></div>
+    </div>
+    <form id="qeForm" class="qe" autocomplete="off">
+      <label class="fld"><span data-i18n="f_type">Type</span>
+        <select id="qeType">
+          <option value="sale" data-i18n="o_sale">Sale received (+)</option>
+          <option value="stock" data-i18n="o_stock">Stock / supplier payment (−)</option>
+          <option value="expense" data-i18n="o_exp">Expense / kharcha (−)</option>
+          <option value="udhaar_give" data-i18n="o_ugive">Udhaar given (to collect)</option>
+          <option value="udhaar_get" data-i18n="o_uget">Udhaar collected (+)</option>
+          <option value="owner_in" data-i18n="o_oin">Owner money in (+)</option>
+          <option value="owner_out" data-i18n="o_oout">Owner drawings / ghar kharcha (−)</option>
+          <option value="transfer" data-i18n="o_tr">Transfer (e.g. galla → bank)</option>
+        </select>
+      </label>
+      <div class="span2" style="display:flex;gap:8px;min-width:0">
+        <label class="fld hidden" id="qeRecvWrap" style="flex:1;min-width:0"><span data-i18n="f_which">Which udhaar?</span><select id="qeRecv"></select></label>
+        <label class="fld" style="flex:1;min-width:0"><span data-i18n="f_desc">Party / description</span><input id="qeDesc" type="text" maxlength="120" placeholder="e.g. Bolton stock, K-Electric bill, Ali Traders"></label>
+      </div>
+      <label class="fld"><span data-i18n="f_amt">Amount (PKR)</span><input id="qeAmt" type="number" min="0" step="any" inputmode="decimal" required></label>
+      <div style="display:flex;gap:8px;min-width:0">
+        <label class="fld" id="qeAccWrap" style="flex:1;min-width:0"><span id="qeAccLbl" data-i18n="f_acc">Account</span><select id="qeAcc"></select></label>
+        <label class="fld hidden" id="qeToWrap" style="flex:1;min-width:0"><span data-i18n="f_to">To</span><select id="qeTo"></select></label>
+      </div>
+      <label class="fld"><span data-i18n="f_date">Date</span><input id="qeDate" type="date"></label>
+      <button class="btn btn-primary" type="submit" data-i18n="add">+ Add</button>
+    </form>
+  </section>
+
+  <!-- Accounts + Cashflow chart -->
+  <section class="grid g1-2">
+    <div class="card">
+      <div class="card-head">
+        <div><h3 data-i18n="acc_title">Accounts</h3><p data-i18n="acc_sub">Balances today, with statement check</p></div>
+        <button class="btn btn-sm no-print" type="button" onclick="editAccounts()" data-i18n="edit">Edit</button>
+      </div>
+      <div id="accList"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3 data-i18n="ch1">Money in vs money out</h3><p id="ch1sub"></p></div></div>
+      <div class="chart-box"><canvas id="flowChart"></canvas><div id="flowEmpty" class="chart-note hidden"></div></div>
+    </div>
+  </section>
+
+  <!-- Forecast + Outflow -->
+  <section class="grid g3-1">
+    <div class="card">
+      <div class="card-head"><div><h3 data-i18n="fc_title">90-day cash forecast</h3><p data-i18n="fc_sub">Where your cash is heading if the recent pattern continues</p></div></div>
+      <div id="fcBody"></div>
+    </div>
+    <div class="card">
+      <div class="card-head"><div><h3 data-i18n="ch2">Where the money went</h3><p data-i18n="ch2sub">Payments by category (selected period)</p></div></div>
+      <div class="chart-box"><canvas id="outChart"></canvas><div id="outEmpty" class="chart-note hidden"></div></div>
+    </div>
+  </section>
+
+  <!-- Receivables -->
+  <section class="card">
+    <div class="card-head">
+      <div><h3 data-i18n="rv_title">COD &amp; udhaar to collect</h3><p data-i18n="rv_sub">Every parcel and credit sale until the money is in your account</p></div>
+      <button class="btn btn-sm btn-soft no-print" type="button" onclick="editRecv()" data-i18n="rv_add">+ Add parcel / udhaar</button>
+    </div>
+    <div class="sumline" id="rvSum"></div>
+    <div class="tabs no-print" id="rvTabs"></div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th data-i18n="t_ref">Tracking / party</th><th data-i18n="t_src">Source</th><th data-i18n="t_date">Date</th><th class="num" data-i18n="t_net">Net due</th><th class="num" data-i18n="t_recd">Received</th><th class="num" data-i18n="t_out">Outstanding</th><th data-i18n="t_status">Status</th><th class="act"></th></tr></thead>
+      <tbody id="rvBody"></tbody>
+    </table></div>
+  </section>
+
+  <!-- Ledger -->
+  <section class="card">
+    <div class="card-head">
+      <div><h3 data-i18n="lg_title">Cash &amp; bank ledger</h3><p data-i18n="lg_sub">Auto-categorised. Click Edit to fix any entry.</p></div>
+    </div>
+    <div class="filters no-print">
+      <input id="lgSearch" type="text" placeholder="Search description, amount, category…">
+      <select id="lgAcc"></select>
+      <select id="lgCat"></select>
+    </div>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th data-i18n="t_date">Date</th><th data-i18n="t_desc">Description</th><th data-i18n="t_acc">Account</th><th data-i18n="t_cat">Category</th><th class="num" data-i18n="t_amt">Amount</th><th class="num" data-i18n="t_bal">Balance</th><th class="act"></th></tr></thead>
+      <tbody id="lgBody"></tbody>
+    </table></div>
+    <div class="more no-print" id="lgMore"></div>
+  </section>
+
+  <!-- Import -->
+  <section class="card no-print">
+    <div class="card-head">
+      <div><h3 data-i18n="im_title">Import statements &amp; courier files</h3>
+      <p data-i18n="im_sub">Bank (Meezan, HBL, UBL, MCB, Alfalah…), JazzCash/Easypaisa, and courier COD files (PostEx, Leopards, TCS, Trax, M&amp;P). CSV format — Excel files: File → Save As → CSV.</p></div>
+    </div>
+    <div class="imp-actions">
+      <span class="btn btn-soft filebtn"><span data-i18n="im_bank">+ Bank / wallet statement</span><input type="file" accept=".csv,.txt,text/csv" onchange="startImport(event,'bank')"></span>
+      <span class="btn btn-soft filebtn"><span data-i18n="im_cod">+ Courier / COD file</span><input type="file" accept=".csv,.txt,text/csv" onchange="startImport(event,'cod')"></span>
+      <button class="btn" type="button" onclick="downloadSamples()" data-i18n="im_samples">Download sample files</button>
+    </div>
+    <div id="mapper" class="mapper hidden"></div>
+  </section>
+
+  <!-- CTA (shows only when CONFIG.whatsappNumber is set) -->
+  <section id="ctaCard" class="card cta no-print hidden">
+    <h3 data-i18n="cta_title">Couriers holding your money?</h3>
+    <p data-i18n="cta_sub">Send your courier payment files and bank statement on WhatsApp. We check every parcel and list exactly what is still owed to you.</p>
+    <a id="ctaBtn" class="btn" target="_blank" rel="noopener" data-i18n="cta_btn">Get a stuck-COD check on WhatsApp</a>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <p class="disclaimer" data-i18n="disclaimer">SaafHisab figures are prepared only from data entered or uploaded by the business. They are not audited or reviewed, are not prepared under any accounting or reporting framework, and no assurance is given on their accuracy or completeness. They are a management aid only; verify important figures with your own records before relying on them. The preparer accepts no liability for decisions made using these figures.</p>
+</footer>
+
+<datalist id="courierList">
+  <option value="PostEx"><option value="Leopards"><option value="TCS"><option value="Trax"><option value="M&amp;P"><option value="Call Courier"><option value="BlueEx"><option value="Rider"><option value="Daraz"><option value="Udhaar">
+</datalist>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head" id="modalTitle"></div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-foot" id="modalFoot"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   SaafHisab V4
+   ------------------------------------------------------------
+   CONFIG: set whatsappNumber to show the "stuck-COD check"
+   button. Format: country code + number, no + or spaces,
+   e.g. '923001234567'. Leave '' to hide the button.
+   ============================================================ */
+const CONFIG = {
+  whatsappNumber: '',
+  storageKey: 'saafhisab_v4',
+  legacyKey: 'hisabpulse_v3_state',
+  overdueDays: 14
+};
+
+/* ---------------- utilities ---------------- */
+const $ = id => document.getElementById(id);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const pad = n => String(n).padStart(2, '0');
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function todayLocal() { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function addDays(iso, n) { const d = new Date(iso + 'T12:00:00'); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
+function daysBetween(a, b) { return Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 86400000); }
+const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONIDX = { jan: 1, feb: 2, mar: 3, apr: 4, may: 5, jun: 6, jul: 7, aug: 8, sep: 9, oct: 10, nov: 11, dec: 12 };
+function fmtDate(iso) { if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${d} ${MON[+m - 1]} ${y}`; }
+function monthLabel(ym) { const [y, m] = ym.split('-'); return `${MON[+m - 1]} ${y.slice(2)}`; }
+function num(n) { n = Math.round(+n || 0); return (n < 0 ? '−' : '') + Math.abs(n).toLocaleString('en-PK'); }
+function fmt(n) { n = Math.round(+n || 0); return (n < 0 ? '−' : '') + 'PKR ' + Math.abs(n).toLocaleString('en-PK'); }
+function fmtShort(n) {
+  const a = Math.abs(n), s = n < 0 ? '−' : '';
+  if (a >= 1e7) return s + (a / 1e7).toFixed(a >= 1e8 ? 0 : 1) + ' Cr';
+  if (a >= 1e5) return s + (a / 1e5).toFixed(1).replace(/\.0$/, '') + ' L';
+  if (a >= 1e3) return s + Math.round(a / 1e3) + 'k';
+  return s + Math.round(a);
+}
+function parseNum(v) {
+  if (typeof v === 'number') return isFinite(v) ? v : 0;
+  if (v == null) return 0;
+  let s = String(v).trim();
+  if (!s) return 0;
+  let neg = false;
+  if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
+  if (/\bDR\.?\s*$/i.test(s)) neg = true;
+  if (/-\s*$/.test(s)) neg = true;
+  const m = s.replace(/,/g, '').match(/-?\d+(?:\.\d+)?/);
+  if (!m) return 0;
+  const n = parseFloat(m[0]);
+  if (!isFinite(n)) return 0;
+  return neg ? -Math.abs(n) : n;
+}
+function isoOk(y, mo, d) {
+  if (!(y > 1990 && y < 2100 && mo >= 1 && mo <= 12 && d >= 1 && d <= 31)) return null;
+  return `${y}-${pad(mo)}-${pad(d)}`;
+}
+const yy = y => (y < 100 ? 2000 + y : y);
+/* Pakistani banks use day-first dates. Accepts 2026-11-03, 03/11/2026, 03-11-26, 03-Nov-2026, 3 Nov 2026, Nov 3, 2026 */
+function parseDate(v) {
+  if (v == null) return null;
+  let s = String(v).trim();
+  if (!s) return null;
+  s = s.replace(/[ T]\d{1,2}:\d{2}.*$/, '').trim();
+  let m;
+  if ((m = s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})$/))) return isoOk(+m[1], +m[2], +m[3]);
+  if ((m = s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})$/))) {
+    const a = +m[1], b = +m[2], y = yy(+m[3]);
+    if (b > 12 && a <= 12) return isoOk(y, a, b);
+    return isoOk(y, b, a);
+  }
+  if ((m = s.match(/^(\d{1,2})[-\s\/.]*([A-Za-z]{3,9})[-\s\/.,]*(\d{2,4})$/))) {
+    const mo = MONIDX[m[2].slice(0, 3).toLowerCase()];
+    return mo ? isoOk(yy(+m[3]), mo, +m[1]) : null;
+  }
+  if ((m = s.match(/^([A-Za-z]{3,9})[-\s\/.]*(\d{1,2})(?:st|nd|rd|th)?[-\s\/.,]*(\d{2,4})$/))) {
+    const mo = MONIDX[m[1].slice(0, 3).toLowerCase()];
+    return mo ? isoOk(yy(+m[3]), mo, +m[2]) : null;
+  }
+  return null;
+}
+function downloadBlob(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ---------------- language ---------------- */
+const I18N = {
+  en: {},
+  ur: {
+    tagline: 'Har rupay ka saaf hisab', more: 'Aur ▾', demo_ecom: 'Demo dekhein: online store (COD)', demo_whole: 'Demo dekhein: wholesale / udhaar',
+    backup: 'Backup download karein (sab books)', restore: 'Backup se wapas laayein…', export_csv: 'Is book ka khata (CSV)', edit_accounts: 'Accounts aur opening balance',
+    delete_book: 'Yeh book delete karein…', pdf: 'PDF', wa: 'WhatsApp report',
+    demo_banner: 'Yeh demo data hai. Demo kabhi aap ki apni book ko overwrite nahi karta.', start_own: 'Apni book shuru karein', backup_now: 'Backup download karein',
+    kicker: 'Cash, COD aur Udhaar — ek jagah', hero_title: 'Har rupay ka pata: galla, bank, courier aur udhaar',
+    hero_sub: 'Data sirf is device par save hota hai. Kuch upload nahi hota. Backup zaroor lete rahein.',
+    book_name: 'Karobar ka naam', period: 'Muddat', p_all: 'Shuru se ab tak', p_m0: 'Is mahine', p_m1: 'Pichle mahine', p_d90: 'Pichle 90 din', p_y0: 'Is saal',
+    k1: 'Kul cash — galla + bank (aaj)', k2: 'Karobar ka cash flow', k3: 'Phansa hua paisa (COD + udhaar)', k4: 'Cash kitne mahine chalega',
+    qe_title: 'Nayi entry', qe_sub: 'Sale, maal, kharcha, udhaar, maalik ka paisa ya galla se bank transfer.',
+    f_type: 'Qisam', f_which: 'Kaunsa udhaar?', f_desc: 'Party / tafseel', f_amt: 'Raqam (PKR)', f_acc: 'Account', f_to: 'Kis account mein', f_date: 'Tareekh', add: '+ Shamil karein',
+    o_sale: 'Sale ka paisa aaya (+)', o_stock: 'Maal / supplier ko payment (−)', o_exp: 'Kharcha (−)', o_ugive: 'Udhaar diya (wasool karna hai)', o_ugive2: '', o_uget: 'Udhaar wasool hua (+)',
+    o_oin: 'Maalik ne paisa daala (+)', o_oout: 'Maalik ne nikala / ghar kharcha (−)', o_tr: 'Transfer (galla → bank)',
+    acc_title: 'Accounts', acc_sub: 'Aaj ka balance aur statement check', edit: 'Badlein',
+    ch1: 'Paisa aaya vs paisa gaya', fc_title: '90 din ka cash forecast', fc_sub: 'Agar haal jaisa chal raha hai waisa chale to cash kahan jayega',
+    ch2: 'Paisa kahan gaya', ch2sub: 'Category ke hisab se payments',
+    rv_title: 'COD aur udhaar — wasooli list', rv_sub: 'Har parcel aur udhaar jab tak paisa account mein na aa jaye', rv_add: '+ Parcel / udhaar',
+    t_ref: 'Tracking / party', t_src: 'Zariya', t_date: 'Tareekh', t_net: 'Kul wajib', t_recd: 'Mila', t_out: 'Baaqi', t_status: 'Haalat',
+    lg_title: 'Cash aur bank khata', lg_sub: 'Khud-ba-khud category. Ghalti ho to Edit dabayein.', t_desc: 'Tafseel', t_acc: 'Account', t_cat: 'Category', t_amt: 'Raqam', t_bal: 'Balance',
+    im_title: 'Bank statement aur courier file import', im_sub: 'Bank (Meezan, HBL, UBL, MCB, Alfalah…), JazzCash/Easypaisa aur courier COD files. CSV format — Excel ho to Save As → CSV.',
+    im_bank: '+ Bank / wallet statement', im_cod: '+ Courier / COD file', im_samples: 'Sample files download karein',
+    cta_title: 'Courier aap ka paisa roke hue hai?', cta_sub: 'Courier payment files aur bank statement WhatsApp karein. Hum har parcel check kar ke batayenge ke kitna paisa abhi baaqi hai.', cta_btn: 'WhatsApp par stuck-COD check',
+    disclaimer: 'SaafHisab ke figures sirf karobar ke diye hue data se bante hain. Yeh audit ya review nahi hote, kisi accounting framework ke mutabiq tayyar nahi kiye jaate, aur in ki durustagi ki koi zamanat nahi. Yeh sirf intizami madad ke liye hain; aham faislon se pehle apne record se tasdeeq karein. Tayyar karne wala in figures par kiye gaye faislon ka zimmedar nahi.'
+  }
+};
+function t(key, fallback) { return (DB && DB.lang === 'ur' && I18N.ur[key]) || fallback; }
+const EN_TEXT = {};
+function applyLang() {
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (!(k in EN_TEXT)) EN_TEXT[k] = el.textContent;
+    el.textContent = (DB.lang === 'ur' && I18N.ur[k]) || EN_TEXT[k];
+  });
+  $('langBtn').textContent = DB.lang === 'ur' ? 'English' : 'Roman Urdu';
+  document.documentElement.lang = DB.lang === 'ur' ? 'ur-Latn' : 'en';
+}
+
+/* ---------------- categories ---------------- */
+const CATS = {
+  in: ['Sales', 'COD Settlement', 'Receivable Collected', 'Owner Capital', 'Loan Received', 'Other Inflow'],
+  out: ['Inventory / Stock', 'Ads & Marketing', 'Payroll', 'Rent & Utilities', 'Courier & Delivery', 'Bank Charges & Tax', 'Operating Expense', 'Owner Drawings', 'Loan Repayment']
+};
+const NON_OPERATING = new Set(['Owner Capital', 'Loan Received', 'Owner Drawings', 'Loan Repayment', 'Transfer']);
+const RULES_IN = [
+  ['COD Settlement', ['POSTEX', 'LEOPARDS', 'LEOPARD', 'TCS', 'TRAX', 'M&P', 'CALL COURIER', 'CALLCOURIER', 'BLUEEX', 'BLUE EX', 'DIGIDOKAAN', 'COD']],
+  ['Loan Received', ['LOAN', 'FINANCING', 'DISBURSEMENT', 'DISB', 'QARZ']],
+  ['Owner Capital', ['CAPITAL', 'OWNER', 'INVESTMENT', 'PARTNER']],
+  ['Receivable Collected', ['COLLECTED', 'RECOVERY', 'WASOOLI', 'UDHAAR']],
+  ['Sales', ['SALE', 'SALES', 'COUNTER', 'INVOICE', 'INV', 'CUSTOMER', 'ORDER', 'DARAZ', 'SHOPIFY', 'ADVANCE']]
+];
+const RULES_OUT = [
+  ['Ads & Marketing', ['META', 'FACEBOOK', 'FACEBK', 'FB', 'INSTAGRAM', 'IG', 'TIKTOK', 'GOOGLE ADS', 'GOOGLE', 'ADS', 'ADVERT', 'ADVERTISING', 'MARKETING', 'INFLUENCER']],
+  ['Courier & Delivery', ['POSTEX', 'LEOPARDS', 'TCS', 'TRAX', 'M&P', 'CALL COURIER', 'SHIPPING', 'DELIVERY', 'COURIER', 'RIDER', 'BYKEA']],
+  ['Payroll', ['SALARY', 'SALARIES', 'STAFF', 'WAGES', 'WAGE', 'TANKHA', 'PAYROLL']],
+  ['Rent & Utilities', ['K-ELECTRIC', 'KELECTRIC', 'K ELECTRIC', 'SSGC', 'RENT', 'KIRAYA', 'PTCL', 'UTILITY', 'UTILITIES', 'ELECTRICITY', 'GAS', 'WATER', 'INTERNET', 'GODOWN', 'BILL']],
+  ['Loan Repayment', ['LOAN', 'INSTALLMENT', 'INSTALMENT', 'EMI', 'MARKUP']],
+  ['Bank Charges & Tax', ['CHARGES', 'CHARGE', 'FED', 'WHT', 'TAX', 'EXCISE', 'SMS', 'COMMISSION', 'ZAKAT', 'FBR']],
+  ['Owner Drawings', ['DRAWINGS', 'DRAWING', 'PERSONAL', 'HOME', 'GHAR']],
+  ['Inventory / Stock', ['STOCK', 'WHOLESALE', 'SUPPLIER', 'IMPORT', 'PURCHASE', 'INVENTORY', 'MAAL', 'PACKAGING', 'PACKING', 'RAW MATERIAL']]
+];
+const wordRe = {};
+function hasWord(text, w) {
+  if (!wordRe[w]) wordRe[w] = new RegExp('(^|[^A-Z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^A-Z0-9]|$)');
+  return wordRe[w].test(text);
+}
+function categorize(desc, amount) {
+  const d = String(desc || '').toUpperCase();
+  const rules = amount >= 0 ? RULES_IN : RULES_OUT;
+  for (const [cat, words] of rules) if (words.some(w => hasWord(d, w))) return cat;
+  return amount >= 0 ? 'Other Inflow' : 'Operating Expense';
+}
+
+/* ---------------- storage ---------------- */
+let DB;
+function newBook(name, demo) {
+  return {
+    id: uid(), name: name || 'My Business', demo: demo || null, created: todayLocal(), nextSeq: 1,
+    accounts: [
+      { id: 'cash', name: 'Galla / Cash', opening: 0 },
+      { id: 'bank', name: 'Bank Account', opening: 0 },
+      { id: 'wallet', name: 'JazzCash / Easypaisa', opening: 0 }
+    ],
+    txns: [], recv: []
+  };
+}
+function sanitizeBook(b) {
+  b.accounts = Array.isArray(b.accounts) && b.accounts.length ? b.accounts : newBook().accounts;
+  b.txns = Array.isArray(b.txns) ? b.txns : [];
+  b.recv = Array.isArray(b.recv) ? b.recv : [];
+  b.nextSeq = b.nextSeq || (b.txns.reduce((m, x) => Math.max(m, x.seq || 0), 0) + 1);
+  b.name = b.name || 'My Business';
+  return b;
+}
+function loadDB() {
+  try {
+    const raw = localStorage.getItem(CONFIG.storageKey);
+    if (raw) {
+      const d = JSON.parse(raw);
+      if (d && d.books && Object.keys(d.books).length) {
+        Object.values(d.books).forEach(sanitizeBook);
+        if (!d.books[d.activeId]) d.activeId = Object.keys(d.books)[0];
+        return d;
+      }
+    }
+  } catch (e) { /* fall through */ }
+  const d = { version: 4, lang: 'en', activeId: null, books: {}, lastBackup: null };
+  try {
+    const old = JSON.parse(localStorage.getItem(CONFIG.legacyKey) || 'null');
+    if (old && ((old.bank && old.bank.length) || (old.cod && old.cod.length))) {
+      const b = migrateV3(old);
+      d.books[b.id] = b;
+      d.activeId = b.id;
+    }
+  } catch (e) { /* ignore */ }
+  if (!d.activeId) { const b = makeDemo('ecom'); d.books[b.id] = b; d.activeId = b.id; }
+  return d;
+}
+function saveDB() {
+  try { localStorage.setItem(CONFIG.storageKey, JSON.stringify(DB)); }
+  catch (e) { toast('Could not save — browser storage is full or blocked. Download a backup now.', 'err'); }
+}
+const B = () => DB.books[DB.activeId];
+const accName = (b, id) => (b.accounts.find(a => a.id === id) || { name: id }).name;
+
+function addTxn(b, x) {
+  const amount = +x.amount || 0;
+  const txn = {
+    id: uid(), seq: b.nextSeq++, date: x.date || todayLocal(), desc: String(x.desc || '').slice(0, 200), amount,
+    account: x.account || 'bank', category: x.category || categorize(x.desc, amount), catManual: !!x.catManual,
+    recvId: x.recvId || null, transferId: x.transferId || null, source: x.source || 'manual'
+  };
+  b.txns.push(txn);
+  return txn;
+}
+function addTransfer(b, from, to, amt, date, desc) {
+  const tid = uid();
+  addTxn(b, { date, desc: desc || `Transfer to ${accName(b, to)}`, amount: -amt, account: from, category: 'Transfer', catManual: true, transferId: tid });
+  addTxn(b, { date, desc: desc || `Transfer from ${accName(b, from)}`, amount: amt, account: to, category: 'Transfer', catManual: true, transferId: tid });
+}
+
+/* V3 (HisabPulse) data migration */
+function migrateV3(old) {
+  const b = newBook(old.clientName || 'My Business');
+  const rows = (old.bank || []).map(r => ({
+    date: parseDate(r.Date) || todayLocal(), desc: r.Description || r.Narration || '',
+    debit: Math.abs(parseNum(r.Debit)), credit: Math.abs(parseNum(r.Credit)), bal: parseNum(r.Balance)
+  }));
+  if (rows.length) {
+    const f = rows[0];
+    b.accounts[1].opening = (f.debit === 0 && f.credit === 0) ? f.bal : f.bal - f.credit + f.debit;
+  }
+  rows.forEach((r, i) => {
+    if (i === 0 && r.debit === 0 && r.credit === 0) return;
+    if (r.debit === 0 && r.credit === 0) return;
+    addTxn(b, { date: r.date, desc: r.desc, amount: r.credit - r.debit, account: 'bank', source: 'v3' });
+  });
+  (old.cod || []).forEach(c => {
+    const credit = /market credit|receivable/i.test(c.Courier || '');
+    b.recv.push({
+      id: uid(), kind: credit ? 'credit' : 'courier', ref: String(c.TrackingID || 'Item'), source: credit ? 'Udhaar' : (c.Courier || 'Courier'),
+      date: parseDate(c.Date) || todayLocal(), amount: Math.abs(parseNum(c.CODAmount)), fee: Math.abs(parseNum(c.Fee)),
+      status: normStatus(c.Status), settledExt: /^(yes|y|paid|settled)$/i.test(String(c.Settled || '').trim()), note: ''
+    });
+  });
+  return b;
+}
+
+/* ---------------- demo data ---------------- */
+function makeDemo(kind) {
+  if (kind === 'wholesale') {
+    const b = newBook('Demo — Bolton Wholesale Traders', 'wholesale');
+    b.accounts[0].opening = 120000; b.accounts[1].name = 'Meezan Current A/C'; b.accounts[1].opening = 530000; b.accounts[2].opening = 0;
+    const hy = { id: uid(), kind: 'credit', ref: 'Hyderi Mobile Zone', source: 'Udhaar', date: '2026-10-28', amount: 48000, fee: 0, status: 'Delivered', settledExt: false, note: '' };
+    [['09', .9], ['10', 1], ['11', 1.05]].forEach(([m, f]) => {
+      const d = day => `2026-${m}-${day}`;
+      addTxn(b, { date: d('04'), desc: 'RAAST CR SADDAR DEALER - SALES INV', amount: Math.round(240000 * f), account: 'bank' });
+      addTxn(b, { date: d('09'), desc: 'IBFT DR IMPORT CLEARING / SUPPLIER', amount: -Math.round(310000 * f), account: 'bank' });
+      addTxn(b, { date: d('15'), desc: 'CASH SALE COUNTER RECEIPTS', amount: Math.round(175000 * f), account: 'cash' });
+      addTransfer(b, 'cash', 'bank', 150000, d('16'), 'CASH DEPOSITED IN MEEZAN');
+      addTxn(b, { date: d('22'), desc: 'BILL PAY K-ELECTRIC + GODOWN RENT', amount: -68000, account: 'bank' });
+      addTxn(b, { date: d('26'), desc: 'STAFF SALARIES CASH', amount: -55000, account: 'cash' });
+      addTxn(b, { date: d('27'), desc: 'UDHAAR COLLECTED: AL-MADINA TRADERS', amount: 40000, account: 'cash' });
+      addTxn(b, { date: d('28'), desc: 'SMS ALERT CHARGES + FED', amount: -350, account: 'bank' });
+    });
+    b.recv.push(hy);
+    addTxn(b, { date: '2026-11-15', desc: 'UDHAAR COLLECTED: Hyderi Mobile Zone', amount: 20000, account: 'cash', category: 'Receivable Collected', catManual: true, recvId: hy.id });
+    b.recv.push({ id: uid(), kind: 'credit', ref: 'Al-Karam Mobile Shop', source: 'Udhaar', date: '2026-11-20', amount: 85000, fee: 0, status: 'Delivered', settledExt: false, note: '' });
+    b.recv.push({ id: uid(), kind: 'credit', ref: 'Tariq Road Electronics', source: 'Udhaar', date: '2026-11-25', amount: 62000, fee: 0, status: 'Delivered', settledExt: false, note: '' });
+    return b;
+  }
+  const b = newBook('Demo — Karachi D2C Store', 'ecom');
+  b.accounts[0].opening = 25000; b.accounts[1].name = 'Meezan Bank'; b.accounts[1].opening = 420000; b.accounts[2].name = 'JazzCash'; b.accounts[2].opening = 15000;
+  [['09', .85], ['10', .95], ['11', 1]].forEach(([m, f]) => {
+    const d = day => `2026-${m}-${day}`;
+    addTxn(b, { date: d('03'), desc: 'IBFT CR POSTEX SETTLEMENT BATCH', amount: Math.round(185000 * f), account: 'bank' });
+    addTxn(b, { date: d('05'), desc: 'RAAST DR BOLTON MARKET WHOLESALE STOCK', amount: -Math.round(145000 * f), account: 'bank' });
+    addTxn(b, { date: d('08'), desc: 'POS INTL META ADS FB/IG', amount: -Math.round(62000 * f), account: 'bank' });
+    addTxn(b, { date: d('11'), desc: 'IBFT CR LEOPARDS COURIER COD PAYOUT', amount: Math.round(142500 * f), account: 'bank' });
+    addTxn(b, { date: d('12'), desc: 'JAZZCASH RECEIVED - ORDER ADVANCE', amount: 22000, account: 'wallet' });
+    addTxn(b, { date: d('14'), desc: 'TIKTOK ADS TOPUP', amount: -18000, account: 'wallet' });
+    addTxn(b, { date: d('18'), desc: 'PACKAGING MATERIAL - SHERSHAH', amount: -12000, account: 'cash' });
+    addTxn(b, { date: d('20'), desc: 'COUNTER SALE WALK-IN', amount: 30000, account: 'cash' });
+    addTxn(b, { date: d('22'), desc: 'BILL PAY K-ELECTRIC + OFFICE RENT', amount: -38000, account: 'bank' });
+    addTransfer(b, 'cash', 'bank', 20000, d('24'), 'CASH DEPOSITED IN BANK');
+    addTxn(b, { date: d('25'), desc: 'BANK CHARGES / FED', amount: -850, account: 'bank' });
+    addTxn(b, { date: d('28'), desc: 'IBFT DR STAFF SALARIES', amount: -115000, account: 'bank' });
+  });
+  [
+    ['PX-883990', 'PostEx', '2026-11-05', 9600, 280, 'Delivered'],
+    ['PX-884301', 'PostEx', '2026-11-12', 4500, 230, 'Delivered'],
+    ['TRX-55120', 'Trax', '2026-11-18', 5400, 240, 'Returned'],
+    ['LP-339044', 'Leopards', '2026-11-24', 3800, 200, 'Returned'],
+    ['PX-884195', 'PostEx', '2026-11-26', 6200, 250, 'Delivered'],
+    ['LP-339012', 'Leopards', '2026-11-27', 8500, 310, 'Delivered'],
+    ['TCS-99102', 'TCS', '2026-11-28', 11200, 380, 'Delivered'],
+    ['PX-884322', 'PostEx', '2026-12-01', 7800, 260, 'In Transit']
+  ].forEach(([ref, src, date, amt, fee, st]) => b.recv.push({ id: uid(), kind: 'courier', ref, source: src, date, amount: amt, fee, status: st, settledExt: false, note: '' }));
+  return b;
+}
+function loadDemo(kind) {
+  closeMenus();
+  Object.values(DB.books).filter(b => b.demo === kind).forEach(b => delete DB.books[b.id]);
+  const b = makeDemo(kind);
+  DB.books[b.id] = b;
+  DB.activeId = b.id;
+  UI.ledgerLimit = 50;
+  saveDB(); renderAll();
+  toast('Demo loaded in its own book — your data is untouched');
+}
+
+/* ---------------- calculations ---------------- */
+let UI = { period: 'all', ledgerLimit: 50, lgSearch: '', lgAcc: '', lgCat: '', rvTab: 'open', collectPct: 70, pending: null };
+let CUR = null;
+
+function computeLedger(b) {
+  const sorted = [...b.txns].sort((x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : (x.seq || 0) - (y.seq || 0)));
+  const run = {}; b.accounts.forEach(a => { run[a.id] = +a.opening || 0; });
+  const bal = new Map();
+  sorted.forEach(x => { run[x.account] = (run[x.account] || 0) + x.amount; bal.set(x.id, run[x.account]); });
+  return { sorted, closing: run, bal };
+}
+function balanceAt(b, accId, iso) {
+  const a = b.accounts.find(z => z.id === accId);
+  let s = a ? +a.opening || 0 : 0;
+  b.txns.forEach(x => { if (x.account === accId && x.date <= iso) s += x.amount; });
+  return s;
+}
+function paidMap(b) { const m = {}; b.txns.forEach(x => { if (x.recvId) m[x.recvId] = (m[x.recvId] || 0) + x.amount; }); return m; }
+function normStatus(s) {
+  s = String(s || '').trim();
+  if (!s) return 'Delivered';
+  if (/return|rto|refus|cancel/i.test(s)) return 'Returned';
+  if (/deliver/i.test(s)) return 'Delivered';
+  return 'In Transit';
+}
+function recvInfo(r, pm, today) {
+  const net = (+r.amount || 0) - (+r.fee || 0);
+  const paid = pm[r.id] || 0;
+  const age = daysBetween(r.date, today);
+  let state, outstanding = 0;
+  if (r.status === 'Returned') state = 'returned';
+  else if (r.settledExt || paid >= net - 0.5) state = 'settled';
+  else if (r.status === 'In Transit') { state = 'transit'; outstanding = Math.max(0, net - paid); }
+  else { state = 'open'; outstanding = Math.max(0, net - paid); }
+  const overdue = state === 'open' && age > CONFIG.overdueDays;
+  return { net, paid, age, state, outstanding, overdue };
+}
+function periodRange(p) {
+  const td = todayLocal(), y = +td.slice(0, 4), m = +td.slice(5, 7);
+  if (p === 'm0') return [`${y}-${pad(m)}-01`, td];
+  if (p === 'm1') { const py = m === 1 ? y - 1 : y, pm = m === 1 ? 12 : m - 1; return [`${py}-${pad(pm)}-01`, `${py}-${pad(pm)}-31`]; }
+  if (p === 'd90') return [addDays(td, -90), td];
+  if (p === 'y0') return [`${y}-01-01`, td];
+  return null;
+}
+function inPeriod(x) { const r = periodRange(UI.period); return !r || (x.date >= r[0] && x.date <= r[1]); }
+function monthlyOps(b) {
+  const m = {};
+  b.txns.forEach(x => {
+    if (NON_OPERATING.has(x.category)) return;
+    const k = x.date.slice(0, 7);
+    m[k] = m[k] || { in: 0, out: 0 };
+    if (x.amount >= 0) m[k].in += x.amount; else m[k].out += -x.amount;
+  });
+  let keys = Object.keys(m).sort();
+  const cur = todayLocal().slice(0, 7);
+  if (keys.length > 1 && keys[keys.length - 1] === cur) keys = keys.slice(0, -1); // skip the current part-month
+  keys = keys.slice(-3);
+  const n = keys.length;
+  const avgIn = n ? keys.reduce((s, k) => s + m[k].in, 0) / n : 0;
+  const avgOut = n ? keys.reduce((s, k) => s + m[k].out, 0) / n : 0;
+  return { months: keys, avgIn, avgOut, avgNet: avgIn - avgOut };
+}
+
+/* ---------------- rendering ---------------- */
+function renderAll() {
+  const b = B();
+  CUR = { b, L: computeLedger(b), pm: paidMap(b), today: todayLocal() };
+  applyLang();
+  renderBooks();
+  $('bookName').value = b.name;
+  $('periodSel').value = UI.period;
+  $('demoBanner').classList.toggle('hidden', !b.demo);
+  renderBackupBanner();
+  renderQeSelects();
+  renderKPIs();
+  renderAccounts();
+  renderCharts();
+  renderForecast();
+  renderRecv();
+  renderLedger();
+  renderCTA();
+  $('printTitle').textContent = `${b.name} — SaafHisab summary`;
+  $('printMeta').textContent = `Period: ${$('periodSel').selectedOptions[0].textContent} · Printed ${fmtDate(CUR.today)}`;
+}
+function renderBooks() {
+  const books = Object.values(DB.books).sort((a, c) => a.name.localeCompare(c.name));
+  $('bookSel').innerHTML = books.map(b => `<option value="${esc(b.id)}" ${b.id === DB.activeId ? 'selected' : ''}>${esc(b.name)}</option>`).join('') + '<option value="__new">+ New business book…</option>';
+}
+function renderBackupBanner() {
+  const real = Object.values(DB.books).filter(b => !b.demo && (b.txns.length || b.recv.length));
+  const days = DB.lastBackup ? daysBetween(DB.lastBackup, todayLocal()) : null;
+  const show = real.length && (days === null || days >= 7);
+  $('backupBanner').classList.toggle('hidden', !show);
+  if (show) $('backupText').textContent = days === null
+    ? 'Your books live only in this browser. If browser data is cleared they are gone — keep a backup file.'
+    : `Last backup was ${days} days ago. Download a fresh one to stay safe.`;
+}
+function setBadge(id, text, cls) { const e = $(id); e.textContent = text; e.className = 'badge ' + cls; }
+
+function renderKPIs() {
+  const { b, L, pm, today } = CUR;
+  const total = Object.values(L.closing).reduce((s, v) => s + v, 0);
+  const negAcc = b.accounts.filter(a => (L.closing[a.id] || 0) < 0);
+  $('k1v').textContent = fmt(total);
+  $('k1n').textContent = b.accounts.map(a => `${a.name.split(/[\/(]/)[0].trim()} ${fmtShort(L.closing[a.id] || 0)}`).join(' · ');
+  if (total < 0) setBadge('k1b', 'Overdrawn', 'b-red');
+  else if (negAcc.length) setBadge('k1b', `${negAcc.length} account below zero`, 'b-amber');
+  else setBadge('k1b', 'Liquid', 'b-green');
+
+  const tx = b.txns.filter(inPeriod);
+  let opIn = 0, opOut = 0, netAll = 0;
+  tx.forEach(x => {
+    if (x.category !== 'Transfer') netAll += x.amount;
+    if (NON_OPERATING.has(x.category)) return;
+    if (x.amount >= 0) opIn += x.amount; else opOut += -x.amount;
+  });
+  const op = opIn - opOut;
+  $('k2v').textContent = (op > 0 ? '+' : '') + fmt(op);
+  $('k2v').style.color = op < 0 ? 'var(--red)' : 'var(--ink)';
+  $('k2n').textContent = `In ${fmtShort(opIn)} · Out ${fmtShort(opOut)} · Net change incl. owner & loans ${fmtShort(netAll)}`;
+  if (!tx.length) setBadge('k2b', 'No entries', 'b-grey');
+  else setBadge('k2b', op >= 0 ? 'Cash positive' : 'Burning cash', op >= 0 ? 'b-green' : 'b-red');
+
+  let stuck = 0, stuckN = 0, overdue = 0, overdueN = 0, transit = 0, cDel = 0, cRet = 0;
+  b.recv.forEach(r => {
+    const i = recvInfo(r, pm, today);
+    if (i.state === 'open') { stuck += i.outstanding; stuckN++; }
+    if (i.overdue) { overdue += i.outstanding; overdueN++; }
+    if (i.state === 'transit') transit += i.outstanding;
+    if (r.kind === 'courier') { if (r.status === 'Returned') cRet++; else if (r.status === 'Delivered') cDel++; }
+  });
+  $('k3v').textContent = fmt(stuck);
+  $('k3n').textContent = `${stuckN} open · ${overdueN} overdue (${fmtShort(overdue)})` + (transit ? ` · in transit ${fmtShort(transit)}` : '');
+  if (!stuckN) setBadge('k3b', 'All collected', 'b-green');
+  else if (overdueN) setBadge('k3b', `${overdueN} overdue`, 'b-red');
+  else setBadge('k3b', 'To collect', 'b-amber');
+  CUR.stuck = stuck; CUR.transit = transit; CUR.overdue = overdue; CUR.overdueN = overdueN; CUR.stuckN = stuckN;
+  CUR.returnRate = (cDel + cRet) ? cRet / (cDel + cRet) : 0;
+  CUR.total = total; CUR.op = op;
+
+  const mo = monthlyOps(b);
+  CUR.mo = mo;
+  let runwayText = '—', rnote = '', rb = ['Not enough data', 'b-grey'];
+  if (mo.months.length) {
+    if (mo.avgNet >= 0) { runwayText = 'Cash positive'; rb = ['Healthy', 'b-green']; rnote = `Avg monthly surplus ${fmtShort(mo.avgNet)} (last ${mo.months.length} mo)`; }
+    else {
+      const months = total > 0 ? total / -mo.avgNet : 0;
+      runwayText = months >= 36 ? '36+ months' : `${months.toFixed(1)} months`;
+      rb = months < 3 ? ['Critical', 'b-red'] : months < 6 ? ['Watch', 'b-amber'] : ['OK', 'b-green'];
+      rnote = `Avg monthly burn ${fmtShort(-mo.avgNet)} (last ${mo.months.length} mo)`;
+    }
+  }
+  if (cDel + cRet) rnote += ` · Courier return rate ${(CUR.returnRate * 100).toFixed(1)}%`;
+  $('k4v').textContent = runwayText;
+  $('k4n').textContent = rnote;
+  setBadge('k4b', rb[0], rb[1]);
+}
+
+function renderAccounts() {
+  const { b, L } = CUR;
+  $('accList').innerHTML = b.accounts.map(a => {
+    const bal = L.closing[a.id] || 0;
+    let check = '';
+    if (a.stmtBalance != null && a.stmtDate) {
+      const ours = balanceAt(b, a.id, a.stmtDate);
+      const diff = Math.round(ours - a.stmtBalance);
+      check = diff === 0
+        ? `<div class="check pos">✓ Matches statement balance on ${fmtDate(a.stmtDate)}</div>`
+        : `<div class="check neg">⚠ Differs from statement (${fmtDate(a.stmtDate)}) by ${fmt(diff)}</div>`;
+    }
+    const n = b.txns.filter(x => x.account === a.id).length;
+    return `<div class="acc"><div><div class="nm">${esc(a.name)}</div><div class="muted small">Opening ${fmt(a.opening || 0)} · ${n} entries</div>${check}</div><div class="bal ${bal < 0 ? 'neg' : ''}">${fmt(bal)}</div></div>`;
+  }).join('');
+}
+
+const charts = {};
+const PALETTE = ['#14532D', '#1F7A4D', '#4CAF7A', '#9BD3AE', '#D97706', '#F59E0B', '#B91C1C', '#64748B', '#0F766E', '#A3A3A3'];
+function renderCharts() {
+  const { b } = CUR;
+  const tx = b.txns.filter(x => inPeriod(x) && x.category !== 'Transfer');
+  const ok = typeof Chart !== 'undefined';
+  ['flow', 'out'].forEach(k => { if (charts[k]) { charts[k].destroy(); charts[k] = null; } });
+  const showEmpty = (key, msg) => { $(key + 'Chart').classList.add('hidden'); const e = $(key + 'Empty'); e.textContent = msg; e.classList.remove('hidden'); };
+  const showChart = key => { $(key + 'Chart').classList.remove('hidden'); $(key + 'Empty').classList.add('hidden'); };
+  if (!ok) { showEmpty('flow', 'Charts could not load (no internet?). Your numbers are still correct.'); showEmpty('out', ''); return; }
+  if (!tx.length) { showEmpty('flow', 'No entries in this period yet.'); showEmpty('out', 'No payments in this period.'); $('ch1sub').textContent = ''; return; }
+
+  const dates = tx.map(x => x.date).sort();
+  const byMonth = daysBetween(dates[0], dates[dates.length - 1]) > 45;
+  const agg = new Map();
+  tx.forEach(x => {
+    const k = byMonth ? x.date.slice(0, 7) : x.date;
+    if (!agg.has(k)) agg.set(k, { in: 0, out: 0 });
+    const v = agg.get(k);
+    if (x.amount >= 0) v.in += x.amount; else v.out += -x.amount;
+  });
+  const keys = [...agg.keys()].sort();
+  $('ch1sub').textContent = byMonth ? 'Monthly totals (transfers excluded)' : 'Daily totals (transfers excluded)';
+  showChart('flow');
+  charts.flow = new Chart($('flowChart'), {
+    type: 'bar',
+    data: {
+      labels: keys.map(k => (byMonth ? monthLabel(k) : fmtDate(k).slice(0, 6))),
+      datasets: [
+        { label: 'Money in', data: keys.map(k => Math.round(agg.get(k).in)), backgroundColor: '#1F7A4D', borderRadius: 5, maxBarThickness: 34 },
+        { label: 'Money out', data: keys.map(k => Math.round(agg.get(k).out)), backgroundColor: '#D97706', borderRadius: 5, maxBarThickness: 34 }
+      ]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false,
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.raw)}` } } },
+      scales: { y: { ticks: { callback: v => fmtShort(v) }, grid: { color: '#EEF1EC' } }, x: { grid: { display: false } } }
+    }
+  });
+
+  const cat = {};
+  tx.forEach(x => { if (x.amount < 0) cat[x.category] = (cat[x.category] || 0) + -x.amount; });
+  const ck = Object.keys(cat).sort((a, c) => cat[c] - cat[a]);
+  if (!ck.length) { showEmpty('out', 'No payments in this period.'); return; }
+  showChart('out');
+  charts.out = new Chart($('outChart'), {
+    type: 'doughnut',
+    data: { labels: ck, datasets: [{ data: ck.map(k => Math.round(cat[k])), backgroundColor: ck.map((_, i) => PALETTE[i % PALETTE.length]), borderWidth: 0 }] },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false, cutout: '64%',
+      plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } }, tooltip: { callbacks: { label: c => `${c.label}: ${fmt(c.raw)}` } } }
+    }
+  });
+}
+
+function renderForecast() {
+  const { mo, total, stuck, transit, returnRate } = CUR;
+  if (!mo.months.length) { $('fcBody').innerHTML = '<div class="empty">Add at least one month of entries to see a forecast.</div>'; return; }
+  const pct = Math.min(100, Math.max(0, +UI.collectPct || 0)) / 100;
+  const recovery = stuck * pct + transit * (1 - returnRate) * pct;
+  let open = total;
+  const rows = [['Next 30 days', recovery], ['Days 31–60', 0], ['Days 61–90', 0]].map(([lbl, rec]) => {
+    const close = open + mo.avgIn - mo.avgOut + rec;
+    const r = { lbl, open, inn: mo.avgIn, out: mo.avgOut, rec, close };
+    open = close;
+    return r;
+  });
+  const firstNeg = rows.find(r => r.close < 0);
+  $('fcBody').innerHTML = `
+    <div class="tbl-wrap"><table class="fc">
+      <thead><tr><th>Period</th><th class="num">Opening</th><th class="num">Expected in</th><th class="num">Expected out</th><th class="num">Stuck money recovered</th><th class="num">Closing</th></tr></thead>
+      <tbody>${rows.map(r => `<tr class="${r.close < 0 ? 'warn' : ''}"><td class="nowrap"><b>${r.lbl}</b></td><td class="num">${num(r.open)}</td><td class="num pos">+${num(r.inn)}</td><td class="num neg">−${num(r.out)}</td><td class="num">${r.rec ? '+' + num(r.rec) : '—'}</td><td class="num ${r.close < 0 ? 'neg' : ''}"><b>${num(r.close)}</b></td></tr>`).join('')}</tbody>
+    </table></div>
+    ${firstNeg ? `<p class="small neg" style="margin:10px 0 0"><b>⚠ Cash runs short in “${firstNeg.lbl}”.</b> Chase overdue COD/udhaar first, then delay non-urgent stock buying or arrange funding early.</p>` : ''}
+    <div class="assume">Assumptions: monthly money in/out = average of ${mo.months.map(monthLabel).join(', ')} (operating only; owner money, loans and transfers excluded).
+      In the first 30 days we expect to collect <input type="number" id="fcPct" min="0" max="100" value="${Math.round(pct * 100)}" class="no-print">% of stuck money${transit ? ' and parcels in transit (after expected returns)' : ''}.
+      This is a projection, not a guarantee.</div>`;
+  $('fcPct').onchange = e => { UI.collectPct = +e.target.value; renderForecast(); };
+}
+
+const RV_TABS = [['open', 'Open'], ['overdue', 'Overdue'], ['transit', 'In transit'], ['returned', 'Returned'], ['settled', 'Settled'], ['all', 'All']];
+function renderRecv() {
+  const { b, pm, today } = CUR;
+  const list = b.recv.map(r => ({ r, i: recvInfo(r, pm, today) }));
+  const ret = list.filter(z => z.i.state === 'returned');
+  $('rvSum').innerHTML = `<span>Open <b>${fmt(CUR.stuck)}</b></span><span>Overdue &gt;${CONFIG.overdueDays} days <b class="neg">${fmt(CUR.overdue)}</b> (${CUR.overdueN})</span><span>In transit <b>${fmt(CUR.transit)}</b></span><span>Returned parcels <b>${ret.length}</b>${ret.length ? ` (courier fees lost ${fmt(ret.reduce((s, z) => s + (+z.r.fee || 0), 0))})` : ''}</span>`;
+  $('rvTabs').innerHTML = RV_TABS.map(([k, l]) => `<button type="button" class="${UI.rvTab === k ? 'on' : ''}" onclick="UI.rvTab='${k}';renderRecv()">${l}</button>`).join('');
+  let rows = list;
+  if (UI.rvTab === 'open') rows = list.filter(z => z.i.state === 'open');
+  else if (UI.rvTab === 'overdue') rows = list.filter(z => z.i.overdue);
+  else if (UI.rvTab !== 'all') rows = list.filter(z => z.i.state === UI.rvTab);
+  rows.sort((x, y) => (y.i.overdue - x.i.overdue) || (x.r.date < y.r.date ? -1 : 1));
+  if (!rows.length) { $('rvBody').innerHTML = `<tr><td colspan="8" class="empty">Nothing here.</td></tr>`; return; }
+  $('rvBody').innerHTML = rows.map(({ r, i }) => {
+    const st = i.state === 'settled' ? '<span class="badge b-green">Settled</span>'
+      : i.state === 'returned' ? '<span class="badge b-red">Returned</span>'
+      : i.state === 'transit' ? '<span class="badge b-grey">In transit</span>'
+      : i.overdue ? `<span class="badge b-red">Overdue ${i.age}d</span>`
+      : `<span class="badge b-amber">${r.kind === 'credit' ? 'Udhaar' : 'Delivered'} · ${i.age}d</span>`;
+    const canPay = i.state === 'open' || i.state === 'transit';
+    return `<tr>
+      <td class="desc" title="${esc(r.note || r.ref)}">${esc(r.ref)}</td>
+      <td class="muted nowrap">${esc(r.source)}</td>
+      <td class="muted nowrap">${fmtDate(r.date)}</td>
+      <td class="num">${num(i.net)}</td>
+      <td class="num muted">${i.paid ? num(i.paid) : (r.settledExt ? 'in stmt' : '—')}</td>
+      <td class="num"><b>${i.outstanding ? num(i.outstanding) : '—'}</b></td>
+      <td>${st}</td>
+      <td class="act">${canPay ? `<button class="btn btn-sm btn-soft" onclick="receiveRecv('${r.id}')">Received</button>` : ''} <button class="lnk" onclick="editRecv('${r.id}')">Edit</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function renderLedger() {
+  const { b, L } = CUR;
+  const cats = [...new Set(b.txns.map(x => x.category))].sort();
+  if (UI.lgAcc && !b.accounts.some(a => a.id === UI.lgAcc)) UI.lgAcc = '';
+  if (UI.lgCat && !cats.includes(UI.lgCat)) UI.lgCat = '';
+  $('lgAcc').innerHTML = '<option value="">All accounts</option>' + b.accounts.map(a => `<option value="${esc(a.id)}" ${UI.lgAcc === a.id ? 'selected' : ''}>${esc(a.name)}</option>`).join('');
+  $('lgCat').innerHTML = '<option value="">All categories</option>' + cats.map(c => `<option ${UI.lgCat === c ? 'selected' : ''}>${esc(c)}</option>`).join('');
+  const q = UI.lgSearch.trim().toLowerCase();
+  let rows = L.sorted.slice().reverse().filter(inPeriod);
+  if (UI.lgAcc) rows = rows.filter(x => x.account === UI.lgAcc);
+  if (UI.lgCat) rows = rows.filter(x => x.category === UI.lgCat);
+  if (q) rows = rows.filter(x => (`${x.desc} ${x.category} ${fmtDate(x.date)} ${x.date}`).toLowerCase().includes(q) || String(Math.round(Math.abs(x.amount))).includes(q.replace(/,/g, '')));
+  const shown = rows.slice(0, UI.ledgerLimit);
+  $('lgBody').innerHTML = shown.length ? shown.map(x => {
+    const cls = x.category === 'Transfer' ? 'chip tr' : NON_OPERATING.has(x.category) ? 'chip nonop' : 'chip';
+    const bal = L.bal.get(x.id);
+    return `<tr>
+      <td class="muted nowrap">${fmtDate(x.date)}</td>
+      <td class="desc" title="${esc(x.desc)}">${esc(x.desc)}${x.recvId ? '<span class="tag">collection</span>' : ''}</td>
+      <td class="muted nowrap">${esc(accName(b, x.account))}</td>
+      <td><span class="${cls}">${esc(x.category)}</span></td>
+      <td class="num ${x.amount >= 0 ? 'pos' : 'neg'}"><b>${x.amount >= 0 ? '+' : '−'}${num(Math.abs(x.amount))}</b></td>
+      <td class="num ${bal < 0 ? 'neg' : 'muted'}">${num(bal)}</td>
+      <td class="act"><button class="lnk" onclick="editTxn('${x.id}')">Edit</button></td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="7" class="empty">${b.txns.length ? 'No entries match these filters.' : 'No entries yet — add one above or import a statement.'}</td></tr>`;
+  $('lgMore').innerHTML = rows.length > shown.length
+    ? `<button class="btn btn-sm" onclick="UI.ledgerLimit+=100;renderLedger()">Show more (${rows.length - shown.length} left)</button>`
+    : (rows.length ? `<span class="muted small">${rows.length} entries</span>` : '');
+}
+
+function renderCTA() {
+  const n = String(CONFIG.whatsappNumber || '').replace(/\D/g, '');
+  $('ctaCard').classList.toggle('hidden', !n);
+  if (n) $('ctaBtn').href = `https://wa.me/${n}?text=${encodeURIComponent('Assalam o Alaikum, I would like a stuck-COD check for my business.')}`;
+}
+
+/* ---------------- quick entry ---------------- */
+function accOptions(b, sel) { return b.accounts.map(a => `<option value="${esc(a.id)}" ${a.id === sel ? 'selected' : ''}>${esc(a.name)}</option>`).join(''); }
+function renderQeSelects() {
+  const b = B();
+  const keep = { acc: $('qeAcc').value, to: $('qeTo').value, rv: $('qeRecv').value };
+  $('qeAcc').innerHTML = accOptions(b, keep.acc || 'cash');
+  $('qeTo').innerHTML = accOptions(b, keep.to || 'bank');
+  if (!$('qeAcc').value && b.accounts[0]) $('qeAcc').value = b.accounts[0].id;
+  if (!$('qeTo').value && b.accounts[1]) $('qeTo').value = b.accounts[1].id;
+  const pm = paidMap(b), td = todayLocal();
+  const open = b.recv.filter(r => r.kind === 'credit').map(r => ({ r, i: recvInfo(r, pm, td) })).filter(z => z.i.outstanding > 0);
+  $('qeRecv').innerHTML = '<option value="">— Not in list (type name) —</option>' + open.map(({ r, i }) => `<option value="${esc(r.id)}" ${keep.rv === r.id ? 'selected' : ''}>${esc(r.ref)} — ${fmt(i.outstanding)}</option>`).join('');
+  if (!$('qeDate').value) $('qeDate').value = todayLocal();
+  qeTypeChange();
+}
+function qeTypeChange() {
+  const ty = $('qeType').value;
+  $('qeRecvWrap').classList.toggle('hidden', ty !== 'udhaar_get');
+  $('qeToWrap').classList.toggle('hidden', ty !== 'transfer');
+  $('qeAccWrap').classList.toggle('hidden', ty === 'udhaar_give');
+  $('qeAccLbl').textContent = ty === 'transfer' ? 'From' : t('f_acc', 'Account');
+  const ph = {
+    sale: 'e.g. Counter sale, Daraz payout', stock: 'e.g. Bolton stock, packaging', expense: 'e.g. K-Electric bill, rider, ads',
+    udhaar_give: 'Party name, e.g. Ali Mobile Shop', udhaar_get: 'Party name (if not in list)', owner_in: 'e.g. Own savings put in',
+    owner_out: 'e.g. Ghar kharcha', transfer: 'Optional note, e.g. Galla deposited'
+  };
+  $('qeDesc').placeholder = ph[ty] || '';
+}
+function qeSubmit(e) {
+  e.preventDefault();
+  const b = B();
+  const ty = $('qeType').value;
+  const amt = parseFloat($('qeAmt').value);
+  const date = $('qeDate').value || todayLocal();
+  const acc = $('qeAcc').value;
+  const desc = $('qeDesc').value.trim();
+  if (!(amt > 0)) return toast('Enter an amount above zero', 'err');
+  const simple = { sale: [1, 'Sales', 'Sale'], stock: [-1, 'Inventory / Stock', 'Stock purchase'], owner_in: [1, 'Owner Capital', 'Owner money in'], owner_out: [-1, 'Owner Drawings', 'Owner drawings'] };
+  if (simple[ty]) {
+    const [sign, cat, dflt] = simple[ty];
+    addTxn(b, { date, desc: desc || dflt, amount: sign * amt, account: acc, category: cat, catManual: true });
+  } else if (ty === 'expense') {
+    let cat = categorize(desc, -amt);
+    if (['Owner Drawings', 'Loan Repayment'].includes(cat)) cat = 'Operating Expense';
+    addTxn(b, { date, desc: desc || 'Expense', amount: -amt, account: acc, category: cat });
+  } else if (ty === 'udhaar_give') {
+    if (!desc) return toast('Enter the party name', 'err');
+    b.recv.push({ id: uid(), kind: 'credit', ref: desc, source: 'Udhaar', date, amount: amt, fee: 0, status: 'Delivered', settledExt: false, note: '' });
+  } else if (ty === 'udhaar_get') {
+    const rid = $('qeRecv').value;
+    const r = b.recv.find(x => x.id === rid);
+    if (!r && !desc) return toast('Pick the udhaar from the list or type a name', 'err');
+    if (r) {
+      const o = recvInfo(r, paidMap(b), todayLocal()).outstanding;
+      if (amt > o + 0.5) return toast(`That is more than the ${fmt(o)} still owed`, 'err');
+    }
+    addTxn(b, { date, desc: `UDHAAR COLLECTED: ${r ? r.ref : desc}`, amount: amt, account: acc, category: 'Receivable Collected', catManual: true, recvId: r ? r.id : null });
+  } else if (ty === 'transfer') {
+    const to = $('qeTo').value;
+    if (to === acc) return toast('Pick two different accounts', 'err');
+    addTransfer(b, acc, to, amt, date, desc);
+  }
+  $('qeAmt').value = ''; $('qeDesc').value = ''; $('qeRecv').value = '';
+  saveDB(); renderAll();
+  toast(date !== todayLocal() ? `Saved for ${fmtDate(date)} ✓` : 'Saved ✓');
+}
+
+/* ---------------- modal + toast ---------------- */
+function openModal({ title, body, actions }) {
+  $('modalTitle').textContent = title;
+  $('modalBody').innerHTML = body;
+  const foot = $('modalFoot');
+  foot.innerHTML = '';
+  (actions || [{ label: 'Close' }]).forEach(a => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn ' + (a.cls || '');
+    btn.textContent = a.label;
+    btn.onclick = () => {
+      const r = a.onClick ? a.onClick() : undefined;
+      if (r === false || a.chain) return;
+      closeModal();
+    };
+    foot.appendChild(btn);
+  });
+  $('modal').classList.add('open');
+  setTimeout(() => { const i = $('modalBody').querySelector('input:not([type=checkbox]),select'); if (i) i.focus(); }, 40);
+}
+function closeModal() { $('modal').classList.remove('open'); }
+function confirmBox(title, msg, okLabel, onOk) {
+  openModal({ title, body: `<p>${esc(msg)}</p>`, actions: [{ label: 'Cancel' }, { label: okLabel, cls: 'btn-danger', onClick: onOk }] });
+}
+let toastTimer;
+function toast(msg, type, action) {
+  const el = $('toast');
+  el.className = 'toast show ' + (type || '');
+  el.innerHTML = `<span>${esc(msg)}</span>`;
+  if (action) {
+    const btn = document.createElement('button');
+    btn.textContent = action.label;
+    btn.onclick = () => { el.classList.remove('show'); action.fn(); };
+    el.appendChild(btn);
+  }
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), action ? 7000 : 3200);
+}
+function closeMenus() { document.querySelectorAll('details.menu[open]').forEach(d => d.removeAttribute('open')); }
+
+/* ---------------- edit / delete entries ---------------- */
+function catOptions(dir, sel) { return CATS[dir].map(c => `<option ${c === sel ? 'selected' : ''}>${esc(c)}</option>`).join(''); }
+function editTxn(id) {
+  const b = B();
+  const x = b.txns.find(z => z.id === id);
+  if (!x) return;
+  const isTr = !!x.transferId;
+  const dir = x.amount >= 0 ? 'in' : 'out';
+  const body = `<div class="form-grid">
+    <label class="fld"><span>Date</span><input type="date" id="m_date" value="${esc(x.date)}"></label>
+    <label class="fld"><span>Amount (PKR)</span><input type="number" id="m_amt" min="0" step="any" value="${Math.abs(x.amount)}"></label>
+    <label class="fld span2"><span>Description</span><input type="text" id="m_desc" maxlength="200" value="${esc(x.desc)}"></label>
+    ${isTr ? '' : `
+    <label class="fld"><span>Direction</span><select id="m_dir"><option value="in" ${dir === 'in' ? 'selected' : ''}>Money in (+)</option><option value="out" ${dir === 'out' ? 'selected' : ''}>Money out (−)</option></select></label>
+    <label class="fld"><span>Account</span><select id="m_acc">${accOptions(b, x.account)}</select></label>
+    <label class="fld span2"><span>Category</span><select id="m_cat">${catOptions(dir, x.category)}</select></label>`}
+  </div>
+  ${isTr ? '<p class="muted small">This is one side of a transfer between your accounts. Both sides change together.</p>' : ''}
+  ${x.recvId ? '<p class="muted small">This is a collection against a COD/udhaar item. The amount still owed updates automatically.</p>' : ''}`;
+  openModal({
+    title: 'Edit entry', body, actions: [
+      { label: 'Delete', cls: 'btn-danger-ghost left', chain: true, onClick: () => deleteTxn(id) },
+      { label: 'Cancel' },
+      {
+        label: 'Save', cls: 'btn-primary', onClick: () => {
+          const amt = parseFloat($('m_amt').value);
+          const date = $('m_date').value;
+          if (!(amt > 0)) { toast('Amount must be above zero', 'err'); return false; }
+          if (!parseDate(date)) { toast('Pick a valid date', 'err'); return false; }
+          const desc = $('m_desc').value.trim() || x.desc;
+          if (isTr) {
+            b.txns.filter(z => z.transferId === x.transferId).forEach(z => { z.date = date; z.amount = z.amount < 0 ? -amt : amt; });
+            x.desc = desc;
+          } else {
+            const d = $('m_dir').value;
+            const cat = $('m_cat').value;
+            x.date = date; x.desc = desc; x.account = $('m_acc').value;
+            x.amount = d === 'in' ? amt : -amt;
+            if (cat !== x.category) x.catManual = true;
+            x.category = cat;
+          }
+          saveDB(); renderAll(); toast('Entry updated ✓');
+        }
+      }
+    ]
+  });
+  if (!isTr) $('m_dir').onchange = () => {
+    const d = $('m_dir').value;
+    $('m_cat').innerHTML = catOptions(d, categorize($('m_desc').value, d === 'in' ? 1 : -1));
+  };
+}
+function deleteTxn(id) {
+  const b = B();
+  const x = b.txns.find(z => z.id === id);
+  if (!x) return;
+  const group = x.transferId ? b.txns.filter(z => z.transferId === x.transferId) : [x];
+  confirmBox('Delete this entry?', `${x.desc} — ${fmt(Math.abs(x.amount))} on ${fmtDate(x.date)}${group.length > 1 ? ' (both sides of the transfer)' : ''}.`, 'Delete', () => {
+    b.txns = b.txns.filter(z => !group.includes(z));
+    saveDB(); renderAll();
+    toast('Entry deleted', '', { label: 'Undo', fn: () => { b.txns.push(...group); saveDB(); renderAll(); } });
+  });
+}
+
+/* ---------------- receivables ---------------- */
+function editRecv(id) {
+  const b = B();
+  const isNew = !id;
+  const r = isNew ? { kind: 'courier', ref: '', source: 'PostEx', date: todayLocal(), amount: '', fee: 0, status: 'Delivered', note: '' } : b.recv.find(z => z.id === id);
+  if (!r) return;
+  const body = `<div class="form-grid">
+    <label class="fld"><span>Type</span><select id="m_kind"><option value="courier" ${r.kind === 'courier' ? 'selected' : ''}>Courier COD parcel</option><option value="credit" ${r.kind === 'credit' ? 'selected' : ''}>Udhaar / market credit</option></select></label>
+    <label class="fld"><span>Tracking no. / party</span><input type="text" id="m_ref" maxlength="80" value="${esc(r.ref)}"></label>
+    <label class="fld"><span>Courier / source</span><input type="text" id="m_src" list="courierList" maxlength="40" value="${esc(r.source)}"></label>
+    <label class="fld"><span>Date (booked / given)</span><input type="date" id="m_date" value="${esc(r.date)}"></label>
+    <label class="fld"><span>Amount to collect (PKR)</span><input type="number" id="m_amt" min="0" step="any" value="${r.amount}"></label>
+    <label class="fld"><span>Courier fee deducted (PKR)</span><input type="number" id="m_fee" min="0" step="any" value="${r.fee || 0}"></label>
+    <label class="fld"><span>Status</span><select id="m_status">${['Delivered', 'In Transit', 'Returned'].map(s => `<option ${r.status === s ? 'selected' : ''}>${s}</option>`).join('')}</select></label>
+    <label class="fld"><span>Note</span><input type="text" id="m_note" maxlength="120" value="${esc(r.note || '')}"></label>
+  </div>
+  ${!isNew && r.settledExt ? '<label class="chk"><input type="checkbox" id="m_unset"> Undo “already in bank statement” settlement</label>' : ''}`;
+  const actions = [];
+  if (!isNew) actions.push({ label: 'Delete', cls: 'btn-danger-ghost left', chain: true, onClick: () => deleteRecv(id) });
+  actions.push({ label: 'Cancel' });
+  actions.push({
+    label: isNew ? 'Add' : 'Save', cls: 'btn-primary', onClick: () => {
+      const ref = $('m_ref').value.trim();
+      const amt = parseFloat($('m_amt').value);
+      const fee = parseFloat($('m_fee').value) || 0;
+      const date = $('m_date').value;
+      if (!ref) { toast('Enter a tracking number or party name', 'err'); return false; }
+      if (!(amt > 0)) { toast('Amount must be above zero', 'err'); return false; }
+      if (fee < 0 || fee >= amt) { toast('Fee must be less than the amount', 'err'); return false; }
+      if (!parseDate(date)) { toast('Pick a valid date', 'err'); return false; }
+      const kind = $('m_kind').value;
+      const obj = isNew ? { id: uid(), settledExt: false } : r;
+      Object.assign(obj, { kind, ref, source: $('m_src').value.trim() || (kind === 'credit' ? 'Udhaar' : 'Courier'), date, amount: amt, fee, status: $('m_status').value, note: $('m_note').value.trim() });
+      if ($('m_unset') && $('m_unset').checked) obj.settledExt = false;
+      if (isNew) b.recv.push(obj);
+      saveDB(); renderAll(); toast(isNew ? 'Added ✓' : 'Updated ✓');
+    }
+  });
+  openModal({ title: isNew ? 'Add parcel / udhaar' : 'Edit parcel / udhaar', body, actions });
+  $('m_kind').onchange = () => { if ($('m_kind').value === 'credit') { $('m_src').value = 'Udhaar'; $('m_fee').value = 0; } };
+}
+function deleteRecv(id) {
+  const b = B();
+  const r = b.recv.find(z => z.id === id);
+  if (!r) return;
+  const linked = b.txns.filter(x => x.recvId === id).length;
+  confirmBox('Delete this item?', `${r.ref} (${r.source}) — ${fmt(r.amount)}.${linked ? ` The ${linked} collection entr${linked > 1 ? 'ies' : 'y'} already in your ledger will stay.` : ''}`, 'Delete', () => {
+    const idx = b.recv.indexOf(r);
+    b.recv.splice(idx, 1);
+    b.txns.forEach(x => { if (x.recvId === id) x.recvId = null; });
+    saveDB(); renderAll();
+    toast('Item deleted', '', { label: 'Undo', fn: () => { b.recv.splice(idx, 0, r); saveDB(); renderAll(); } });
+  });
+}
+function receiveRecv(id) {
+  const b = B();
+  const r = b.recv.find(z => z.id === id);
+  if (!r) return;
+  const i = recvInfo(r, paidMap(b), todayLocal());
+  const courier = r.kind === 'courier';
+  const defAcc = courier ? (b.accounts.find(a => a.id === 'bank') ? 'bank' : b.accounts[0].id) : (b.accounts.find(a => a.id === 'cash') ? 'cash' : b.accounts[0].id);
+  const body = `<p><b>${esc(r.ref)}</b> · ${esc(r.source)} · still owed <b>${fmt(i.outstanding)}</b></p>
+    <div class="form-grid">
+      <label class="fld"><span>Amount received (PKR)</span><input type="number" id="m_amt" min="0" step="any" value="${Math.round(i.outstanding)}"></label>
+      <label class="fld"><span>Date received</span><input type="date" id="m_date" value="${todayLocal()}"></label>
+      <label class="fld span2" id="m_accWrap"><span>Received into</span><select id="m_acc">${accOptions(b, defAcc)}</select></label>
+    </div>
+    ${courier ? '<label class="chk"><input type="checkbox" id="m_ext"> This payout is already in a bank statement I imported — just mark it settled (no new cash entry, avoids double counting).</label>' : ''}
+    <p class="muted small">Part payment is fine — the rest stays open.</p>`;
+  openModal({
+    title: 'Money received', body, actions: [
+      { label: 'Cancel' },
+      {
+        label: 'Save', cls: 'btn-primary', onClick: () => {
+          if ($('m_ext') && $('m_ext').checked) {
+            r.settledExt = true;
+            if (r.status === 'In Transit') r.status = 'Delivered';
+            saveDB(); renderAll(); toast('Marked settled ✓'); return;
+          }
+          const amt = parseFloat($('m_amt').value);
+          const date = $('m_date').value;
+          if (!(amt > 0)) { toast('Amount must be above zero', 'err'); return false; }
+          if (amt > i.outstanding + 0.5) { toast(`That is more than the ${fmt(i.outstanding)} still owed`, 'err'); return false; }
+          if (!parseDate(date)) { toast('Pick a valid date', 'err'); return false; }
+          if (r.status === 'In Transit') r.status = 'Delivered';
+          addTxn(b, { date, desc: `${courier ? 'COD SETTLED' : 'UDHAAR COLLECTED'}: ${r.ref} (${r.source})`, amount: amt, account: $('m_acc').value, category: courier ? 'COD Settlement' : 'Receivable Collected', catManual: true, recvId: r.id });
+          saveDB(); renderAll(); toast(`${fmt(amt)} received ✓`);
+        }
+      }
+    ]
+  });
+  if ($('m_ext')) $('m_ext').onchange = e => { $('m_accWrap').style.opacity = e.target.checked ? .4 : 1; };
+}
+
+/* ---------------- accounts & books ---------------- */
+function editAccounts() {
+  closeMenus();
+  const b = B();
+  const rows = b.accounts.map(a => ({ ...a }));
+  const used = id => b.txns.some(x => x.account === id);
+  const draw = () => {
+    $('modalBody').innerHTML = `<p class="muted small">Opening balance = money in each account on the day you start recording (for imported statements it is filled in automatically).</p>
+      <div class="acc-row small muted" style="font-weight:700"><span>Account name</span><span>Opening (PKR)</span><span></span></div>
+      ${rows.map((a, i) => `<div class="acc-row"><input type="text" data-i="${i}" data-k="name" maxlength="40" value="${esc(a.name)}"><input type="number" step="any" data-i="${i}" data-k="opening" value="${+a.opening || 0}"><button type="button" class="btn btn-sm" data-del="${i}" ${used(a.id) || rows.length < 2 ? 'disabled title="Has entries"' : ''}>✕</button></div>`).join('')}
+      <button type="button" class="btn btn-sm btn-soft" id="m_add">+ Add account (e.g. second bank)</button>`;
+    $('modalBody').querySelectorAll('input[data-i]').forEach(inp => { inp.oninput = () => { rows[+inp.dataset.i][inp.dataset.k] = inp.value; }; });
+    $('modalBody').querySelectorAll('button[data-del]').forEach(btn => { btn.onclick = () => { rows.splice(+btn.dataset.del, 1); draw(); }; });
+    $('m_add').onclick = () => { rows.push({ id: uid(), name: 'New account', opening: 0 }); draw(); };
+  };
+  openModal({
+    title: 'Accounts & opening balances', body: '', actions: [
+      { label: 'Cancel' },
+      {
+        label: 'Save', cls: 'btn-primary', onClick: () => {
+          if (rows.some(r => !String(r.name).trim())) { toast('Every account needs a name', 'err'); return false; }
+          b.accounts = rows.map(r => ({ ...r, name: String(r.name).trim(), opening: parseNum(r.opening) }));
+          saveDB(); renderAll(); toast('Accounts saved ✓');
+        }
+      }
+    ]
+  });
+  draw();
+}
+function onBookSel(v) {
+  if (v === '__new') { renderBooks(); createBookFlow(); return; }
+  DB.activeId = v; UI.ledgerLimit = 50; UI.pending = null; $('mapper').classList.add('hidden');
+  saveDB(); renderAll();
+}
+function createBookFlow() {
+  openModal({
+    title: 'New business book', body: `<label class="fld"><span>Business name</span><input type="text" id="m_name" maxlength="60" placeholder="e.g. Ali Garments, Tariq Road"></label>
+      <p class="muted small">Each book has its own accounts, entries and udhaar — useful if you run more than one business or keep books for clients.</p>`,
+    actions: [{ label: 'Cancel' }, {
+      label: 'Create', cls: 'btn-primary', onClick: () => {
+        const n = $('m_name').value.trim();
+        if (!n) { toast('Enter a name', 'err'); return false; }
+        const b = newBook(n); DB.books[b.id] = b; DB.activeId = b.id; UI.ledgerLimit = 50;
+        saveDB(); renderAll();
+        setTimeout(editAccounts, 50);
+      }
+    }]
+  });
+}
+function deleteBookFlow() {
+  closeMenus();
+  const b = B();
+  confirmBox('Delete this whole book?', `“${b.name}” with ${b.txns.length} entries and ${b.recv.length} COD/udhaar items will be removed from this device. Download a backup first if you may need it.`, 'Delete book', () => {
+    delete DB.books[b.id];
+    if (!Object.keys(DB.books).length) { const nb = newBook('My Business'); DB.books[nb.id] = nb; }
+    DB.activeId = Object.keys(DB.books)[0];
+    saveDB(); renderAll(); toast('Book deleted');
+  });
+}
+
+/* ---------------- backup / export ---------------- */
+function downloadBackup() {
+  closeMenus();
+  DB.lastBackup = todayLocal();
+  saveDB();
+  downloadBlob(new Blob([JSON.stringify(DB)], { type: 'application/json' }), `saafhisab-backup-${todayLocal()}.json`);
+  renderBackupBanner();
+  toast('Backup downloaded — keep it in Google Drive or WhatsApp to yourself');
+}
+function restoreBackup(ev) {
+  closeMenus();
+  const f = ev.target.files[0];
+  ev.target.value = '';
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    let d;
+    try { d = JSON.parse(rd.result); } catch (e) { d = null; }
+    if (!d || !d.books || typeof d.books !== 'object' || !Object.keys(d.books).length) { toast('That is not a SaafHisab backup file', 'err'); return; }
+    const n = Object.keys(d.books).length;
+    confirmBox('Restore this backup?', `This replaces everything on this device with the ${n} book${n > 1 ? 's' : ''} in “${f.name}”.`, 'Restore', () => {
+      Object.values(d.books).forEach(sanitizeBook);
+      d.version = 4; d.lang = d.lang || 'en';
+      if (!d.books[d.activeId]) d.activeId = Object.keys(d.books)[0];
+      DB = d; saveDB(); renderAll(); toast('Backup restored ✓');
+    });
+  };
+  rd.readAsText(f);
+}
+function csvCell(v) { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
+function exportLedgerCsv() {
+  closeMenus();
+  const { b, L } = CUR;
+  const lines = [['Date', 'Description', 'Account', 'Category', 'Money in', 'Money out', 'Running balance (account)'].join(',')];
+  L.sorted.forEach(x => lines.push([x.date, x.desc, accName(b, x.account), x.category, x.amount > 0 ? Math.round(x.amount * 100) / 100 : '', x.amount < 0 ? Math.round(-x.amount * 100) / 100 : '', Math.round(L.bal.get(x.id) * 100) / 100].map(csvCell).join(',')));
+  downloadBlob(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv' }), `${b.name.replace(/[^\w\- ]+/g, '').trim() || 'ledger'}-ledger-${todayLocal()}.csv`);
+}
+
+/* ---------------- WhatsApp report ---------------- */
+function shareWhatsApp() {
+  const { b, L } = CUR;
+  const per = $('periodSel').selectedOptions[0].textContent;
+  const lines = [
+    `*${b.name} — cash summary* (${fmtDate(todayLocal())})`,
+    `Cash & bank: *${fmt(CUR.total)}*`,
+    ...b.accounts.map(a => `  • ${a.name}: ${fmt(L.closing[a.id] || 0)}`),
+    `Operating cash flow (${per}): ${(CUR.op > 0 ? '+' : '') + fmt(CUR.op)}`,
+    `Stuck money (COD + udhaar): *${fmt(CUR.stuck)}* — ${CUR.stuckN} items, ${CUR.overdueN} overdue (${fmt(CUR.overdue)})`,
+    `Runway: ${$('k4v').textContent}`,
+    CUR.returnRate ? `Courier return rate: ${(CUR.returnRate * 100).toFixed(1)}%` : null,
+    '',
+    '_Prepared from data entered by the business. Not audited; no assurance given._',
+    '— via SaafHisab'
+  ].filter(x => x !== null);
+  const txt = lines.join('\n');
+  try { navigator.clipboard && navigator.clipboard.writeText(txt).catch(() => {}); } catch (e) { /* ignore */ }
+  window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener');
+}
+
+/* ---------------- CSV import ---------------- */
+const FIELDS = {
+  bank: [
+    { k: 'date', label: 'Date *', syn: ['date', 'transaction date', 'txn date', 'tran date', 'posting date', 'booking date', 'value date', 'trans date'] },
+    { k: 'desc', label: 'Description *', syn: ['description', 'narration', 'particulars', 'details', 'transaction details', 'transaction description', 'remarks', 'narrative', 'transaction type'] },
+    { k: 'debit', label: 'Debit / withdrawal', syn: ['debit', 'withdrawal', 'withdrawals', 'dr', 'debit amount', 'withdrawal amount', 'paid out', 'money out', 'debits'] },
+    { k: 'credit', label: 'Credit / deposit', syn: ['credit', 'deposit', 'deposits', 'cr', 'credit amount', 'deposit amount', 'paid in', 'money in', 'credits'] },
+    { k: 'amount', label: 'Single amount (+/−)', syn: ['amount', 'transaction amount', 'net amount', 'amount pkr', 'amount (pkr)'] },
+    { k: 'balance', label: 'Balance (optional)', syn: ['balance', 'running balance', 'closing balance', 'available balance', 'book balance', 'ledger balance'] }
+  ],
+  cod: [
+    { k: 'ref', label: 'Tracking / order *', syn: ['tracking id', 'trackingid', 'tracking number', 'tracking no', 'tracking', 'cn number', 'cn no', 'cn', 'consignment no', 'consignment number', 'consignment', 'order id', 'order ref', 'order number', 'order no', 'order', 'reference'] },
+    { k: 'date', label: 'Date', syn: ['date', 'booking date', 'order date', 'created at', 'created', 'pickup date', 'delivery date'] },
+    { k: 'courier', label: 'Courier', syn: ['courier', 'carrier', 'courier name', 'service', 'source'] },
+    { k: 'cod', label: 'COD amount *', syn: ['cod amount', 'codamount', 'cod', 'invoice amount', 'collect amount', 'collectable amount', 'order amount', 'amount'] },
+    { k: 'fee', label: 'Fee / charges', syn: ['fee', 'fees', 'delivery charges', 'shipping charges', 'service charges', 'charges', 'courier charges', 'transaction fee'] },
+    { k: 'status', label: 'Status', syn: ['status', 'order status', 'delivery status', 'shipment status', 'current status'] },
+    { k: 'settled', label: 'Paid / settled?', syn: ['settled', 'payment status', 'paid', 'remitted', 'settlement status', 'payout status', 'is paid'] }
+  ]
+};
+const normH = s => String(s ?? '').toLowerCase().replace(/[_\-.:#()\/]/g, ' ').replace(/\s+/g, ' ').trim();
+function detectHeader(rows, fields) {
+  let best = 0, bestScore = 0;
+  for (let i = 0; i < Math.min(rows.length, 40); i++) {
+    let score = 0;
+    rows[i].forEach(c => {
+      const h = normH(c);
+      if (!h || h.length > 40) return;
+      if (fields.some(f => f.syn.includes(h))) score += 2;
+      else if (fields.some(f => f.syn.some(s => s.length > 3 && h.includes(s)))) score += 1;
+    });
+    if (score > bestScore) { bestScore = score; best = i; }
+  }
+  return bestScore >= 3 ? best : 0;
+}
+function autoMap(headers, fields) {
+  const used = new Set(), map = {};
+  const hs = headers.map(normH);
+  fields.forEach(f => {
+    let bestCol = '', bestScore = 0;
+    hs.forEach((h, ci) => {
+      if (used.has(ci) || !h) return;
+      let sc = 0;
+      f.syn.forEach((s, si) => {
+        if (h === s) sc = Math.max(sc, 100 - si);
+        else if (s.length > 2 && h.includes(s)) sc = Math.max(sc, 50 - si);
+      });
+      if (sc > bestScore) { bestScore = sc; bestCol = ci; }
+    });
+    map[f.k] = bestCol;
+    if (bestCol !== '') used.add(bestCol);
+  });
+  return map;
+}
+function startImport(ev, kind) {
+  const file = ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
+  if (/\.(xlsx?|pdf)$/i.test(file.name)) { toast('Please save the file as CSV first (Excel: File → Save As → CSV).', 'err'); return; }
+  if (typeof Papa === 'undefined') { toast('The file reader could not load — check your internet and refresh.', 'err'); return; }
+  Papa.parse(file, {
+    header: false, skipEmptyLines: 'greedy',
+    complete: res => {
+      const rows = (res.data || []).filter(r => Array.isArray(r) && r.some(c => String(c).trim()));
+      if (rows.length < 2) { toast('This file looks empty', 'err'); return; }
+      const fields = FIELDS[kind];
+      const h = detectHeader(rows, fields);
+      const headers = rows[h].map(c => String(c ?? '').trim());
+      const data = rows.slice(h + 1);
+      const map = autoMap(headers, fields);
+      if (kind === 'bank' && (map.debit !== '' || map.credit !== '')) map.amount = '';
+      const b = B();
+      UI.pending = { name: file.name, kind, headers, data, map, headerRow: h + 1, account: b.accounts.find(a => a.id === 'bank') ? 'bank' : b.accounts[0].id, courier: '' };
+      renderMapper();
+      $('mapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    },
+    error: () => toast('Could not read this file', 'err')
+  });
+}
+function cell(row, col) { return col === '' || col == null ? '' : row[col]; }
+function mapBankRows(p) {
+  const m = p.map, out = [];
+  let skipped = 0;
+  p.data.forEach(r => {
+    const date = parseDate(cell(r, m.date));
+    const desc = String(cell(r, m.desc) || '').trim();
+    if (!date) { skipped++; return; }
+    let amount;
+    if (m.debit !== '' || m.credit !== '') amount = Math.abs(parseNum(cell(r, m.credit))) - Math.abs(parseNum(cell(r, m.debit)));
+    else amount = parseNum(cell(r, m.amount));
+    const balRaw = String(cell(r, m.balance) || '').trim();
+    const hasBal = m.balance !== '' && balRaw !== '';
+    const isOpening = amount === 0 && /OPENING|B\/F|BROUGHT FORWARD|BALANCE FORWARD/i.test(desc);
+    if (amount === 0 && !isOpening) { skipped++; return; }
+    out.push({ date, desc: desc || 'Transaction', amount: Math.round(amount * 100) / 100, bal: hasBal ? parseNum(balRaw) : null, hasBal, isOpening });
+  });
+  return { rows: out, skipped };
+}
+function isYes(v) { return /^(yes|y|paid|settled|remitted|true|1|done|completed)$/i.test(String(v || '').trim()); }
+function mapCodRows(p) {
+  const m = p.map, out = [];
+  let skipped = 0;
+  p.data.forEach(r => {
+    const ref = String(cell(r, m.ref) || '').trim();
+    const amount = Math.abs(parseNum(cell(r, m.cod)));
+    if (!ref || !amount) { skipped++; return; }
+    out.push({
+      ref, amount, fee: Math.abs(parseNum(cell(r, m.fee))),
+      date: parseDate(cell(r, m.date)) || todayLocal(),
+      source: String(cell(r, m.courier) || '').trim() || p.courier || 'Courier',
+      status: m.status === '' ? 'Delivered' : normStatus(cell(r, m.status)),
+      settled: m.settled !== '' && isYes(cell(r, m.settled))
+    });
+  });
+  return { rows: out, skipped };
+}
+function renderMapper() {
+  const p = UI.pending;
+  const box = $('mapper');
+  if (!p) { box.classList.add('hidden'); return; }
+  const b = B();
+  const fields = FIELDS[p.kind];
+  const opts = sel => '<option value="">— not in file —</option>' + p.headers.map((h, i) => `<option value="${i}" ${String(sel) === String(i) ? 'selected' : ''}>${esc(h || 'Column ' + (i + 1))}</option>`).join('');
+  const res = p.kind === 'bank' ? mapBankRows(p) : mapCodRows(p);
+  const prev = res.rows.slice(0, 5);
+  let previewHtml;
+  if (p.kind === 'bank') {
+    previewHtml = `<table><thead><tr><th>Date</th><th>Description</th><th class="num">Amount</th><th class="num">Balance</th></tr></thead><tbody>${prev.map(r => `<tr><td class="nowrap">${fmtDate(r.date)}</td><td class="desc">${esc(r.desc)}${r.isOpening ? ' <span class="tag">opening</span>' : ''}</td><td class="num ${r.amount >= 0 ? 'pos' : 'neg'}">${r.amount >= 0 ? '+' : '−'}${num(Math.abs(r.amount))}</td><td class="num muted">${r.hasBal ? num(r.bal) : ''}</td></tr>`).join('')}</tbody></table>`;
+  } else {
+    previewHtml = `<table><thead><tr><th>Tracking</th><th>Courier</th><th>Date</th><th class="num">COD</th><th class="num">Fee</th><th>Status</th><th>Paid?</th></tr></thead><tbody>${prev.map(r => `<tr><td>${esc(r.ref)}</td><td>${esc(r.source)}</td><td class="nowrap">${fmtDate(r.date)}</td><td class="num">${num(r.amount)}</td><td class="num">${num(r.fee)}</td><td>${r.status}</td><td>${r.settled ? 'Yes' : 'No'}</td></tr>`).join('')}</tbody></table>`;
+  }
+  box.innerHTML = `
+    <div class="card-head" style="margin-bottom:4px"><div><h3>Check the columns — ${esc(p.name)}</h3><p>Header found on row ${p.headerRow}. ${res.rows.length} usable rows${res.skipped ? `, ${res.skipped} skipped (no date/amount — e.g. totals lines)` : ''}.</p></div></div>
+    <div class="map-grid">
+      ${fields.map(f => `<label class="fld"><span>${f.label}</span><select data-map="${f.k}">${opts(p.map[f.k])}</select></label>`).join('')}
+      ${p.kind === 'bank'
+        ? `<label class="fld"><span>Import into account</span><select id="mapAcc">${accOptions(b, p.account)}</select></label>`
+        : `<label class="fld"><span>Courier name (if not in file)</span><input type="text" id="mapCourier" list="courierList" value="${esc(p.courier)}" placeholder="e.g. PostEx"></label>`}
+    </div>
+    <p class="small muted" style="margin:0 0 6px">${p.kind === 'bank'
+      ? 'Use Debit + Credit columns, or one Single amount column (negative = money out). Duplicate lines already imported are skipped automatically.'
+      : 'Re-uploading a newer courier file updates the status of parcels you already have — no duplicates.'}</p>
+    <div class="tbl-wrap preview">${prev.length ? previewHtml : '<div class="empty">No usable rows with this mapping — pick the right columns above.</div>'}</div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn btn-primary" type="button" onclick="doImport()" ${res.rows.length ? '' : 'disabled'}>Import ${res.rows.length} rows</button>
+      <button class="btn" type="button" onclick="UI.pending=null;renderMapper()">Cancel</button>
+    </div>`;
+  box.classList.remove('hidden');
+  box.querySelectorAll('select[data-map]').forEach(s => { s.onchange = () => { p.map[s.dataset.map] = s.value === '' ? '' : +s.value; renderMapper(); }; });
+  if ($('mapAcc')) $('mapAcc').onchange = e => { p.account = e.target.value; };
+  if ($('mapCourier')) $('mapCourier').onchange = e => { p.courier = e.target.value.trim(); renderMapper(); };
+}
+const dupKey = (date, desc, amt) => `${date}|${String(desc).toUpperCase().replace(/\s+/g, ' ').trim()}|${Math.round(amt * 100)}`;
+function doImport() {
+  const p = UI.pending;
+  if (!p) return;
+  const b = B();
+  if (p.kind === 'bank') {
+    let { rows } = mapBankRows(p);
+    if (!rows.length) return;
+    if (rows.length > 1 && rows[0].date > rows[rows.length - 1].date) rows = rows.slice().reverse(); // newest-first statements
+    const acc = b.accounts.find(a => a.id === p.account);
+    const accEmpty = !b.txns.some(x => x.account === acc.id);
+    let openingMsg = '';
+    if (accEmpty) {
+      const o = rows.find(r => r.isOpening && r.hasBal);
+      const f = rows.find(r => !r.isOpening && r.hasBal);
+      if (o) { acc.opening = o.bal; openingMsg = ` Opening balance set to ${fmt(o.bal)}.`; }
+      else if (f) { acc.opening = Math.round((f.bal - f.amount) * 100) / 100; openingMsg = ` Opening balance set to ${fmt(acc.opening)} from the statement.`; }
+    }
+    rows = rows.filter(r => !r.isOpening);
+    const have = {};
+    b.txns.filter(x => x.account === acc.id).forEach(x => { const k = dupKey(x.date, x.desc, x.amount); have[k] = (have[k] || 0) + 1; });
+    let added = 0, dup = 0;
+    rows.forEach(r => {
+      const k = dupKey(r.date, r.desc, r.amount);
+      if (have[k] > 0) { have[k]--; dup++; return; }
+      addTxn(b, { date: r.date, desc: r.desc, amount: r.amount, account: acc.id, source: 'import' });
+      added++;
+    });
+    const lastBal = [...rows].reverse().find(r => r.hasBal);
+    let checkMsg = '';
+    if (lastBal) {
+      acc.stmtBalance = lastBal.bal; acc.stmtDate = lastBal.date;
+      const diff = Math.round(balanceAt(b, acc.id, lastBal.date) - lastBal.bal);
+      checkMsg = diff === 0 ? ' Balance matches the statement ✓' : ` ⚠ Balance differs from statement by ${fmt(diff)} — check opening balance or missing lines.`;
+    }
+    UI.pending = null; renderMapper(); saveDB(); renderAll();
+    toast(`${added} entries added to ${acc.name}${dup ? `, ${dup} duplicates skipped` : ''}.${openingMsg}${checkMsg}`, checkMsg.includes('⚠') ? 'err' : '');
+  } else {
+    const { rows } = mapCodRows(p);
+    let added = 0, updated = 0;
+    rows.forEach(r => {
+      const ex = b.recv.find(z => z.kind === 'courier' && z.ref.toLowerCase() === r.ref.toLowerCase());
+      if (ex) {
+        ex.status = r.status; ex.amount = r.amount; if (r.fee) ex.fee = r.fee;
+        if (r.settled) ex.settledExt = true;
+        updated++;
+      } else {
+        b.recv.push({ id: uid(), kind: 'courier', ref: r.ref, source: r.source, date: r.date, amount: r.amount, fee: r.fee, status: r.status, settledExt: r.settled, note: '' });
+        added++;
+      }
+    });
+    UI.pending = null; renderMapper(); saveDB(); UI.rvTab = 'open'; renderAll();
+    toast(`${added} parcels added${updated ? `, ${updated} updated` : ''}.`);
+  }
+}
+function downloadSamples() {
+  const bank = [
+    'Meezan Bank Limited,,,,,',
+    'Account Statement,,,,,',
+    'Account Title: SAMPLE TRADERS,,,,,',
+    'Period: 01/12/2026 to 02/12/2026,,,,,',
+    ',,,,,',
+    'Transaction Date,Value Date,Narration,Withdrawal,Deposit,Balance',
+    '02/12/2026,02/12/2026,IBFT CR LEOPARDS COD PAYOUT,,"41,250.00","392,135.00"',
+    '02/12/2026,02/12/2026,IBFT CR POSTEX SETTLEMENT BATCH 118,,"96,400.00","350,885.00"',
+    '02/12/2026,02/12/2026,SMS ALERT CHARGES FED,15.00,,"254,485.00"',
+    '01/12/2026,01/12/2026,POS INTL META ADS,"15,500.00",,"254,500.00"',
+    '01/12/2026,01/12/2026,RAAST DR BOLTON SUPPLIER STOCK,"80,000.00",,"270,000.00"',
+    ',,Total,"95,515.00","137,650.00",'
+  ].join('\r\n');
+  const cod = [
+    'CN Number,Order Ref,Booking Date,Customer City,COD Amount,Delivery Charges,Status,Payment Status',
+    'PX-901201,#1045,20-Nov-2026,Lahore,"6,500",250,Delivered,Paid',
+    'PX-901202,#1046,22-Nov-2026,Karachi,"4,200",230,Delivered,Unpaid',
+    'PX-901203,#1047,23-Nov-2026,Multan,"7,800",260,Returned,',
+    'PX-901204,#1048,28-Nov-2026,Karachi,"3,900",230,Delivered,Unpaid',
+    'PX-901205,#1049,01-Dec-2026,Hyderabad,"5,600",240,In Transit,'
+  ].join('\r\n');
+  downloadBlob(new Blob([bank], { type: 'text/csv' }), 'sample-bank-statement.csv');
+  setTimeout(() => downloadBlob(new Blob([cod], { type: 'text/csv' }), 'sample-courier-cod.csv'), 400);
+}
+
+/* ---------------- wire up ---------------- */
+function init() {
+  DB = loadDB();
+  saveDB();
+  $('bookSel').onchange = e => onBookSel(e.target.value);
+  $('bookName').onchange = e => { const v = e.target.value.trim(); if (!v) { e.target.value = B().name; return; } B().name = v; saveDB(); renderBooks(); };
+  $('periodSel').onchange = e => { UI.period = e.target.value; UI.ledgerLimit = 50; renderAll(); };
+  $('langBtn').onclick = () => { DB.lang = DB.lang === 'ur' ? 'en' : 'ur'; saveDB(); renderAll(); };
+  $('qeType').onchange = qeTypeChange;
+  $('qeForm').onsubmit = qeSubmit;
+  $('lgSearch').oninput = e => { UI.lgSearch = e.target.value; UI.ledgerLimit = 50; renderLedger(); };
+  $('lgAcc').onchange = e => { UI.lgAcc = e.target.value; UI.ledgerLimit = 50; renderLedger(); };
+  $('lgCat').onchange = e => { UI.lgCat = e.target.value; UI.ledgerLimit = 50; renderLedger(); };
+  $('modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeMenus(); } });
+  document.addEventListener('click', e => { document.querySelectorAll('details.menu[open]').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); }); });
+  window.addEventListener('storage', e => { if (e.key === CONFIG.storageKey) { DB = loadDB(); renderAll(); } });
+  renderAll();
+}
+init();
+</script>
+</body>
+</html>
