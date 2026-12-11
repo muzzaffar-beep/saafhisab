@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SaafHisab — Har rupay ka saaf hisab | Cash, COD &amp; Udhaar for Karachi businesses</title>
 <meta name="description" content="Track galla, bank and wallet cash, stuck courier COD and udhaar in one place. Free, private, works in your browser.">
-<meta name="theme-color" content="#14532D">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314532D'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='white' text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#6B1D32">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236B1D32'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%23F3D9A4' text-anchor='middle'%3ESH%3C/text%3E%3C/svg%3E">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 <style>
 :root{
-  --bg:#F4F6F1; --card:#fff; --line:#E2E7E0; --line2:#EEF1EC; --ink:#16211A; --muted:#5A675F;
-  --brand:#14532D; --brand2:#1F7A4D; --brand-soft:#E7F1E9;
+  --bg:#FBF6F2; --card:#fff; --line:#EFE3DC; --line2:#F5EEE9; --ink:#2A1519; --muted:#6E5A55;
+  --gold:#C8963E; --gold-dark:#9A6B1F; --gold-soft:#F8EDE0; --gold-ink:#7A4E12;
+  --brand:#6B1D32; --brand2:#8A2F47; --brand-soft:#F6E8EA;
   --amber:#A16207; --amber-soft:#FEF3C7; --red:#B91C1C; --red-soft:#FDE4E4; --green:#15803D; --green-soft:#DCFCE7;
   --grey-soft:#EEF0F2; --r:14px;
 }
@@ -29,18 +30,18 @@ button,input,select{font:inherit;color:inherit}
 .topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
 .topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.5px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--brand);color:#F3D9A4;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:.5px}
 .brand b{font-size:16px;letter-spacing:-.2px}
 .brand small{display:block;font-size:11px;color:var(--muted);margin-top:-2px}
 .tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 
 /* buttons */
 .btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
-.btn:hover{background:#F7F8F6;border-color:#CBD3CC}
+.btn:hover{background:#FBF8F8;border-color:#DCCBC2}
 .btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
-.btn-primary:hover{background:#0F4123;border-color:#0F4123}
+.btn-primary:hover{background:#561629;border-color:#561629}
 .btn-soft{background:var(--brand-soft);border-color:var(--brand-soft);color:var(--brand)}
-.btn-soft:hover{background:#D9E9DD;border-color:#D9E9DD}
+.btn-soft:hover{background:#EDD5DA;border-color:#EDD5DA}
 .btn-danger{background:var(--red);border-color:var(--red);color:#fff}
 .btn-danger:hover{background:#991B1B}
 .btn-danger-ghost{color:var(--red);border-color:transparent;background:transparent}
@@ -59,12 +60,12 @@ details.menu summary{list-style:none}
 details.menu summary::-webkit-details-marker{display:none}
 details.menu .menu-list{position:absolute;right:0;top:calc(100% + 6px);background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:6px;min-width:230px;z-index:40}
 .menu-list button,.menu-list label{display:block;width:100%;text-align:left;background:none;border:0;padding:9px 10px;border-radius:8px;cursor:pointer;font-size:13px}
-.menu-list button:hover,.menu-list label:hover{background:#F3F5F2}
+.menu-list button:hover,.menu-list label:hover{background:#FAF3EE}
 .menu-list hr{border:0;border-top:1px solid var(--line2);margin:4px 0}
 
 /* inputs */
-input[type=text],input[type=number],input[type=date],input:not([type]),select{border:1px solid #CFD8D1;border-radius:10px;padding:8px 10px;background:#fff;width:100%;min-width:0}
-input:focus,select:focus{outline:2px solid #A7D3B6;outline-offset:0;border-color:var(--brand2)}
+input[type=text],input[type=number],input[type=date],input[type=tel],input:not([type]),select{border:1px solid #E2D3CA;border-radius:10px;padding:8px 10px;background:#fff;width:100%;min-width:0}
+input:focus,select:focus{outline:2px solid #E8C98F;outline-offset:0;border-color:var(--brand2)}
 .fld{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;color:var(--muted)}
 .fld input,.fld select{font-weight:500;color:var(--ink);font-size:13px}
 
@@ -77,14 +78,14 @@ main{padding:20px 0 40px}
 .g1-2{grid-template-columns:1fr 2fr}
 @media(max-width:1000px){.g4{grid-template-columns:repeat(2,1fr)}.g3-1,.g1-2{grid-template-columns:1fr}}
 @media(max-width:560px){.g4{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 1px 6px rgba(22,33,26,.03);min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:0 1px 6px rgba(34,21,24,.04);min-width:0}
 .card h2,.card h3{margin:0;font-size:15px;letter-spacing:-.1px}
 .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .card-head p{margin:2px 0 0;font-size:12px;color:var(--muted)}
 
 /* hero */
 .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
-.kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--brand2);margin:0}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-dark);margin:0}
 .hero h1{margin:4px 0 4px;font-size:26px;letter-spacing:-.4px;line-height:1.2}
 .hero p.sub{margin:0;color:var(--muted);font-size:13px}
 .hero-ctl{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}
@@ -100,6 +101,7 @@ main{padding:20px 0 40px}
 .kpi .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .kpi .lbl{font-size:12px;font-weight:600;color:var(--muted)}
 .kpi .val{font-size:24px;font-weight:800;letter-spacing:-.5px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi.gold{border-top:3px solid var(--gold)}
 .kpi .note{font-size:12px;color:var(--muted);margin-top:4px}
 .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;white-space:nowrap}
 .b-green{background:var(--green-soft);color:#166534}
@@ -128,11 +130,11 @@ main{padding:20px 0 40px}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
 th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;font-weight:700;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 td{padding:8px;border-bottom:1px solid var(--line2);vertical-align:middle}
-tr:hover td{background:#FAFBF9}
+tr:hover td{background:#FDF9F6}
 td.num,th.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 td.desc{max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
 td.act{text-align:right;white-space:nowrap}
-.chip{display:inline-block;padding:2px 8px;border-radius:7px;background:#EFF3EF;color:#2B5A41;font-size:11px;font-weight:600;white-space:nowrap}
+.chip{display:inline-block;padding:2px 8px;border-radius:7px;background:var(--gold-soft);color:var(--gold-ink);font-size:11px;font-weight:600;white-space:nowrap}
 .chip.nonop{background:#EEF0F7;color:#3B4A7A}
 .chip.tr{background:#F1F1F1;color:#555}
 .tag{font-size:10px;font-weight:700;color:#3B4A7A;background:#EEF0F7;padding:1px 6px;border-radius:6px;margin-left:4px}
@@ -140,7 +142,7 @@ td.act{text-align:right;white-space:nowrap}
 .filters input,.filters select{width:auto;flex:1;min-width:140px}
 .tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px}
 .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer}
-.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.tabs button.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:inset 0 -2px 0 var(--gold)}
 .sumline{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin-bottom:10px}
 .sumline b{color:var(--ink)}
 .empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
@@ -156,7 +158,7 @@ td.act{text-align:right;white-space:nowrap}
 .imp-actions{display:flex;flex-wrap:wrap;gap:8px}
 .filebtn{position:relative;overflow:hidden}
 .filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.mapper{margin-top:16px;padding:16px;border:1px dashed #B9CBBE;border-radius:12px;background:#FAFCFA}
+.mapper{margin-top:16px;padding:16px;border:1px dashed #DCC29A;border-radius:12px;background:#FFFBF6}
 .map-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
 @media(max-width:800px){.map-grid{grid-template-columns:repeat(2,1fr)}}
 .preview{margin-top:8px}
@@ -166,17 +168,18 @@ td.act{text-align:right;white-space:nowrap}
 .chart-note{font-size:12px;color:var(--muted);padding:40px 10px;text-align:center}
 
 /* CTA */
-.cta{background:linear-gradient(135deg,#14532D,#1F7A4D);color:#fff;border:0}
+.cta{background:linear-gradient(135deg,#561629,#8A2F47);color:#fff;border:0}
 .cta h3{font-size:18px;color:#fff}
-.cta p{color:#D7EBDD;margin:6px 0 14px;font-size:13px;max-width:640px}
-.cta .btn{background:#fff;color:var(--brand);border-color:#fff}
+.cta p{color:#F1D9DF;margin:6px 0 14px;font-size:13px;max-width:640px}
+.cta .btn{background:#F3D9A4;color:var(--brand);border-color:#F3D9A4}
+.cta .btn:hover{background:#ECCB86;border-color:#ECCB86}
 
 /* footer */
 footer{padding:10px 0 40px}
 .disclaimer{font-size:11.5px;color:var(--muted);line-height:1.55;border-top:1px solid var(--line);padding-top:14px}
 
 /* modal */
-.modal{position:fixed;inset:0;background:rgba(15,23,18,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal{position:fixed;inset:0;background:rgba(34,21,24,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
 .modal.open{display:flex}
 .modal-box{background:#fff;border-radius:16px;width:100%;max-width:560px;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.2)}
 .modal-head{padding:16px 18px 6px;font-weight:700;font-size:16px}
@@ -191,15 +194,62 @@ footer{padding:10px 0 40px}
 .chk input{width:auto;margin-top:3px}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#16211A;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;display:flex;gap:12px;align-items:center;transition:all .2s;z-index:200;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#2A1A1E;color:#fff;padding:10px 14px;border-radius:12px;font-size:13px;display:flex;gap:12px;align-items:center;transition:all .2s;z-index:200;max-width:92vw;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .toast.err{background:#7F1D1D}
 .toast button{background:none;border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:8px;padding:3px 9px;font-weight:700;cursor:pointer}
 
+/* shop */
+.tabbar{display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tabbar button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font-weight:700;font-size:13.5px;color:var(--muted);cursor:pointer;white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tabbar button:hover{color:var(--ink)}
+.tabbar button.on{color:var(--brand);border-bottom-color:var(--gold)}
+.tabbar .cnt{background:var(--brand);color:#fff;border-radius:999px;font-size:10.5px;padding:1px 7px}
+.b-blue{background:#E6EEF9;color:#1E3A6E}
+.b-gold{background:var(--gold-soft);color:var(--gold-ink)}
+.gold-txt{color:var(--gold-dark)}
+.g2{grid-template-columns:1fr 1fr}
+@media(max-width:1000px){.g2{grid-template-columns:1fr}}
+.set-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.set-item,.mini{background:#FDF9F6;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;min-width:0}
+.set-item .k,.mini .k{font-size:11.5px;color:var(--muted);font-weight:600}
+.set-item .v,.mini .v{font-weight:800;margin-top:3px;font-size:15px}
+.sub-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:14px 0 8px}
+.order-lines .ol,.ol-head{display:grid;grid-template-columns:minmax(0,1fr) 70px 110px 90px 36px;gap:8px;align-items:center;margin-bottom:8px}
+.ol-head{margin-bottom:4px;font-weight:700}
+.ol-head .lt,.ol .lt{text-align:right;font-weight:700}
+.ml{display:flex;flex-direction:column;gap:2px;min-width:0}
+.order-lines .ol>button{align-self:end}
+.order-lines .ol.bl{grid-template-columns:minmax(0,1fr) 80px 36px}
+.calc{background:#FDF9F6;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:12.5px}
+.calc .row{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.calc .row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc .row.tot{border-top:1px solid var(--line);margin-top:4px;padding-top:6px;font-weight:800}
+details.costs{margin-top:10px;font-size:13px}
+details.costs summary{cursor:pointer;font-weight:700;color:var(--brand2)}
+.modal-box.wide{max-width:780px}
+tr.inactive td{opacity:.55}
+.tick{display:inline-flex;align-items:center;gap:4px;margin:4px 10px 0 0;font-weight:500}
+.tick input{width:auto}
+.rep-ctl{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.rep-ctl .wk{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.show-sm-inline{display:none}
+@media(max-width:560px){
+  .set-grid{grid-template-columns:1fr 1fr}
+  .ol-head{display:none}
+  .order-lines .ol{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}
+  .order-lines .ol select{grid-column:1/-1}
+  .order-lines .ol .lt{display:none}
+  .order-lines .ol.bl{grid-template-columns:minmax(0,1fr) 70px 36px}
+  .order-lines .ol.bl select{grid-column:auto}
+  .show-sm-inline{display:inline}
+  .tabbar button{padding:10px 11px;font-size:13px}
+}
 /* print */
 .print-only{display:none}
 .show-sm{display:none}
-@media(max-width:560px){.hide-sm{display:none}.show-sm{display:block}td.act .btn-sm{padding:5px 7px}#rvBody td.act{white-space:normal;text-align:center}#rvBody td.act .lnk{display:block;margin:4px auto 0}td,th{padding:8px 5px}.fc th,.fc td{padding:8px 5px;font-size:11.5px}.fc th{white-space:normal}td.desc{max-width:none;white-space:normal;word-break:break-word}.map-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.hide-sm{display:none}.show-sm{display:block}td.act .btn-sm{padding:5px 7px}#rvBody td.act,#ordBody td.act{white-space:normal;text-align:center}#rvBody td.act .lnk,#ordBody td.act .lnk{display:block;margin:4px auto 0}#ordBody td.act .btn-sm{white-space:normal;max-width:96px}td,th{padding:8px 5px}.fc th,.fc td{padding:8px 5px;font-size:11.5px}.fc th{white-space:normal}td.desc{max-width:none;white-space:normal;word-break:break-word}.map-grid{grid-template-columns:1fr}}
 @media print{
   .print-only[style]{display:inline!important}
   .no-print{display:none!important}
@@ -233,8 +283,10 @@ footer{padding:10px 0 40px}
           <button type="button" onclick="downloadBackup()" data-i18n="backup">Download backup (all books)</button>
           <label><span data-i18n="restore">Restore from backup…</span><input type="file" accept=".json,application/json" class="hidden" onchange="restoreBackup(event)"></label>
           <button type="button" onclick="exportLedgerCsv()" data-i18n="export_csv">Export this book's ledger (CSV)</button>
+          <button type="button" onclick="exportOrdersCsv()">Export this book's orders (CSV)</button>
           <hr>
           <button type="button" onclick="editAccounts()" data-i18n="edit_accounts">Accounts &amp; opening balances</button>
+          <button type="button" onclick="closeMenus();showTab('products');setTimeout(openShopSettings,50)">Shop settings (delivery &amp; costs)</button>
           <button type="button" onclick="deleteBookFlow()" style="color:var(--red)" data-i18n="delete_book">Delete this book…</button>
         </div>
       </details>
@@ -280,6 +332,15 @@ footer{padding:10px 0 40px}
     </div>
   </section>
 
+  <nav class="tabbar no-print" id="tabBar">
+    <button type="button" data-tab="overview"><span data-i18n="tab_overview">Overview</span></button>
+    <button type="button" data-tab="orders"><span data-i18n="tab_orders">Orders</span><span id="ordCount" class="cnt hidden"></span></button>
+    <button type="button" data-tab="products"><span data-i18n="tab_products">Products &amp; bundles</span></button>
+    <button type="button" data-tab="supplier"><span data-i18n="tab_supplier">Supplier</span></button>
+    <button type="button" data-tab="reports"><span data-i18n="tab_reports">Reports</span></button>
+  </nav>
+
+  <div id="tab-overview" class="tabpane stack">
   <!-- KPIs -->
   <section class="grid g4">
     <div class="card kpi">
@@ -292,9 +353,9 @@ footer{padding:10px 0 40px}
       <div class="val" id="k2v">PKR 0</div>
       <div class="note" id="k2n"></div>
     </div>
-    <div class="card kpi">
+    <div class="card kpi gold">
       <div class="top"><span class="lbl" data-i18n="k3">Stuck money (COD + udhaar)</span><span id="k3b" class="badge"></span></div>
-      <div class="val" id="k3v" style="color:var(--amber)">PKR 0</div>
+      <div class="val" id="k3v" style="color:var(--gold-dark)">PKR 0</div>
       <div class="note" id="k3n"></div>
     </div>
     <div class="card kpi">
@@ -410,6 +471,59 @@ footer{padding:10px 0 40px}
     <p data-i18n="cta_sub">Send your courier payment files and bank statement on WhatsApp. We check every parcel and list exactly what is still owed to you.</p>
     <a id="ctaBtn" class="btn" target="_blank" rel="noopener" data-i18n="cta_btn">Get a stuck-COD check on WhatsApp</a>
   </section>
+  </div>
+
+  <!-- ORDERS -->
+  <div id="tab-orders" class="tabpane stack hidden">
+    <div id="shopSetupBanner" class="banner demo no-print hidden"><span id="shopSetupText"></span><button class="btn btn-sm btn-primary" type="button" onclick="showTab('products');setTimeout(openShopSettings,50)">Open shop settings</button></div>
+    <section class="grid g4" id="ordKpis"></section>
+    <section class="card">
+      <div class="card-head">
+        <div><h3>Orders</h3><p>Every order from first message to cash in hand</p></div>
+        <button class="btn btn-primary no-print" type="button" onclick="editOrder()">+ New order</button>
+      </div>
+      <div class="tabs no-print" id="ordTabs"></div>
+      <div class="filters no-print"><input id="ordSearch" type="text" placeholder="Search name, phone, area, code word or order no."></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th class="hide-sm">#</th><th class="hide-sm">Date</th><th>Customer</th><th class="hide-sm">Area / code</th><th class="hide-sm">Items</th><th class="num">Total</th><th class="num hide-sm">Profit</th><th class="hide-sm">Status</th><th class="act"></th></tr></thead>
+        <tbody id="ordBody"></tbody>
+      </table></div>
+      <div class="more no-print" id="ordMore"></div>
+    </section>
+  </div>
+
+  <!-- PRODUCTS & BUNDLES -->
+  <div id="tab-products" class="tabpane stack hidden">
+    <section class="card">
+      <div class="card-head"><div><h3>Shop settings</h3><p>Your per-order estimates — new orders copy these. Edit any time.</p></div><button class="btn btn-sm no-print" type="button" onclick="openShopSettings()">Edit settings</button></div>
+      <div id="settingsView" class="set-grid"></div>
+    </section>
+    <section class="card">
+      <div class="card-head">
+        <div><h3>Products</h3><p>Your cost from the supplier and your selling price</p></div>
+        <div class="imp-actions no-print"><button class="btn btn-sm btn-soft" type="button" onclick="editProduct()">+ Add product</button><span class="btn btn-sm filebtn">Import Excel / CSV<input type="file" accept=".xlsx,.xls,.csv,.txt" onchange="startShopImport(event)"></span></div>
+      </div>
+      <div id="shopMapper" class="mapper hidden" style="margin:0 0 14px"></div>
+      <div class="filters no-print"><input id="prodSearch" type="text" placeholder="Search products"></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Product</th><th class="hide-sm">Size</th><th class="hide-sm">Supplier</th><th class="num">Cost</th><th class="num">Price</th><th class="num">Margin</th><th class="act"></th></tr></thead>
+        <tbody id="prodBody"></tbody>
+      </table></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h3>Bundles</h3><p>Several products sold together at one price</p></div><button class="btn btn-sm btn-soft no-print" type="button" onclick="editBundle()">+ Add bundle</button></div>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Bundle</th><th class="hide-sm">Code word</th><th class="hide-sm">Contains</th><th class="num">Cost</th><th class="num">Price</th><th class="num">Margin</th><th class="act"></th></tr></thead>
+        <tbody id="bunBody"></tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <!-- SUPPLIER -->
+  <div id="tab-supplier" class="tabpane stack hidden"><div id="supBody" class="stack"></div></div>
+
+  <!-- REPORTS -->
+  <div id="tab-reports" class="tabpane stack hidden"><div id="repBody" class="stack"></div></div>
 
 </main>
 
@@ -523,7 +637,7 @@ function downloadBlob(blob, name) {
 const I18N = {
   en: {},
   ur: {
-    tagline: 'Har rupay ka saaf hisab', more: 'Aur ▾', demo_ecom: 'Demo dekhein: online store (COD)', demo_whole: 'Demo dekhein: wholesale / udhaar',
+    tagline: 'Har rupay ka saaf hisab', tab_overview: 'Khulasa', tab_orders: 'Orders', tab_products: 'Maal aur bundles', tab_supplier: 'Supplier', tab_reports: 'Reports', more: 'Aur ▾', demo_ecom: 'Demo dekhein: online store (COD)', demo_whole: 'Demo dekhein: wholesale / udhaar',
     backup: 'Backup download karein (sab books)', restore: 'Backup se wapas laayein…', export_csv: 'Is book ka khata (CSV)', edit_accounts: 'Accounts aur opening balance',
     delete_book: 'Yeh book delete karein…', pdf: 'PDF', wa: 'WhatsApp report',
     demo_banner: 'Yeh demo data hai. Demo kabhi aap ki apni book ko overwrite nahi karta.', start_own: 'Apni book shuru karein', backup_now: 'Backup download karein',
@@ -564,7 +678,7 @@ const DYN = {
   'courier fees lost': 'courier fee ka nuqsan', 'Overdue >14 days': '14 din se late', 'in stmt': 'statement mein',
   'All accounts': 'Sab accounts', 'All categories': 'Sab categories', 'Show more': 'Aur dikhayein', 'left': 'baaqi',
   'No entries match these filters.': 'In filters par koi entry nahi.', 'No entries yet — add one above or import a statement.': 'Abhi koi entry nahi — upar entry karein ya statement import karein.',
-  'collection': 'wasooli', 'Search description, amount, category…': 'Tafseel, raqam ya category dhoondein…',
+  'collection': 'wasooli', 'incl. orders': 'orders samet', 'Search description, amount, category…': 'Tafseel, raqam ya category dhoondein…',
   'Add at least one month of entries to see a forecast.': 'Forecast ke liye kam az kam ek mahine ki entries karein.',
   'e.g. Counter sale, Daraz payout': 'maslan Counter sale, Daraz payout', 'e.g. Bolton stock, packaging': 'maslan Bolton ka maal, packing',
   'e.g. K-Electric bill, rider, ads': 'maslan K-Electric bill, rider, ads', 'Party name, e.g. Ali Mobile Shop': 'Party ka naam, maslan Ali Mobile Shop',
@@ -630,7 +744,7 @@ function newBook(name, demo) {
       { id: 'bank', name: 'Bank Account', opening: 0 },
       { id: 'wallet', name: 'JazzCash / Easypaisa', opening: 0 }
     ],
-    txns: [], recv: []
+    txns: [], recv: [], shop: defaultShop()
   };
 }
 function sanitizeBook(b) {
@@ -639,6 +753,7 @@ function sanitizeBook(b) {
   b.recv = Array.isArray(b.recv) ? b.recv : [];
   b.nextSeq = b.nextSeq || (b.txns.reduce((m, x) => Math.max(m, x.seq || 0), 0) + 1);
   b.name = b.name || 'My Business';
+  sanitizeShop(b);
   return b;
 }
 function loadDB() {
@@ -765,6 +880,7 @@ function makeDemo(kind) {
     ['TCS-99102', 'TCS', '2026-11-28', 11200, 380, 'Delivered'],
     ['PX-884322', 'PostEx', '2026-12-01', 7800, 260, 'In Transit']
   ].forEach(([ref, src, date, amt, fee, st]) => b.recv.push({ id: uid(), kind: 'courier', ref, source: src, date, amount: amt, fee, status: st, settledExt: false, note: '' }));
+  addDemoShop(b);
   return b;
 }
 function loadDemo(kind) {
@@ -779,7 +895,8 @@ function loadDemo(kind) {
 }
 
 /* ---------------- calculations ---------------- */
-let UI = { period: 'all', ledgerLimit: 50, lgSearch: '', lgAcc: '', lgCat: '', rvTab: 'open', collectPct: 70, pending: null };
+let UI = { period: 'all', ledgerLimit: 50, lgSearch: '', lgAcc: '', lgCat: '', rvTab: 'open', collectPct: 70, pending: null,
+  ordTab: 'active', ordLimit: 50, ordSearch: '', prodSearch: '', repMode: 'week', repWeek: 0, simp: null };
 let CUR = null;
 
 function computeLedger(b) {
@@ -860,6 +977,7 @@ function renderAll() {
   renderRecv();
   renderLedger();
   renderCTA();
+  renderShop();
   $('printTitle').textContent = `${b.name} — SaafHisab summary`;
   $('printMeta').textContent = `Period: ${$('periodSel').selectedOptions[0].textContent} · Printed ${fmtDate(CUR.today)}`;
 }
@@ -868,9 +986,10 @@ function renderBooks() {
   $('bookSel').innerHTML = books.map(b => `<option value="${esc(b.id)}" ${b.id === DB.activeId ? 'selected' : ''}>${esc(b.name)}</option>`).join('') + '<option value="__new">+ New business book…</option>';
 }
 function renderBackupBanner() {
-  const real = Object.values(DB.books).filter(b => !b.demo && (b.txns.length || b.recv.length));
+  const real = Object.values(DB.books).filter(b => !b.demo && (b.txns.length || b.recv.length || (b.shop && (b.shop.orders.length || b.shop.products.length))));
+  const busy = real.some(b => b.shop && b.shop.orders.length);
   const days = DB.lastBackup ? daysBetween(DB.lastBackup, todayLocal()) : null;
-  const show = real.length && (days === null || days >= 7);
+  const show = real.length && (days === null || days >= (busy ? 3 : 7));
   $('backupBanner').classList.toggle('hidden', !show);
   if (show) $('backupText').textContent = days === null
     ? 'Your books live only in this browser. If browser data is cleared they are gone — keep a backup file.'
@@ -910,8 +1029,10 @@ function renderKPIs() {
     if (i.state === 'transit') transit += i.outstanding;
     if (r.kind === 'courier') { if (r.status === 'Returned') cRet++; else if (r.status === 'Delivered') cDel++; }
   });
+  const oc = ordersToCollect(b);
+  stuck += oc.amt; stuckN += oc.n; overdue += oc.overAmt; overdueN += oc.overN;
   $('k3v').textContent = fmt(stuck);
-  $('k3n').textContent = `${stuckN} ${T('open')} · ${overdueN} ${T('overdue')} (${fmtShort(overdue)})` + (transit ? ` · ${T('in transit')} ${fmtShort(transit)}` : '');
+  $('k3n').textContent = `${stuckN} ${T('open')} · ${overdueN} ${T('overdue')} (${fmtShort(overdue)})` + (transit ? ` · ${T('in transit')} ${fmtShort(transit)}` : '') + (oc.n ? ` · ${T('incl. orders')} ${fmtShort(oc.amt)}` : '');
   if (!stuckN) setBadge('k3b', T('All collected'), 'b-green');
   else if (overdueN) setBadge('k3b', `${overdueN} ${T('overdue')}`, 'b-red');
   else setBadge('k3b', T('To collect'), 'b-amber');
@@ -956,7 +1077,7 @@ function renderAccounts() {
 }
 
 const charts = {};
-const PALETTE = ['#14532D', '#1F7A4D', '#4CAF7A', '#9BD3AE', '#D97706', '#F59E0B', '#B91C1C', '#64748B', '#0F766E', '#A3A3A3'];
+const PALETTE = ['#6B1D32', '#C8963E', '#9A3B55', '#E2C48A', '#C2768A', '#8A6A3A', '#E3B9C3', '#6E5A55', '#3A2226', '#D9CFC8'];
 function renderCharts() {
   const { b } = CUR;
   const tx = b.txns.filter(x => inPeriod(x) && x.category !== 'Transfer');
@@ -984,14 +1105,14 @@ function renderCharts() {
     data: {
       labels: keys.map(k => (byMonth ? monthLabel(k) : fmtDate(k).slice(0, 6))),
       datasets: [
-        { label: T('Money in'), data: keys.map(k => Math.round(agg.get(k).in)), backgroundColor: '#1F7A4D', borderRadius: 5, maxBarThickness: 34 },
-        { label: T('Money out'), data: keys.map(k => Math.round(agg.get(k).out)), backgroundColor: '#D97706', borderRadius: 5, maxBarThickness: 34 }
+        { label: T('Money in'), data: keys.map(k => Math.round(agg.get(k).in)), backgroundColor: '#6B1D32', borderRadius: 5, maxBarThickness: 34 },
+        { label: T('Money out'), data: keys.map(k => Math.round(agg.get(k).out)), backgroundColor: '#D8B46A', borderRadius: 5, maxBarThickness: 34 }
       ]
     },
     options: {
       responsive: true, maintainAspectRatio: false, animation: false,
       plugins: { legend: { position: 'bottom', labels: { boxWidth: 12 } }, tooltip: { callbacks: { label: c => `${c.dataset.label}: ${fmt(c.raw)}` } } },
-      scales: { y: { ticks: { callback: v => fmtShort(v) }, grid: { color: '#EEF1EC' } }, x: { grid: { display: false } } }
+      scales: { y: { ticks: { callback: v => fmtShort(v) }, grid: { color: '#F5EEE9' } }, x: { grid: { display: false } } }
     }
   });
 
@@ -1183,7 +1304,8 @@ function qeSubmit(e) {
 }
 
 /* ---------------- modal + toast ---------------- */
-function openModal({ title, body, actions }) {
+function openModal({ title, body, actions, wide }) {
+  document.querySelector('.modal-box').classList.toggle('wide', !!wide);
   $('modalTitle').textContent = title;
   $('modalBody').innerHTML = body;
   const foot = $('modalFoot');
@@ -1241,7 +1363,9 @@ function editTxn(id) {
     <label class="fld span2"><span>Category</span><select id="m_cat">${catOptions(dir, x.category)}</select></label>`}
   </div>
   ${isTr ? '<p class="muted small">This is one side of a transfer between your accounts. Both sides change together.</p>' : ''}
-  ${x.recvId ? '<p class="muted small">This is a collection against a COD/udhaar item. The amount still owed updates automatically.</p>' : ''}`;
+  ${x.recvId ? '<p class="muted small">This is a collection against a COD/udhaar item. The amount still owed updates automatically.</p>' : ''}
+  ${x.orderId ? `<p class="muted small">This is the cash for order #${esc((b.shop.orders.find(o => o.id === x.orderId) || {}).no || '')}. To change the amount, edit the order (Orders tab) — the entry updates itself.</p>` : ''}
+  ${x.settlementId ? '<p class="muted small">This is a supplier settlement. Changing it here updates the settlement history too.</p>' : ''}`;
   openModal({
     title: 'Edit entry', body, actions: [
       { label: 'Delete', cls: 'btn-danger-ghost left', chain: true, onClick: () => deleteTxn(id) },
@@ -1264,6 +1388,7 @@ function editTxn(id) {
             if (cat !== x.category) x.catManual = true;
             x.category = cat;
           }
+          if (x.settlementId) { const st = b.shop.settlements.find(z => z.id === x.settlementId); if (st) { st.amount = Math.abs(x.amount); st.date = x.date; st.account = x.account; } }
           saveDB(); renderAll(); toast('Entry updated ✓');
         }
       }
@@ -1279,10 +1404,16 @@ function deleteTxn(id) {
   const x = b.txns.find(z => z.id === id);
   if (!x) return;
   const group = x.transferId ? b.txns.filter(z => z.transferId === x.transferId) : [x];
-  confirmBox('Delete this entry?', `${x.desc} — ${fmt(Math.abs(x.amount))} on ${fmtDate(x.date)}${group.length > 1 ? ' (both sides of the transfer)' : ''}.`, 'Delete', () => {
+  const ord = x.orderId ? b.shop.orders.find(o => o.id === x.orderId) : null;
+  const setl = x.settlementId ? b.shop.settlements.find(z => z.id === x.settlementId) : null;
+  const extra = ord ? ` Order #${ord.no} goes back to “Delivered — to collect”.` : setl ? ' The supplier settlement is removed too.' : '';
+  confirmBox('Delete this entry?', `${x.desc} — ${fmt(Math.abs(x.amount))} on ${fmtDate(x.date)}${group.length > 1 ? ' (both sides of the transfer)' : ''}.${extra}`, 'Delete', () => {
+    const osnap = ord ? { status: ord.status, dates: { ...ord.dates }, txnId: ord.txnId } : null;
     b.txns = b.txns.filter(z => !group.includes(z));
+    if (ord) { ord.status = 'Delivered'; ord.txnId = null; delete ord.dates.Paid; }
+    if (setl) b.shop.settlements = b.shop.settlements.filter(z => z !== setl);
     saveDB(); renderAll();
-    toast('Entry deleted', '', { label: 'Undo', fn: () => { b.txns.push(...group); saveDB(); renderAll(); } });
+    toast('Entry deleted', '', { label: 'Undo', fn: () => { b.txns.push(...group); if (ord) Object.assign(ord, osnap); if (setl) b.shop.settlements.push(setl); saveDB(); renderAll(); } });
   });
 }
 
@@ -1411,7 +1542,7 @@ function editAccounts() {
 }
 function onBookSel(v) {
   if (v === '__new') { renderBooks(); createBookFlow(); return; }
-  DB.activeId = v; UI.ledgerLimit = 50; UI.pending = null; $('mapper').classList.add('hidden');
+  DB.activeId = v; UI.ledgerLimit = 50; UI.pending = null; UI.simp = null; UI.ordLimit = 50; $('mapper').classList.add('hidden');
   saveDB(); renderAll();
 }
 function createBookFlow() {
@@ -1733,6 +1864,1153 @@ function downloadSamples() {
   setTimeout(() => downloadBlob(new Blob([cod], { type: 'text/csv' }), 'sample-courier-cod.csv'), 400);
 }
 
+/* ============================================================
+   SHOP — products, bundles, orders, supplier payable, reports
+   Works for any COD seller; every cost estimate is a setting.
+   ============================================================ */
+const ORDER_STATUSES = ['New', 'Confirmed', 'Out for delivery', 'Delivered', 'Paid', 'Refused/Failed', 'Cancelled'];
+const OPEN_ST = new Set(['New', 'Confirmed', 'Out for delivery']);
+const DELIV_ST = new Set(['Delivered', 'Paid']);
+const NEXT_ST = { 'New': 'Confirmed', 'Confirmed': 'Out for delivery', 'Out for delivery': 'Delivered', 'Delivered': 'Paid' };
+const NEXT_LABEL = { 'New': 'Confirm', 'Confirmed': 'Send out', 'Out for delivery': 'Delivered', 'Delivered': 'Cash received' };
+const ST_BADGE = { 'New': 'b-grey', 'Confirmed': 'b-blue', 'Out for delivery': 'b-gold', 'Delivered': 'b-amber', 'Paid': 'b-green', 'Refused/Failed': 'b-red', 'Cancelled': 'b-grey' };
+const ST_LABEL = { 'Paid': 'Paid (cash in)', 'Delivered': 'Delivered (to collect)' };
+const XLSX_SRC = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';
+
+function defaultShop() {
+  return {
+    settings: { deliveryFee: 0, freeAbove: 0, deliveryCost: 0, packagingCost: 0, messagingCost: 0, msgOnFailed: false, creditDays: 0, defaultSupplier: '', cashAccount: 'cash', nextOrderNo: 1 },
+    products: [], bundles: [], orders: [], settlements: []
+  };
+}
+function sanitizeShop(b) {
+  const d = defaultShop();
+  const sh = b.shop && typeof b.shop === 'object' ? b.shop : {};
+  sh.settings = Object.assign(d.settings, sh.settings || {});
+  ['products', 'bundles', 'orders', 'settlements'].forEach(k => { if (!Array.isArray(sh[k])) sh[k] = []; });
+  sh.orders.forEach(o => { o.items = Array.isArray(o.items) ? o.items : []; o.dates = o.dates || {}; o.costs = o.costs || { delivery: 0, packaging: 0, messaging: 0 }; });
+  b.shop = sh;
+  return b;
+}
+const normTxt = s => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const normCode = s => String(s ?? '').trim().toUpperCase().replace(/\s+/g, ' ');
+function normPhone(p) {
+  let d = String(p || '').replace(/\D/g, '');
+  if (d.startsWith('0092')) d = d.slice(4);
+  if (d.startsWith('92') && d.length === 12) d = d.slice(2);
+  if (d.length === 10 && d.startsWith('3')) d = '0' + d;
+  return d;
+}
+function titleCase(s) { return String(s || '').trim().replace(/\s+/g, ' ').split(' ').map(w => (w.length > 1 && w === w.toUpperCase() && /[A-Z]/.test(w)) ? w : w.toLowerCase().replace(/(^|[\-\/])([a-z])/g, (m, a, c) => a + c.toUpperCase())).join(' '); }
+const prodLabel = p => (p ? (p.size ? `${p.name} ${p.size}` : p.name) : '(deleted product)');
+const findProd = (sh, id) => sh.products.find(p => p.id === id);
+const findBundle = (sh, id) => sh.bundles.find(x => x.id === id);
+const supplierOf = (sh, p) => (p && String(p.supplier || '').trim()) || String(sh.settings.defaultSupplier || '').trim() || 'Main supplier';
+function bundleCost(sh, bd) { return bd.items.reduce((s, it) => { const p = findProd(sh, it.productId); return s + (p ? (+p.cost || 0) * (+it.qty || 1) : 0); }, 0); }
+function bundleRegular(sh, bd) { return bd.items.reduce((s, it) => { const p = findProd(sh, it.productId); return s + (p ? (+p.price || 0) * (+it.qty || 1) : 0); }, 0); }
+function bundleContents(sh, bd) { return bd.items.map(it => { const p = findProd(sh, it.productId); return `${(+it.qty || 1) > 1 ? it.qty + '× ' : ''}${prodLabel(p)}`; }).join(', '); }
+function lineComps(sh, type, refId) {
+  if (type === 'product') {
+    const p = findProd(sh, refId);
+    return p ? [{ productId: p.id, name: prodLabel(p), per: 1, unitCost: +p.cost || 0, supplier: supplierOf(sh, p) }] : [];
+  }
+  const bd = findBundle(sh, refId);
+  if (!bd) return [];
+  return bd.items.map(it => {
+    const p = findProd(sh, it.productId);
+    return p ? { productId: p.id, name: prodLabel(p), per: +it.qty || 1, unitCost: +p.cost || 0, supplier: supplierOf(sh, p) } : null;
+  }).filter(Boolean);
+}
+function autoFee(st, itemsTotal) {
+  if (+st.freeAbove > 0 && itemsTotal > +st.freeAbove) return 0;
+  return +st.deliveryFee || 0;
+}
+/* Contribution per order. Failed delivery: goods go back, delivery + packaging (+ messages if set) are lost. */
+function orderCalc(o, st) {
+  const itemsTotal = o.items.reduce((s, l) => s + (+l.qty || 0) * (+l.unitPrice || 0), 0);
+  const goods = o.items.reduce((s, l) => s + (l.comps || []).reduce((a, c) => a + c.per * (+l.qty || 0) * c.unitCost, 0), 0);
+  const c = o.costs || {};
+  const del = +c.delivery || 0, pack = +c.packaging || 0, msg = +c.messaging || 0;
+  const fee = +o.deliveryFee || 0;
+  const pays = itemsTotal + fee;
+  const expected = pays - goods - del - pack - msg;
+  let revenue = 0, profit = null;
+  if (DELIV_ST.has(o.status)) { revenue = pays; profit = expected; }
+  else if (o.status === 'Refused/Failed') profit = -(del + pack + (st.msgOnFailed ? msg : 0));
+  else if (o.status === 'Cancelled') profit = 0;
+  return { itemsTotal, goods, del, pack, msg, fee, pays, expected, revenue, profit };
+}
+function orderItemsText(o) { return o.items.map(l => `${l.name}${(+l.qty || 0) !== 1 ? ' ×' + l.qty : ''}`).join(', '); }
+function accountOr(b, id) { return b.accounts.find(a => a.id === id) ? id : (b.accounts.find(a => a.id === 'cash') ? 'cash' : b.accounts[0].id); }
+
+/* status changes — Paid creates the cash entry in the ledger, leaving Paid removes it */
+function applyStatus(b, o, status, opts = {}) {
+  const date = opts.date || todayLocal();
+  if (o.status === status) return;
+  if (o.status === 'Paid' && o.txnId) { b.txns = b.txns.filter(x => x.id !== o.txnId); o.txnId = null; }
+  o.status = status;
+  o.dates = o.dates || {};
+  o.dates[status] = date;
+  if (status === 'Paid') {
+    if (!o.dates.Delivered) o.dates.Delivered = date;
+    syncOrderTxn(b, o, opts.account, date);
+  }
+}
+function syncOrderTxn(b, o, account, date) {
+  const c = orderCalc(o, b.shop.settings);
+  const desc = `ORDER #${o.no}: ${o.customer || o.phone || 'Customer'}${o.code ? ' (' + o.code + ')' : ''}`;
+  let t = o.txnId ? b.txns.find(x => x.id === o.txnId) : null;
+  if (c.pays <= 0) { if (t) b.txns = b.txns.filter(x => x !== t); o.txnId = null; return; }
+  if (!t) {
+    t = addTxn(b, { date: date || (o.dates && o.dates.Paid) || todayLocal(), desc, amount: c.pays, account: accountOr(b, account || b.shop.settings.cashAccount), category: 'Sales', catManual: true });
+    t.orderId = o.id; o.txnId = t.id;
+  } else {
+    t.amount = c.pays; t.desc = desc;
+    if (account) t.account = accountOr(b, account);
+    if (date) t.date = date;
+  }
+  o.paidAccount = t.account;
+}
+
+/* ---------- supplier payable (first-in-first-out against settlements) ---------- */
+function supplierData(b) {
+  const sh = b.shop, map = {};
+  const get = name => map[name] || (map[name] = { name, cost: 0, settled: 0, deliveries: [], settlements: [] });
+  sh.orders.forEach(o => {
+    if (!DELIV_ST.has(o.status)) return;
+    const per = {};
+    o.items.forEach(l => (l.comps || []).forEach(c => {
+      const k = c.supplier || 'Main supplier';
+      per[k] = per[k] || { amt: 0, units: [] };
+      const q = c.per * (+l.qty || 0);
+      per[k].amt += q * c.unitCost;
+      per[k].units.push({ productId: c.productId, name: c.name, qty: q, unitCost: c.unitCost });
+    }));
+    Object.entries(per).forEach(([k, v]) => { const s = get(k); s.cost += v.amt; s.deliveries.push({ date: (o.dates && o.dates.Delivered) || o.date, order: o, amt: v.amt, units: v.units }); });
+  });
+  sh.settlements.forEach(x => { const s = get(x.supplier || 'Main supplier'); s.settled += +x.amount || 0; s.settlements.push(x); });
+  const credit = +sh.settings.creditDays || 0, td = todayLocal();
+  Object.values(map).forEach(s => {
+    s.deliveries.sort((a, c) => (a.date < c.date ? -1 : a.date > c.date ? 1 : a.order.no - c.order.no));
+    let rem = s.settled;
+    s.open = [];
+    s.deliveries.forEach(d => { const cov = Math.min(Math.max(rem, 0), d.amt); rem -= cov; const left = d.amt - cov; if (left > 0.5) s.open.push({ ...d, left, partial: cov > 0.5 }); });
+    s.owed = s.cost - s.settled;
+    s.oldest = s.open.length ? s.open[0].date : null;
+    s.due = s.oldest && credit ? addDays(s.oldest, credit) : null;
+    s.overdue = !!(s.due && s.due < td && s.owed > 0.5);
+    const units = {};
+    s.open.forEach(d => d.units.forEach(u => { const k = u.productId || u.name; units[k] = units[k] || { name: u.name, qty: 0, cost: 0 }; units[k].qty += u.qty; units[k].cost += u.qty * u.unitCost; }));
+    s.units = Object.values(units).sort((a, c) => c.cost - a.cost);
+    s.settlements.sort((a, c) => (a.date < c.date ? 1 : a.date > c.date ? -1 : 0));
+  });
+  return Object.values(map).sort((a, c) => c.owed - a.owed);
+}
+function ordersToCollect(b) {
+  const td = todayLocal();
+  let amt = 0, n = 0, overAmt = 0, overN = 0;
+  (b.shop ? b.shop.orders : []).forEach(o => {
+    if (o.status !== 'Delivered') return;
+    const p = orderCalc(o, b.shop.settings).pays;
+    amt += p; n++;
+    const d = (o.dates && o.dates.Delivered) || o.date;
+    if (daysBetween(d, td) > CONFIG.overdueDays) { overAmt += p; overN++; }
+  });
+  return { amt, n, overAmt, overN };
+}
+
+/* ---------------- tabs ---------------- */
+const TABS = ['overview', 'orders', 'products', 'supplier', 'reports'];
+function showTab(t) { DB.tab = TABS.includes(t) ? t : 'overview'; saveDB(); renderAll(); window.scrollTo({ top: 0 }); }
+function renderTabs() {
+  const tab = TABS.includes(DB.tab) ? DB.tab : 'overview';
+  document.querySelectorAll('#tabBar button').forEach(btn => btn.classList.toggle('on', btn.dataset.tab === tab));
+  TABS.forEach(k => $('tab-' + k).classList.toggle('hidden', k !== tab));
+  $('periodSel').closest('label').classList.toggle('hidden', tab !== 'overview');
+  const sh = B().shop;
+  const active = sh.orders.filter(o => OPEN_ST.has(o.status) || o.status === 'Delivered').length;
+  $('ordCount').textContent = active ? active : '';
+  $('ordCount').classList.toggle('hidden', !active);
+}
+function renderShop() {
+  renderTabs();
+  const tab = DB.tab || 'overview';
+  if (tab === 'orders') renderOrders();
+  if (tab === 'products') renderProducts();
+  if (tab === 'supplier') renderSupplier();
+  if (tab === 'reports') renderReports();
+}
+function costsMissing(st) { return !(+st.deliveryCost || +st.packagingCost || +st.messagingCost || +st.deliveryFee); }
+
+/* ---------------- settings ---------------- */
+const SETTING_FIELDS = [
+  ['deliveryFee', 'Delivery fee you charge the customer', 'Rs'],
+  ['freeAbove', 'Free delivery when items total is above', 'Rs · 0 = never free'],
+  ['deliveryCost', 'Your delivery cost per delivery', 'Rs'],
+  ['packagingCost', 'Packaging cost per order', 'Rs'],
+  ['messagingCost', 'WhatsApp / messaging cost per order', 'Rs'],
+  ['creditDays', 'Supplier credit period', 'days · 0 = not set']
+];
+function renderSettingsView() {
+  const b = B(), st = b.shop.settings;
+  $('settingsView').innerHTML = SETTING_FIELDS.map(([k, l, u]) => `<div class="set-item"><div class="k">${esc(l)}</div><div class="v">${+st[k] ? (k === 'creditDays' ? st[k] + ' days' : fmt(st[k])) : '<span class="muted">Not set</span>'}</div></div>`).join('')
+    + `<div class="set-item"><div class="k">Main supplier</div><div class="v">${st.defaultSupplier ? esc(st.defaultSupplier) : '<span class="muted">Not set</span>'}</div></div>`
+    + `<div class="set-item"><div class="k">COD cash goes into</div><div class="v">${esc(accName(b, accountOr(b, st.cashAccount)))}</div></div>`
+    + `<div class="set-item"><div class="k">Messages counted on failed delivery?</div><div class="v">${st.msgOnFailed ? 'Yes' : 'No'}</div></div>`;
+}
+function openShopSettings() {
+  const b = B(), st = b.shop.settings;
+  const body = `<p class="muted small">These are your estimates. New orders copy them; you can still change the costs on any single order.</p>
+    <div class="form-grid">
+      ${SETTING_FIELDS.map(([k, l, u]) => `<label class="fld"><span>${esc(l)} (${esc(u)})</span><input type="number" min="0" step="any" id="s_${k}" value="${+st[k] || 0}"></label>`).join('')}
+      <label class="fld"><span>Main supplier name</span><input type="text" id="s_defaultSupplier" maxlength="40" value="${esc(st.defaultSupplier || '')}" placeholder="Supplier you buy most from"></label>
+      <label class="fld"><span>COD cash goes into</span><select id="s_cashAccount">${accOptions(b, accountOr(b, st.cashAccount))}</select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="s_msgOnFailed" ${st.msgOnFailed ? 'checked' : ''}> Count the messaging cost as lost on refused/failed deliveries (delivery and packaging always are)</label>
+    <label class="chk"><input type="checkbox" id="s_apply"> Also apply the new delivery, packaging and messaging costs to all existing orders</label>`;
+  openModal({
+    title: 'Shop settings', body, actions: [{ label: 'Cancel' }, {
+      label: 'Save', cls: 'btn-primary', onClick: () => {
+        for (const [k] of SETTING_FIELDS) { const v = parseFloat($('s_' + k).value); if (!(v >= 0)) { toast('Use 0 or a positive number', 'err'); return false; } }
+        SETTING_FIELDS.forEach(([k]) => { st[k] = parseFloat($('s_' + k).value) || 0; });
+        st.defaultSupplier = $('s_defaultSupplier').value.trim();
+        st.cashAccount = $('s_cashAccount').value;
+        st.msgOnFailed = $('s_msgOnFailed').checked;
+        let n = 0;
+        if ($('s_apply').checked) b.shop.orders.forEach(o => { o.costs = { delivery: st.deliveryCost, packaging: st.packagingCost, messaging: st.messagingCost }; n++; });
+        saveDB(); renderAll(); toast(n ? `Settings saved and applied to ${n} orders ✓` : 'Settings saved ✓');
+      }
+    }]
+  });
+}
+
+/* ---------------- products ---------------- */
+function renderProducts() {
+  const sh = B().shop;
+  renderSettingsView();
+  const q = normTxt(UI.prodSearch || '');
+  const rows = sh.products.filter(p => !q || normTxt(`${p.name} ${p.size} ${p.supplier}`).includes(q))
+    .sort((a, c) => (a.active === false) - (c.active === false) || a.name.localeCompare(c.name));
+  $('prodBody').innerHTML = rows.length ? rows.map(p => {
+    const m = (+p.price || 0) - (+p.cost || 0), pct = +p.price ? m / p.price * 100 : 0;
+    return `<tr class="${p.active === false ? 'inactive' : ''}">
+      <td class="desc" title="${esc(prodLabel(p))}">${esc(p.name)}${p.active === false ? ' <span class="tag">inactive</span>' : ''}<div class="muted small show-sm" style="font-weight:400">${esc(p.size || '')}</div></td>
+      <td class="muted hide-sm">${esc(p.size || '')}</td>
+      <td class="muted hide-sm">${esc(supplierOf(sh, p))}</td>
+      <td class="num">${num(p.cost)}</td><td class="num">${num(p.price)}</td>
+      <td class="num ${m < 0 ? 'neg' : ''}">${num(m)} <span class="muted small hide-sm">${pct.toFixed(0)}%</span></td>
+      <td class="act"><button class="lnk" onclick="editProduct('${p.id}')">Edit</button></td></tr>`;
+  }).join('') : `<tr><td colspan="7" class="empty">${sh.products.length ? 'No products match.' : 'No products yet — add one or import your price list (Excel or CSV).'}</td></tr>`;
+  $('bunBody').innerHTML = sh.bundles.length ? sh.bundles.slice().sort((a, c) => (a.active === false) - (c.active === false) || a.name.localeCompare(c.name)).map(bd => {
+    const cost = bundleCost(sh, bd), m = (+bd.price || 0) - cost, reg = bundleRegular(sh, bd);
+    return `<tr class="${bd.active === false ? 'inactive' : ''}">
+      <td class="desc" title="${esc(bundleContents(sh, bd))}">${esc(bd.name)}${bd.needsCheck ? ' <span class="badge b-red">check items</span>' : ''}${bd.active === false ? ' <span class="tag">inactive</span>' : ''}<div class="muted small show-sm" style="font-weight:400;white-space:normal">${esc(bd.code || '')}</div></td>
+      <td class="hide-sm">${bd.code ? `<span class="chip">${esc(bd.code)}</span>` : '<span class="muted">—</span>'}</td>
+      <td class="muted hide-sm" style="white-space:normal;min-width:200px">${esc(bundleContents(sh, bd)) || '—'}${reg > +bd.price ? `<div class="small">Customer saves ${num(reg - bd.price)}</div>` : ''}</td>
+      <td class="num">${num(cost)}</td><td class="num">${num(bd.price)}</td>
+      <td class="num ${m < 0 ? 'neg' : ''}">${num(m)}</td>
+      <td class="act"><button class="lnk" onclick="editBundle('${bd.id}')">Edit</button></td></tr>`;
+  }).join('') : `<tr><td colspan="7" class="empty">No bundles yet. A bundle is several products sold together at one price.</td></tr>`;
+  renderShopMapper();
+}
+function supplierNames(sh) { return [...new Set([sh.settings.defaultSupplier, ...sh.products.map(p => p.supplier)].map(s => String(s || '').trim()).filter(Boolean))]; }
+function editProduct(id) {
+  const b = B(), sh = b.shop;
+  const isNew = !id;
+  const p = isNew ? { name: '', size: '', cost: '', price: '', supplier: '', active: true } : findProd(sh, id);
+  if (!p) return;
+  const body = `<div class="form-grid">
+    <label class="fld span2"><span>Product name *</span><input type="text" id="p_name" maxlength="80" value="${esc(p.name)}" placeholder="Brand and product, e.g. Dove Beauty Bar"></label>
+    <label class="fld"><span>Size / variant</span><input type="text" id="p_size" maxlength="30" value="${esc(p.size || '')}" placeholder="100g, 400ml…"></label>
+    <label class="fld"><span>Supplier</span><input type="text" id="p_sup" list="dlSup" maxlength="40" value="${esc(p.supplier || '')}" placeholder="${esc(sh.settings.defaultSupplier || 'Main supplier')}"></label>
+    <label class="fld"><span>Your cost (PKR) *</span><input type="number" id="p_cost" min="0" step="any" value="${p.cost}"></label>
+    <label class="fld"><span>Selling price (PKR) *</span><input type="number" id="p_price" min="0" step="any" value="${p.price}"></label>
+  </div>
+  <datalist id="dlSup">${supplierNames(sh).map(s => `<option value="${esc(s)}">`).join('')}</datalist>
+  <p class="small" id="p_m"></p>
+  <label class="chk"><input type="checkbox" id="p_act" ${p.active === false ? '' : 'checked'}> Active (shows when adding orders and bundles)</label>
+  <p class="muted small">Changing cost or price only affects new orders. Saved orders keep the cost and price they were made with.</p>`;
+  const actions = [];
+  if (!isNew) actions.push({ label: 'Delete', cls: 'btn-danger-ghost left', chain: true, onClick: () => deleteProduct(id) });
+  actions.push({ label: 'Cancel' }, {
+    label: isNew ? 'Add' : 'Save', cls: 'btn-primary', onClick: () => {
+      const name = $('p_name').value.trim(), cost = parseFloat($('p_cost').value), price = parseFloat($('p_price').value);
+      if (!name) { toast('Enter the product name', 'err'); return false; }
+      if (!(cost >= 0) || !(price >= 0) || $('p_cost').value === '' || $('p_price').value === '') { toast('Enter cost and selling price', 'err'); return false; }
+      const obj = isNew ? { id: uid() } : p;
+      Object.assign(obj, { name, size: $('p_size').value.trim(), supplier: $('p_sup').value.trim(), cost, price, active: $('p_act').checked });
+      if (isNew) sh.products.push(obj);
+      saveDB(); renderAll(); toast(isNew ? 'Product added ✓' : 'Product saved ✓');
+    }
+  });
+  openModal({ title: isNew ? 'Add product' : 'Edit product', body, actions });
+  const upd = () => { const c = parseFloat($('p_cost').value) || 0, pr = parseFloat($('p_price').value) || 0; $('p_m').innerHTML = pr ? `Margin <b class="${pr - c < 0 ? 'neg' : ''}">${fmt(pr - c)}</b> (${((pr - c) / pr * 100).toFixed(0)}% of price)` : ''; };
+  $('p_cost').oninput = upd; $('p_price').oninput = upd; upd();
+}
+function deleteProduct(id) {
+  const sh = B().shop, p = findProd(sh, id);
+  if (!p) return;
+  const inB = sh.bundles.filter(bd => bd.items.some(it => it.productId === id));
+  if (inB.length) {
+    openModal({ title: 'This product is in bundles', body: `<p>${esc(prodLabel(p))} is part of: <b>${inB.map(x => esc(x.name)).join(', ')}</b>.</p><p class="muted small">Remove it from those bundles first, or untick “Active” to hide it from new orders instead.</p>`, actions: [{ label: 'OK' }] });
+    return;
+  }
+  confirmBox('Delete this product?', `${prodLabel(p)} will be removed from your list. Orders already saved keep their item names and costs.`, 'Delete', () => {
+    const idx = sh.products.indexOf(p);
+    sh.products.splice(idx, 1);
+    saveDB(); renderAll();
+    toast('Product deleted', '', { label: 'Undo', fn: () => { sh.products.splice(idx, 0, p); saveDB(); renderAll(); } });
+  });
+}
+function prodOptions(sh, sel) {
+  return '<option value="">— pick product —</option>' + sh.products.filter(p => p.active !== false || p.id === sel)
+    .sort((a, c) => prodLabel(a).localeCompare(prodLabel(c)))
+    .map(p => `<option value="${esc(p.id)}" ${p.id === sel ? 'selected' : ''}>${esc(prodLabel(p))} — ${num(p.price)}</option>`).join('');
+}
+function editBundle(id) {
+  const b = B(), sh = b.shop;
+  const isNew = !id;
+  const src = isNew ? { name: '', code: '', price: '', items: [{ productId: '', qty: 1 }], active: true } : findBundle(sh, id);
+  if (!src) return;
+  const d = JSON.parse(JSON.stringify(src));
+  if (!d.items.length) d.items.push({ productId: '', qty: 1 });
+  const body = `<div class="form-grid">
+    <label class="fld"><span>Bundle name *</span><input type="text" id="bd_name" maxlength="60" value="${esc(d.name)}" placeholder="e.g. Glow Kit"></label>
+    <label class="fld"><span>Code word (from your post)</span><input type="text" id="bd_code" maxlength="30" value="${esc(d.code || '')}" placeholder="e.g. GLOW KIT"></label>
+    <label class="fld"><span>Bundle price (PKR) *</span><input type="number" id="bd_price" min="0" step="any" value="${d.price}"></label>
+    <label class="chk" style="align-self:end"><input type="checkbox" id="bd_act" ${d.active === false ? '' : 'checked'}> Active</label>
+  </div>
+  ${d.needsCheck && d.importNote ? `<p class="small neg">Imported items not matched: ${esc(d.importNote)}</p>` : ''}
+  <div class="sub-h">Products in this bundle</div>
+  <div id="bd_lines" class="order-lines"></div>
+  <button type="button" class="btn btn-sm btn-soft" id="bd_add">+ Add product</button>
+  <div class="calc" id="bd_calc" style="margin-top:12px"></div>`;
+  const actions = [];
+  if (!isNew) actions.push({ label: 'Delete', cls: 'btn-danger-ghost left', chain: true, onClick: () => deleteBundle(id) });
+  actions.push({ label: 'Cancel' }, {
+    label: isNew ? 'Add' : 'Save', cls: 'btn-primary', onClick: () => {
+      const name = $('bd_name').value.trim(), price = parseFloat($('bd_price').value);
+      const items = d.items.filter(it => it.productId && +it.qty > 0).map(it => ({ productId: it.productId, qty: +it.qty }));
+      if (!name) { toast('Enter the bundle name', 'err'); return false; }
+      if (!(price >= 0) || $('bd_price').value === '') { toast('Enter the bundle price', 'err'); return false; }
+      if (!items.length) { toast('Add at least one product', 'err'); return false; }
+      const code = normCode($('bd_code').value);
+      if (code && sh.bundles.some(x => x.id !== id && normCode(x.code) === code)) { toast('Another bundle already uses this code word', 'err'); return false; }
+      const obj = isNew ? { id: uid() } : src;
+      Object.assign(obj, { name, code, price, items, active: $('bd_act').checked, needsCheck: false, importNote: '' });
+      if (isNew) sh.bundles.push(obj);
+      saveDB(); renderAll(); toast(isNew ? 'Bundle added ✓' : 'Bundle saved ✓');
+    }
+  });
+  openModal({ title: isNew ? 'Add bundle' : 'Edit bundle', body, actions, wide: true });
+  const calc = () => {
+    const cost = d.items.reduce((s, it) => { const p = findProd(sh, it.productId); return s + (p ? p.cost * (+it.qty || 0) : 0); }, 0);
+    const reg = d.items.reduce((s, it) => { const p = findProd(sh, it.productId); return s + (p ? p.price * (+it.qty || 0) : 0); }, 0);
+    const price = parseFloat($('bd_price').value) || 0;
+    $('bd_calc').innerHTML = `<div class="row"><span>Products at normal prices</span><span>${fmt(reg)}</span></div>
+      <div class="row"><span>Customer saves</span><span>${fmt(Math.max(0, reg - price))}</span></div>
+      <div class="row"><span>Your cost</span><span>${fmt(cost)}</span></div>
+      <div class="row tot"><span>Margin before delivery, packaging, messages</span><span class="${price - cost < 0 ? 'neg' : ''}">${fmt(price - cost)}</span></div>`;
+  };
+  const draw = () => {
+    $('bd_lines').innerHTML = d.items.map((it, i) => `<div class="ol bl"><select data-i="${i}" data-k="productId">${prodOptions(sh, it.productId)}</select><input type="number" min="1" step="1" data-i="${i}" data-k="qty" value="${it.qty}" title="Quantity"><button type="button" class="btn btn-sm" data-rm="${i}" aria-label="Remove">✕</button></div>`).join('');
+    $('bd_lines').querySelectorAll('[data-k]').forEach(el => { el.oninput = el.onchange = () => { d.items[+el.dataset.i][el.dataset.k] = el.dataset.k === 'qty' ? (parseInt(el.value, 10) || 0) : el.value; calc(); }; });
+    $('bd_lines').querySelectorAll('[data-rm]').forEach(el => { el.onclick = () => { d.items.splice(+el.dataset.rm, 1); if (!d.items.length) d.items.push({ productId: '', qty: 1 }); draw(); }; });
+    calc();
+  };
+  $('bd_add').onclick = () => { d.items.push({ productId: '', qty: 1 }); draw(); };
+  $('bd_price').oninput = calc;
+  draw();
+}
+function deleteBundle(id) {
+  const sh = B().shop, bd = findBundle(sh, id);
+  if (!bd) return;
+  confirmBox('Delete this bundle?', `${bd.name} will be removed. Orders already saved keep their items and costs.`, 'Delete', () => {
+    const idx = sh.bundles.indexOf(bd);
+    sh.bundles.splice(idx, 1);
+    saveDB(); renderAll();
+    toast('Bundle deleted', '', { label: 'Undo', fn: () => { sh.bundles.splice(idx, 0, bd); saveDB(); renderAll(); } });
+  });
+}
+
+/* ---------------- price-list import (Excel or CSV) ---------------- */
+const PFIELDS = [
+  { k: 'name', label: 'Product name *', syn: ['product name', 'product', 'item name', 'item', 'name', 'description', 'products'] },
+  { k: 'brand', label: 'Brand (optional)', syn: ['brand', 'brand name', 'company', 'make'] },
+  { k: 'size', label: 'Size / variant', syn: ['size', 'pack size', 'variant', 'volume', 'weight', 'qty size', 'unit size', 'pack'] },
+  { k: 'cost', label: 'Cost / wholesale *', syn: ['wholesale cost', 'wholesale price', 'cost price', 'cost', 'wholesale', 'purchase price', 'buying price', 'supplier price', 'unit cost', 'landed cost', 'buy price', 'cost pkr', 'cost rs'] },
+  { k: 'price', label: 'Selling price *', syn: ['selling price', 'sale price', 'sell price', 'retail price', 'price', 'selling', 'our price', 'offer price', 'customer price', 'price pkr', 'price rs'] },
+  { k: 'supplier', label: 'Supplier (optional)', syn: ['supplier', 'vendor', 'supplier name'] }
+];
+const BFIELDS = [
+  { k: 'name', label: 'Bundle name *', syn: ['bundle name', 'bundle', 'kit name', 'kit', 'deal name', 'deal', 'combo', 'bundle kit', 'name'] },
+  { k: 'code', label: 'Code word', syn: ['code word', 'codeword', 'code', 'keyword', 'key word', 'post code', 'order code'] },
+  { k: 'price', label: 'Bundle price *', syn: ['bundle price', 'kit price', 'deal price', 'offer price', 'selling price', 'sale price', 'price'] },
+  { k: 'product', label: 'Product (one row per product)', syn: ['product name', 'product', 'item name', 'item'] },
+  { k: 'qty', label: 'Quantity (one row per product)', syn: ['qty', 'quantity', 'units', 'pcs', 'pieces'] }
+];
+function loadScript(src) {
+  return new Promise((res, rej) => {
+    if (window.XLSX) return res();
+    const s = document.createElement('script');
+    s.src = src; s.onload = () => res(); s.onerror = () => rej(new Error('load failed'));
+    document.head.appendChild(s);
+  });
+}
+async function startShopImport(ev) {
+  const file = ev.target.files[0];
+  ev.target.value = '';
+  if (!file) return;
+  try {
+    let sheets = {};
+    if (/\.csv$|\.txt$/i.test(file.name)) {
+      if (typeof Papa === 'undefined') throw new Error('reader');
+      const txt = await file.text();
+      sheets.CSV = (Papa.parse(txt, { skipEmptyLines: 'greedy' }).data || []);
+    } else {
+      await loadScript(XLSX_SRC);
+      const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+      wb.SheetNames.forEach(n => { sheets[n] = XLSX.utils.sheet_to_json(wb.Sheets[n], { header: 1, raw: true, defval: '' }); });
+    }
+    Object.keys(sheets).forEach(k => { sheets[k] = sheets[k].filter(r => Array.isArray(r) && r.some(c => String(c).trim())).map(r => r.map(c => (c == null ? '' : c))); });
+    const names = Object.keys(sheets).filter(k => sheets[k].length > 1);
+    if (!names.length) { toast('This file looks empty', 'err'); return; }
+    const pSheet = names.find(n => /pric|product|item|list/i.test(n) && !/bundle|kit|deal|combo/i.test(n)) || names[0];
+    const bSheet = names.find(n => /bundle|kit|deal|combo/i.test(n)) || '';
+    UI.simp = { fileName: file.name, sheets, names, pSheet, bSheet };
+    prepImportSheet('p'); prepImportSheet('b');
+    renderShopMapper();
+    $('shopMapper').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (e) {
+    toast(e.message === 'load failed' ? 'The Excel reader could not load — check your internet and try again.' : 'Could not read this file. Try saving it as .xlsx or .csv.', 'err');
+  }
+}
+function prepImportSheet(kind) {
+  const s = UI.simp;
+  const name = kind === 'p' ? s.pSheet : s.bSheet;
+  if (!name) { s[kind] = null; return; }
+  const rows = s.sheets[name];
+  const fields = kind === 'p' ? PFIELDS : BFIELDS;
+  const h = detectHeader(rows, fields.concat(kind === 'b' ? [{ syn: ['items', 'products', 'contents', 'includes'] }] : []));
+  const headers = rows[h].map(c => String(c ?? '').trim());
+  const map = autoMap(headers, fields);
+  let items = [];
+  if (kind === 'b') {
+    const used = new Set([map.name, map.code, map.price, map.qty].filter(v => v !== ''));
+    headers.forEach((hd, i) => { const n = normH(hd); if (used.has(i)) return; if (/(^|\s)(product|item|content|includ)/.test(n) && !/price|cost|qty|quantity|total|value|saving|regular|mrp|count/.test(n)) items.push(i); });
+    const data = rows.slice(h + 1);
+    if (items.length === 1 && map.name !== '') {
+      const names = data.map(r => normTxt(cell(r, map.name)));
+      const repeats = names.some(n => !n) || new Set(names.filter(Boolean)).size < names.filter(Boolean).length;
+      if (repeats) { map.product = items[0]; items = []; } else map.product = '';
+    } else map.product = '';
+  }
+  s[kind] = { rows, h, headers, data: rows.slice(h + 1), map, items: items.sort((a, c) => a - c) };
+}
+function readProductRows(p) {
+  const m = p.map, out = [];
+  p.data.forEach(r => {
+    let name = String(cell(r, m.name) || '').trim();
+    const brand = String(cell(r, m.brand) || '').trim();
+    if (brand && name && !normTxt(name).startsWith(normTxt(brand))) name = `${brand} ${name}`;
+    if (!name && brand) name = brand;
+    const costRaw = cell(r, m.cost), priceRaw = cell(r, m.price);
+    if (!name || /^(total|sub ?total|grand total)$/i.test(name)) return;
+    if (String(costRaw).trim() === '' && String(priceRaw).trim() === '') return;
+    out.push({ name, size: String(cell(r, m.size) || '').trim(), cost: Math.abs(parseNum(costRaw)), price: Math.abs(parseNum(priceRaw)), supplier: String(cell(r, m.supplier) || '').trim() });
+  });
+  return out;
+}
+function parseItemText(txt) {
+  return String(txt || '').split(/\s*(?:,|\+|;|\n|\s&\s|\s\|\s)\s*/).map(t => t.trim()).filter(Boolean).map(t => {
+    let q = 1, m;
+    if ((m = t.match(/^(\d+)\s*[x×*]\s*(.+)$/i))) { q = +m[1]; t = m[2]; }
+    else if ((m = t.match(/^(.+?)\s*[x×*]\s*(\d+)$/i))) { q = +m[2]; t = m[1]; }
+    else if ((m = t.match(/^(.+?)\s*\((\d+)\)$/))) { q = +m[2]; t = m[1]; }
+    return { text: t.trim(), qty: q || 1 };
+  });
+}
+function matchProduct(products, text) {
+  const t = normTxt(text);
+  if (!t) return null;
+  const tw = new Set(t.split(' '));
+  let best = null, bestScore = 0;
+  products.forEach(p => {
+    const full = normTxt(prodLabel(p)), nm = normTxt(p.name);
+    let sc = 0;
+    if (t === full) sc = 100;
+    else if (t === nm) sc = 90;
+    else if (full.includes(t) || t.includes(full)) sc = 80;
+    else if (nm.length >= 3 && (t.includes(nm) || nm.includes(t))) sc = 70;
+    else {
+      const pw = new Set(full.split(' '));
+      const inter = [...tw].filter(w => pw.has(w)).length;
+      const j = inter / new Set([...tw, ...pw]).size;
+      if (j >= 0.5) sc = Math.round(j * 60);
+    }
+    if (sc > bestScore) { bestScore = sc; best = p; }
+  });
+  return best;
+}
+function readBundleRows(bp, products) {
+  const m = bp.map, out = [];
+  if (bp.items.length) {
+    let last = null;
+    bp.data.forEach(r => {
+      const name = String(cell(r, m.name) || '').trim();
+      const texts = bp.items.map(i => cell(r, i)).filter(v => String(v).trim());
+      if (!name && !texts.length) return;
+      if (/^(total|grand total)$/i.test(name)) return;
+      let cur;
+      if (name) { cur = { name, code: normCode(cell(r, m.code)), price: Math.abs(parseNum(cell(r, m.price))), items: [] }; out.push(cur); last = cur; }
+      else cur = last;
+      if (!cur) return;
+      texts.forEach(tx => parseItemText(tx).forEach(it => cur.items.push(it)));
+    });
+  } else if (m.product !== '') {
+    let cur = null;
+    bp.data.forEach(r => {
+      const name = String(cell(r, m.name) || '').trim();
+      if (name && (!cur || normTxt(name) !== normTxt(cur.name))) { cur = { name, code: '', price: 0, items: [] }; out.push(cur); }
+      if (!cur) return;
+      if (!cur.code && String(cell(r, m.code)).trim()) cur.code = normCode(cell(r, m.code));
+      if (!cur.price && String(cell(r, m.price)).trim()) cur.price = Math.abs(parseNum(cell(r, m.price)));
+      const pt = String(cell(r, m.product) || '').trim();
+      if (pt) cur.items.push({ text: pt, qty: Math.max(1, parseInt(parseNum(cell(r, m.qty)), 10) || 1) });
+    });
+  }
+  out.forEach(bd => bd.items.forEach(it => { const p = matchProduct(products, it.text); it.productId = p ? p.id : null; it.match = p ? prodLabel(p) : null; }));
+  return out.filter(bd => bd.name);
+}
+function importPreviewProducts() {
+  const sh = B().shop;
+  const incoming = UI.simp.p ? readProductRows(UI.simp.p) : [];
+  const temp = sh.products.map(p => ({ ...p }));
+  incoming.forEach(r => {
+    const ex = temp.find(p => normTxt(p.name) === normTxt(r.name) && normTxt(p.size) === normTxt(r.size));
+    if (ex) Object.assign(ex, r); else temp.push({ id: 'tmp_' + temp.length, ...r, active: true });
+  });
+  return { incoming, temp };
+}
+function renderShopMapper() {
+  const box = $('shopMapper');
+  const s = UI.simp;
+  if (!s) { box.classList.add('hidden'); box.innerHTML = ''; return; }
+  const sheetOpts = (sel, allowNone) => (allowNone ? '<option value="">— no bundles sheet —</option>' : '') + s.names.map(n => `<option ${n === sel ? 'selected' : ''}>${esc(n)}</option>`).join('');
+  const colOpts = (headers, sel) => '<option value="">— not in file —</option>' + headers.map((h, i) => `<option value="${i}" ${String(sel) === String(i) ? 'selected' : ''}>${esc(h || 'Column ' + (i + 1))}</option>`).join('');
+  const { incoming, temp } = importPreviewProducts();
+  let html = `<div class="card-head" style="margin-bottom:4px"><div><h3>Import from ${esc(s.fileName)}</h3><p>Check the columns, then import. Products are matched by name + size, so importing again updates prices instead of making duplicates.</p></div></div>`;
+  if (s.p) {
+    html += `<div class="sub-h">Products</div><div class="map-grid">
+      <label class="fld"><span>Sheet</span><select data-sheet="p">${sheetOpts(s.pSheet)}</select></label>
+      ${PFIELDS.map(f => `<label class="fld"><span>${f.label}</span><select data-pm="${f.k}">${colOpts(s.p.headers, s.p.map[f.k])}</select></label>`).join('')}</div>
+      <div class="tbl-wrap preview">${incoming.length ? `<table><thead><tr><th>Product</th><th>Size</th><th class="num">Cost</th><th class="num">Price</th><th class="num">Margin</th></tr></thead><tbody>${incoming.slice(0, 6).map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.size)}</td><td class="num">${num(r.cost)}</td><td class="num">${num(r.price)}</td><td class="num ${r.price - r.cost < 0 ? 'neg' : ''}">${num(r.price - r.cost)}</td></tr>`).join('')}</tbody></table><p class="muted small">${incoming.length} products found${incoming.length > 6 ? ' (first 6 shown)' : ''}.</p>` : '<div class="empty">No products with this mapping — pick the right columns.</div>'}</div>`;
+  }
+  if (s.names.length > 1 || s.bSheet) {
+    html += `<div class="sub-h" style="margin-top:14px">Bundles</div><div class="map-grid"><label class="fld"><span>Sheet</span><select data-sheet="b">${sheetOpts(s.bSheet, true)}</select></label>`;
+    if (s.b) {
+      html += BFIELDS.map(f => `<label class="fld"><span>${f.label}</span><select data-bm="${f.k}">${colOpts(s.b.headers, s.b.map[f.k])}</select></label>`).join('') + '</div>'
+        + `<div class="small" style="margin:4px 0 8px"><b>Columns that list the products</b> (tick each one): ${s.b.headers.map((h, i) => `<label class="tick"><input type="checkbox" data-bi="${i}" ${s.b.items.includes(i) ? 'checked' : ''}> ${esc(h || 'Column ' + (i + 1))}</label>`).join('')}</div>`;
+      const bl = readBundleRows(s.b, temp);
+      html += `<div class="tbl-wrap preview">${bl.length ? `<table><thead><tr><th>Bundle</th><th>Code</th><th class="num">Price</th><th>Products matched</th></tr></thead><tbody>${bl.slice(0, 8).map(bd => `<tr><td>${esc(bd.name)}</td><td>${esc(bd.code)}</td><td class="num">${num(bd.price)}</td><td style="white-space:normal">${bd.items.map(it => it.productId ? `${it.qty > 1 ? it.qty + '× ' : ''}${esc(it.match)}` : `<span class="neg">⚠ “${esc(it.text)}” not found</span>`).join(', ') || '<span class="neg">no products found</span>'}</td></tr>`).join('')}</tbody></table><p class="muted small">${bl.length} bundles found. Items marked ⚠ are skipped — fix them by editing the bundle after import.</p>` : '<div class="empty">No bundles with this mapping.</div>'}</div>`;
+    } else html += '</div>';
+  }
+  html += `<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="btn btn-primary" type="button" onclick="doShopImport()">Import</button><button class="btn" type="button" onclick="UI.simp=null;renderShopMapper()">Cancel</button></div>`;
+  box.innerHTML = html;
+  box.classList.remove('hidden');
+  box.querySelectorAll('[data-sheet]').forEach(el => { el.onchange = () => { if (el.dataset.sheet === 'p') s.pSheet = el.value; else s.bSheet = el.value; prepImportSheet(el.dataset.sheet); renderShopMapper(); }; });
+  box.querySelectorAll('[data-pm]').forEach(el => { el.onchange = () => { s.p.map[el.dataset.pm] = el.value === '' ? '' : +el.value; renderShopMapper(); }; });
+  box.querySelectorAll('[data-bm]').forEach(el => { el.onchange = () => { s.b.map[el.dataset.bm] = el.value === '' ? '' : +el.value; renderShopMapper(); }; });
+  box.querySelectorAll('[data-bi]').forEach(el => { el.onchange = () => { const i = +el.dataset.bi; s.b.items = el.checked ? [...new Set([...s.b.items, i])].sort((a, c) => a - c) : s.b.items.filter(x => x !== i); renderShopMapper(); }; });
+}
+function doShopImport() {
+  const s = UI.simp;
+  if (!s) return;
+  const sh = B().shop;
+  let pAdd = 0, pUpd = 0, bAdd = 0, bUpd = 0, unmatched = 0;
+  if (s.p) readProductRows(s.p).forEach(r => {
+    const ex = sh.products.find(p => normTxt(p.name) === normTxt(r.name) && normTxt(p.size) === normTxt(r.size));
+    if (ex) { Object.assign(ex, { cost: r.cost, price: r.price }); if (r.supplier) ex.supplier = r.supplier; pUpd++; }
+    else { sh.products.push({ id: uid(), name: r.name, size: r.size, cost: r.cost, price: r.price, supplier: r.supplier, active: true }); pAdd++; }
+  });
+  if (s.b) readBundleRows(s.b, sh.products).forEach(bd => {
+    const items = bd.items.filter(it => it.productId).map(it => ({ productId: it.productId, qty: it.qty }));
+    const bad = bd.items.filter(it => !it.productId).map(it => it.text);
+    unmatched += bad.length;
+    const ex = sh.bundles.find(x => normTxt(x.name) === normTxt(bd.name));
+    const vals = { name: bd.name, code: bd.code || (ex && ex.code) || '', price: bd.price, needsCheck: bad.length > 0 || !items.length, importNote: bad.join(', ') };
+    if (ex) { Object.assign(ex, vals); if (items.length) ex.items = items; bUpd++; }
+    else { sh.bundles.push({ id: uid(), ...vals, items, active: true }); bAdd++; }
+  });
+  UI.simp = null;
+  saveDB(); renderAll();
+  toast(`Products: ${pAdd} added, ${pUpd} updated. Bundles: ${bAdd} added, ${bUpd} updated.${unmatched ? ` ${unmatched} bundle items need checking (marked in red).` : ''}`, unmatched ? 'err' : '');
+}
+
+/* ---------------- orders ---------------- */
+const ORD_TABS = [['active', 'In progress'], ['collect', 'To collect'], ['paid', 'Paid'], ['failed', 'Refused/Failed'], ['cancelled', 'Cancelled'], ['all', 'All']];
+function ordMatchesTab(o, t) {
+  if (t === 'active') return OPEN_ST.has(o.status);
+  if (t === 'collect') return o.status === 'Delivered';
+  if (t === 'paid') return o.status === 'Paid';
+  if (t === 'failed') return o.status === 'Refused/Failed';
+  if (t === 'cancelled') return o.status === 'Cancelled';
+  return true;
+}
+function customerIndex(sh) {
+  const m = {};
+  sh.orders.forEach(o => { if (o.status === 'Cancelled') return; const k = normPhone(o.phone) || ('n:' + normTxt(o.customer)); if (k === 'n:') return; m[k] = (m[k] || 0) + 1; });
+  return m;
+}
+function renderOrders() {
+  const b = B(), sh = b.shop, st = sh.settings, td = todayLocal();
+  $('shopSetupBanner').classList.toggle('hidden', !costsMissing(st) && sh.products.length > 0);
+  $('shopSetupText').textContent = !sh.products.length
+    ? 'Add your products and bundles first (Products & bundles tab), and set your delivery, packaging and messaging costs so profit is right.'
+    : 'Set your delivery fee and per-order costs in Shop settings so profit per order is right.';
+  const calcs = new Map(sh.orders.map(o => [o.id, orderCalc(o, st)]));
+  const prog = sh.orders.filter(o => OPEN_ST.has(o.status));
+  const coll = ordersToCollect(b);
+  const ws = weekStart(td);
+  const paidWeek = sh.orders.filter(o => o.status === 'Paid' && ((o.dates && o.dates.Paid) || o.date) >= ws);
+  const paidAll = sh.orders.filter(o => o.status === 'Paid');
+  const sup = supplierData(b);
+  const owed = sup.reduce((s, x) => s + x.owed, 0);
+  const due = sup.filter(x => x.due && x.owed > 0.5).map(x => x.due).sort()[0];
+  const sum = (arr) => arr.reduce((s, o) => s + calcs.get(o.id).pays, 0);
+  $('ordKpis').innerHTML = `
+    <div class="card kpi"><div class="top"><span class="lbl">In progress</span><span class="badge b-grey">${prog.length} order${prog.length === 1 ? '' : 's'}</span></div><div class="val">${fmt(sum(prog))}</div><div class="note">New, confirmed and out for delivery</div></div>
+    <div class="card kpi gold"><div class="top"><span class="lbl">Cash still to collect</span><span class="badge ${coll.overN ? 'b-red' : coll.n ? 'b-amber' : 'b-green'}">${coll.n ? coll.n + ' delivered' : 'All collected'}</span></div><div class="val" style="color:var(--gold-dark)">${fmt(coll.amt)}</div><div class="note">Delivered but cash not received yet${coll.overN ? ` · ${coll.overN} older than ${CONFIG.overdueDays} days` : ''}</div></div>
+    <div class="card kpi"><div class="top"><span class="lbl">Cash collected</span><span class="badge b-green">This week</span></div><div class="val">${fmt(sum(paidWeek))}</div><div class="note">${paidWeek.length} order${paidWeek.length === 1 ? '' : 's'} this week · ${fmt(sum(paidAll))} since start</div></div>
+    <div class="card kpi" style="cursor:pointer" onclick="showTab('supplier')"><div class="top"><span class="lbl">Owed to supplier</span><span class="badge ${sup.some(x => x.overdue) ? 'b-red' : 'b-grey'}">${sup.some(x => x.overdue) ? 'Overdue' : due ? 'Due ' + fmtDate(due).slice(0, 6) : 'Details →'}</span></div><div class="val">${fmt(owed)}</div><div class="note">For delivered orders, at cost</div></div>`;
+  const counts = {};
+  ORD_TABS.forEach(([k]) => { counts[k] = sh.orders.filter(o => ordMatchesTab(o, k)).length; });
+  $('ordTabs').innerHTML = ORD_TABS.map(([k, l]) => `<button type="button" class="${UI.ordTab === k ? 'on' : ''}" onclick="UI.ordTab='${k}';UI.ordLimit=50;renderOrders()">${l}${counts[k] ? ' · ' + counts[k] : ''}</button>`).join('');
+  const q = (UI.ordSearch || '').trim().toLowerCase();
+  const qp = normPhone(q);
+  let rows = sh.orders.filter(o => ordMatchesTab(o, UI.ordTab));
+  if (q) rows = rows.filter(o => (`#${o.no} ${o.no} ${o.customer} ${o.area} ${o.code} ${orderItemsText(o)}`).toLowerCase().includes(q) || (qp.length >= 4 && normPhone(o.phone).includes(qp)));
+  rows.sort((a, c) => (a.date < c.date ? 1 : a.date > c.date ? -1 : c.no - a.no));
+  const cidx = customerIndex(sh);
+  const shown = rows.slice(0, UI.ordLimit);
+  $('ordBody').innerHTML = shown.length ? shown.map(o => {
+    const c = calcs.get(o.id);
+    const repeat = (cidx[normPhone(o.phone) || ('n:' + normTxt(o.customer))] || 0) > 1;
+    const prof = c.profit === null
+      ? `<span class="muted" title="Expected if delivered">~${num(c.expected)}</span>`
+      : `<b class="${c.profit < 0 ? 'neg' : c.profit > 0 ? 'pos' : ''}">${num(c.profit)}</b>`;
+    const nx = NEXT_ST[o.status];
+    const stDate = o.dates && o.dates[o.status] ? ` · ${fmtDate(o.dates[o.status]).slice(0, 6)}` : '';
+    return `<tr>
+      <td class="nowrap hide-sm"><b>#${o.no}</b></td>
+      <td class="muted nowrap hide-sm">${fmtDate(o.date)}</td>
+      <td class="desc" style="max-width:220px"><span class="show-sm-inline"><b>#${o.no}</b> · </span>${esc(o.customer || '—')}${repeat ? ' <span class="tag">repeat</span>' : ''}<div class="muted small" style="font-weight:400"><span class="nowrap">${esc(o.phone || '')}</span><span class="show-sm-inline"> · ${esc(o.area || '')} · ${fmtDate(o.date).slice(0, 6)}</span></div><div class="muted small show-sm" style="font-weight:400;white-space:normal">${esc(orderItemsText(o))}</div></td>
+      <td class="muted hide-sm">${esc(o.area || '')}${o.code ? `<div><span class="chip">${esc(o.code)}</span></div>` : ''}</td>
+      <td class="hide-sm" style="white-space:normal;min-width:160px;max-width:260px">${esc(orderItemsText(o))}</td>
+      <td class="num"><b>${num(c.pays)}</b>${c.fee ? `<div class="muted small hide-sm">incl. ${num(c.fee)} del.</div>` : ''}<div class="show-sm small">Profit ${prof}</div><div class="show-sm" style="margin-top:4px"><span class="badge ${ST_BADGE[o.status]}">${esc(o.status)}</span></div></td>
+      <td class="num hide-sm">${prof}</td>
+      <td class="hide-sm"><span class="badge ${ST_BADGE[o.status]}">${esc(o.status)}</span><div class="muted small">${stDate.replace(' · ', '')}</div></td>
+      <td class="act">${nx ? `<button class="btn btn-sm ${nx === 'Paid' ? 'btn-primary' : 'btn-soft'}" onclick="orderNext('${o.id}')">${NEXT_LABEL[o.status]}</button>` : ''}${o.status === 'Out for delivery' ? ` <button class="lnk red" onclick="orderFail('${o.id}')">Refused</button>` : ''} <button class="lnk" onclick="editOrder('${o.id}')">Edit</button></td>
+    </tr>`;
+  }).join('') : `<tr><td colspan="9" class="empty">${sh.orders.length ? 'No orders here.' : 'No orders yet — tap “+ New order” when a WhatsApp order comes in.'}</td></tr>`;
+  $('ordMore').innerHTML = rows.length > shown.length ? `<button class="btn btn-sm" onclick="UI.ordLimit+=100;renderOrders()">Show more (${rows.length - shown.length} left)</button>` : (rows.length ? `<span class="muted small">${rows.length} orders</span>` : '');
+}
+function orderSnapshot(b, o) { return { status: o.status, dates: { ...o.dates }, txnId: o.txnId, txn: o.txnId ? { ...b.txns.find(x => x.id === o.txnId) } : null }; }
+function orderRestore(b, o, snap) {
+  if (o.txnId && o.txnId !== snap.txnId) b.txns = b.txns.filter(x => x.id !== o.txnId);
+  o.status = snap.status; o.dates = snap.dates; o.txnId = snap.txnId;
+  if (snap.txn && !b.txns.some(x => x.id === snap.txn.id)) b.txns.push(snap.txn);
+  saveDB(); renderAll();
+}
+function orderNext(id) {
+  const b = B(), o = b.shop.orders.find(x => x.id === id);
+  if (!o) return;
+  const nx = NEXT_ST[o.status];
+  if (!nx) return;
+  if (nx === 'Paid') { markOrderPaid(id); return; }
+  const snap = orderSnapshot(b, o);
+  applyStatus(b, o, nx);
+  saveDB(); renderAll();
+  toast(`Order #${o.no}: ${nx}`, '', { label: 'Undo', fn: () => orderRestore(b, o, snap) });
+}
+function orderFail(id) {
+  const b = B(), o = b.shop.orders.find(x => x.id === id);
+  if (!o) return;
+  const st = b.shop.settings, c = o.costs || {};
+  const loss = (+c.delivery || 0) + (+c.packaging || 0) + (st.msgOnFailed ? (+c.messaging || 0) : 0);
+  confirmBox('Mark as refused / failed?', `Order #${o.no} (${o.customer || o.phone}). The goods go back to stock; delivery and packaging${st.msgOnFailed ? ' and messaging' : ''} cost of ${fmt(loss)} is counted as lost.`, 'Mark refused', () => {
+    const snap = orderSnapshot(b, o);
+    applyStatus(b, o, 'Refused/Failed');
+    saveDB(); renderAll();
+    toast(`Order #${o.no} marked refused`, '', { label: 'Undo', fn: () => orderRestore(b, o, snap) });
+  });
+}
+function markOrderPaid(id) {
+  const b = B(), sh = b.shop, o = sh.orders.find(x => x.id === id);
+  if (!o) return;
+  const c = orderCalc(o, sh.settings);
+  openModal({
+    title: `Cash received — order #${o.no}`,
+    body: `<p><b>${esc(o.customer || o.phone || 'Customer')}</b> pays <b>${fmt(c.pays)}</b>${c.fee ? ` (items ${num(c.itemsTotal)} + delivery ${num(c.fee)})` : ''}.</p>
+      <div class="form-grid">
+        <label class="fld"><span>Received into</span><select id="m_acc">${accOptions(b, accountOr(b, sh.settings.cashAccount))}</select></label>
+        <label class="fld"><span>Date received</span><input type="date" id="m_date" value="${todayLocal()}"></label>
+      </div>
+      <p class="muted small">This adds a “Sales” entry of ${fmt(c.pays)} to your cash &amp; bank ledger. If the customer paid a different amount, edit the order first.</p>`,
+    actions: [{ label: 'Cancel' }, {
+      label: 'Save', cls: 'btn-primary', onClick: () => {
+        const date = $('m_date').value;
+        if (!parseDate(date)) { toast('Pick a valid date', 'err'); return false; }
+        const snap = orderSnapshot(b, o);
+        applyStatus(b, o, 'Paid', { date, account: $('m_acc').value });
+        saveDB(); renderAll();
+        toast(`Order #${o.no}: ${fmt(c.pays)} received ✓`, '', { label: 'Undo', fn: () => orderRestore(b, o, snap) });
+      }
+    }]
+  });
+}
+function itemOptions(sh, sel, curName) {
+  const bOpts = sh.bundles.filter(x => x.active !== false || 'b:' + x.id === sel).sort((a, c) => a.name.localeCompare(c.name))
+    .map(x => `<option value="b:${esc(x.id)}" ${'b:' + x.id === sel ? 'selected' : ''}>${esc(x.name)}${x.code ? ' · ' + esc(x.code) : ''} — ${num(x.price)}</option>`).join('');
+  const pOpts = sh.products.filter(p => p.active !== false || 'p:' + p.id === sel).sort((a, c) => prodLabel(a).localeCompare(prodLabel(c)))
+    .map(p => `<option value="p:${esc(p.id)}" ${'p:' + p.id === sel ? 'selected' : ''}>${esc(prodLabel(p))} — ${num(p.price)}</option>`).join('');
+  const known = sel && ((sel[0] === 'b' && findBundle(sh, sel.slice(2))) || (sel[0] === 'p' && findProd(sh, sel.slice(2))));
+  return '<option value="">— pick bundle or product —</option>'
+    + (sel && !known ? `<option value="${esc(sel)}" selected>${esc(curName || 'Item')} (removed from list)</option>` : '')
+    + (bOpts ? `<optgroup label="Bundles">${bOpts}</optgroup>` : '') + (pOpts ? `<optgroup label="Products">${pOpts}</optgroup>` : '');
+}
+function editOrder(id) {
+  const b = B(), sh = b.shop, st = sh.settings;
+  const ex = id ? sh.orders.find(o => o.id === id) : null;
+  if (id && !ex) return;
+  if (!ex && !sh.products.length) {
+    openModal({ title: 'Add your products first', body: '<p>Orders are built from your products and bundles. Add them in the <b>Products &amp; bundles</b> tab (or import your price list) and set your costs in Shop settings.</p>', actions: [{ label: 'Close' }, { label: 'Go to products', cls: 'btn-primary', onClick: () => showTab('products') }] });
+    return;
+  }
+  const d = ex ? JSON.parse(JSON.stringify(ex)) : {
+    date: todayLocal(), customer: '', phone: '', area: '', code: '', items: [{ type: '', refId: '', name: '', qty: 1, unitPrice: 0, comps: [] }],
+    deliveryFee: 0, feeAuto: true, status: 'New', note: '', dates: {},
+    costs: { delivery: +st.deliveryCost || 0, packaging: +st.packagingCost || 0, messaging: +st.messagingCost || 0 }
+  };
+  if (ex && ex.feeAuto === undefined) d.feeAuto = false;
+  const phones = {}, areas = new Set(), codes = new Set();
+  sh.orders.forEach(o => { const p = normPhone(o.phone); if (p && !phones[p]) phones[p] = o; if (o.area) areas.add(titleCase(o.area)); if (o.code) codes.add(normCode(o.code)); });
+  sh.bundles.forEach(x => { if (x.code) codes.add(normCode(x.code)); });
+  const body = `<div class="form-grid">
+      <label class="fld"><span>Order date</span><input type="date" id="o_date" value="${esc(d.date)}"></label>
+      <label class="fld"><span>Customer phone</span><input type="tel" id="o_phone" list="dlPhones" maxlength="20" value="${esc(d.phone)}" placeholder="03xx xxxxxxx"><span id="o_hint" class="small muted" style="font-weight:500"></span></label>
+      <label class="fld"><span>Customer name</span><input type="text" id="o_name" maxlength="60" value="${esc(d.customer)}"></label>
+      <label class="fld"><span>Area</span><input type="text" id="o_area" list="dlAreas" maxlength="40" value="${esc(d.area)}" placeholder="Gulshan, DHA, Saddar…"></label>
+      <label class="fld"><span>Code word / source post</span><input type="text" id="o_code" list="dlCodes" maxlength="40" value="${esc(d.code)}" placeholder="Code from your post"></label>
+    </div>
+    <datalist id="dlPhones">${Object.entries(phones).map(([p, o]) => `<option value="${esc(p)}">${esc(o.customer || '')}${o.area ? ' — ' + esc(o.area) : ''}</option>`).join('')}</datalist>
+    <datalist id="dlAreas">${[...areas].sort().map(a => `<option value="${esc(a)}">`).join('')}</datalist>
+    <datalist id="dlCodes">${[...codes].sort().map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+    <div class="sub-h">Items</div>
+    <div class="ol ol-head small muted"><span>Bundle / product</span><span>Qty</span><span>Price each</span><span class="lt">Line total</span><span></span></div>
+    <div id="o_lines" class="order-lines"></div>
+    <button type="button" class="btn btn-sm btn-soft" id="o_add">+ Add item</button>
+    <div class="form-grid" style="margin-top:12px">
+      <label class="fld"><span>Delivery fee charged (PKR)</span><input type="number" min="0" step="any" id="o_fee" value="${+d.deliveryFee || 0}"><span class="small muted" id="o_feeHint" style="font-weight:500"></span></label>
+      <label class="fld"><span>Status</span><select id="o_status">${ORDER_STATUSES.map(s => `<option value="${s}" ${d.status === s ? 'selected' : ''}>${ST_LABEL[s] || s}</option>`).join('')}</select></label>
+      <label class="fld" id="o_sdateWrap"><span>Status date</span><input type="date" id="o_sdate" value="${esc((d.dates && d.dates[d.status]) || todayLocal())}"></label>
+      <label class="fld hidden" id="o_accWrap"><span>Cash received into</span><select id="o_acc">${accOptions(b, accountOr(b, d.paidAccount || st.cashAccount))}</select></label>
+      <label class="fld span2"><span>Note</span><input type="text" id="o_note" maxlength="200" value="${esc(d.note || '')}" placeholder="Address details, delivery time…"></label>
+    </div>
+    <details class="costs"><summary>Costs for this order <span class="muted small">(from Shop settings — change only if this order was different)</span></summary>
+      <div class="form-grid" style="margin-top:8px">
+        <label class="fld"><span>Delivery cost (PKR)</span><input type="number" min="0" step="any" id="o_cdel" value="${+d.costs.delivery || 0}"></label>
+        <label class="fld"><span>Packaging (PKR)</span><input type="number" min="0" step="any" id="o_cpack" value="${+d.costs.packaging || 0}"></label>
+        <label class="fld"><span>Messaging (PKR)</span><input type="number" min="0" step="any" id="o_cmsg" value="${+d.costs.messaging || 0}"></label>
+      </div>
+    </details>
+    <div class="calc" id="o_calc" style="margin-top:12px"></div>`;
+  const actions = [];
+  if (ex) actions.push({ label: 'Delete', cls: 'btn-danger-ghost left', chain: true, onClick: () => deleteOrder(id) });
+  actions.push({ label: 'Cancel' }, { label: ex ? 'Save' : 'Add order', cls: 'btn-primary', onClick: () => saveOrderFromModal(b, ex, d) });
+  openModal({ title: ex ? `Order #${ex.no}` : 'New order', body, actions, wide: true });
+
+  const readCosts = () => { d.costs = { delivery: parseFloat($('o_cdel').value) || 0, packaging: parseFloat($('o_cpack').value) || 0, messaging: parseFloat($('o_cmsg').value) || 0 }; };
+  const recalc = () => {
+    readCosts();
+    const it = d.items.reduce((s, l) => s + (+l.qty || 0) * (+l.unitPrice || 0), 0);
+    const auto = autoFee(st, it);
+    if (d.feeAuto) { d.deliveryFee = auto; $('o_fee').value = auto; }
+    $('o_feeHint').innerHTML = d.feeAuto ? (+st.freeAbove > 0 && it > +st.freeAbove ? `Free delivery (items above ${num(st.freeAbove)})` : 'Set by your delivery rule') : `<a href="#" id="o_feeAuto">Use rule (${num(auto)})</a>`;
+    const fa = $('o_feeAuto'); if (fa) fa.onclick = e => { e.preventDefault(); d.feeAuto = true; recalc(); };
+    const status = $('o_status').value;
+    const c = orderCalc({ ...d, status }, st);
+    const failNote = status === 'Refused/Failed' ? `<div class="row tot"><span>Loss on failed delivery</span><span class="neg">${fmt(c.profit)}</span></div>` : '';
+    $('o_calc').innerHTML = `<div class="row"><span>Items</span><span>${fmt(c.itemsTotal)}</span></div>
+      <div class="row"><span>Delivery fee charged</span><span>${fmt(c.fee)}</span></div>
+      <div class="row tot"><span>Customer pays (COD)</span><span>${fmt(c.pays)}</span></div>
+      <div class="row muted"><span>− Supplier cost of goods</span><span>${fmt(c.goods)}</span></div>
+      <div class="row muted"><span>− Delivery cost</span><span>${fmt(c.del)}</span></div>
+      <div class="row muted"><span>− Packaging</span><span>${fmt(c.pack)}</span></div>
+      <div class="row muted"><span>− Messaging</span><span>${fmt(c.msg)}</span></div>
+      <div class="row tot"><span>Profit on this order ${status === 'Refused/Failed' || status === 'Cancelled' ? '(if it had been delivered)' : ''}</span><span class="${c.expected < 0 ? 'neg' : 'pos'}">${fmt(c.expected)}</span></div>${failNote}`;
+    $('o_accWrap').classList.toggle('hidden', status !== 'Paid');
+  };
+  const drawLines = () => {
+    $('o_lines').innerHTML = d.items.map((l, i) => {
+      const sel = l.refId ? (l.type === 'bundle' ? 'b:' : 'p:') + l.refId : '';
+      return `<div class="ol"><select data-i="${i}" data-k="item">${itemOptions(sh, sel, l.name)}</select>
+        <label class="ml"><span class="show-sm small muted">Qty</span><input type="number" min="0" step="1" data-i="${i}" data-k="qty" value="${l.qty}" title="Quantity"></label>
+        <label class="ml"><span class="show-sm small muted">Price each</span><input type="number" min="0" step="any" data-i="${i}" data-k="unitPrice" value="${l.unitPrice}" title="Price each"></label>
+        <span class="lt num">${num((+l.qty || 0) * (+l.unitPrice || 0))}</span>
+        <button type="button" class="btn btn-sm" data-rm="${i}" aria-label="Remove">✕</button></div>`;
+    }).join('');
+    $('o_lines').querySelectorAll('[data-k]').forEach(el => {
+      const i = +el.dataset.i, k = el.dataset.k;
+      el.onchange = el.oninput = () => {
+        const l = d.items[i];
+        if (k === 'item') {
+          if (el.value === (l.refId ? (l.type === 'bundle' ? 'b:' : 'p:') + l.refId : '')) return;
+          const [t, rid] = [el.value.slice(0, 1), el.value.slice(2)];
+          if (!el.value) Object.assign(l, { type: '', refId: '', name: '', unitPrice: 0, comps: [] });
+          else if (t === 'b') { const x = findBundle(sh, rid); Object.assign(l, { type: 'bundle', refId: rid, name: x.name, unitPrice: +x.price || 0, comps: lineComps(sh, 'bundle', rid) }); }
+          else { const p = findProd(sh, rid); Object.assign(l, { type: 'product', refId: rid, name: prodLabel(p), unitPrice: +p.price || 0, comps: lineComps(sh, 'product', rid) }); }
+          drawLines(); return;
+        }
+        l[k] = k === 'qty' ? Math.max(0, parseInt(el.value, 10) || 0) : Math.max(0, parseFloat(el.value) || 0);
+        el.closest('.ol').querySelector('.lt').textContent = num((+l.qty || 0) * (+l.unitPrice || 0));
+        recalc();
+      };
+    });
+    $('o_lines').querySelectorAll('[data-rm]').forEach(el => { el.onclick = () => { d.items.splice(+el.dataset.rm, 1); if (!d.items.length) d.items.push({ type: '', refId: '', name: '', qty: 1, unitPrice: 0, comps: [] }); drawLines(); }; });
+    recalc();
+  };
+  const phoneHint = () => {
+    const p = normPhone($('o_phone').value);
+    const prev = p.length >= 10 ? sh.orders.filter(o => normPhone(o.phone) === p && o.id !== d.id && o.status !== 'Cancelled') : [];
+    if (prev.length) {
+      const last = prev.slice().sort((a, c) => (a.date < c.date ? 1 : -1))[0];
+      if (!$('o_name').value.trim() && last.customer) $('o_name').value = last.customer;
+      if (!$('o_area').value.trim() && last.area) $('o_area').value = last.area;
+      $('o_hint').innerHTML = `<span class="pos">↺ Repeat customer — ${prev.length} earlier order${prev.length > 1 ? 's' : ''}</span>`;
+    } else $('o_hint').textContent = p.length >= 10 ? 'New customer' : '';
+  };
+  $('o_phone').onchange = phoneHint; $('o_phone').oninput = () => { if (normPhone($('o_phone').value).length >= 11) phoneHint(); };
+  $('o_code').onchange = () => {
+    const c = normCode($('o_code').value);
+    $('o_code').value = c;
+    const bd = c && sh.bundles.find(x => x.active !== false && (normCode(x.code) === c || normCode(x.name) === c));
+    if (!bd || d.items.some(l => l.type === 'bundle' && l.refId === bd.id)) return;
+    const blank = d.items.find(l => !l.refId);
+    const line = { type: 'bundle', refId: bd.id, name: bd.name, qty: 1, unitPrice: +bd.price || 0, comps: lineComps(sh, 'bundle', bd.id) };
+    if (blank) Object.assign(blank, line); else d.items.push(line);
+    drawLines();
+    toast(`Added ${bd.name} from code word`);
+  };
+  $('o_fee').oninput = () => { d.feeAuto = false; d.deliveryFee = Math.max(0, parseFloat($('o_fee').value) || 0); recalc(); };
+  ['o_cdel', 'o_cpack', 'o_cmsg'].forEach(k => { $(k).oninput = recalc; });
+  $('o_status').onchange = () => { const s = $('o_status').value; $('o_sdate').value = (d.dates && d.dates[s]) || todayLocal(); recalc(); };
+  $('o_add').onclick = () => { d.items.push({ type: '', refId: '', name: '', qty: 1, unitPrice: 0, comps: [] }); drawLines(); };
+  drawLines();
+  if (ex) phoneHint();
+}
+function saveOrderFromModal(b, ex, d) {
+  const sh = b.shop;
+  const date = $('o_date').value, sdate = $('o_sdate').value;
+  const items = d.items.filter(l => l.refId && +l.qty > 0);
+  const customer = $('o_name').value.trim(), phone = $('o_phone').value.trim();
+  if (!parseDate(date)) { toast('Pick a valid order date', 'err'); return false; }
+  if (!customer && !phone) { toast('Enter the customer name or phone', 'err'); return false; }
+  if (!items.length) { toast('Add at least one item with quantity', 'err'); return false; }
+  const status = $('o_status').value;
+  if (status !== 'New' && !parseDate(sdate)) { toast('Pick a valid status date', 'err'); return false; }
+  const o = ex || { id: uid(), no: sh.settings.nextOrderNo++, created: todayLocal(), status: 'New', dates: { New: date }, txnId: null };
+  Object.assign(o, {
+    date, customer, phone, area: titleCase($('o_area').value), code: normCode($('o_code').value), items,
+    deliveryFee: Math.max(0, parseFloat($('o_fee').value) || 0), feeAuto: d.feeAuto, note: $('o_note').value.trim(),
+    costs: { delivery: parseFloat($('o_cdel').value) || 0, packaging: parseFloat($('o_cpack').value) || 0, messaging: parseFloat($('o_cmsg').value) || 0 }
+  });
+  if (!ex) sh.orders.push(o);
+  if (o.status !== status) applyStatus(b, o, status, { date: sdate, account: $('o_acc').value });
+  else {
+    if (status !== 'New' && sdate) o.dates[status] = sdate;
+    if (status === 'Paid') syncOrderTxn(b, o, $('o_acc').value, sdate);
+  }
+  saveDB(); renderAll();
+  toast(ex ? `Order #${o.no} saved ✓` : `Order #${o.no} added ✓`);
+}
+function deleteOrder(id) {
+  const b = B(), sh = b.shop, o = sh.orders.find(x => x.id === id);
+  if (!o) return;
+  confirmBox('Delete this order?', `Order #${o.no} — ${o.customer || o.phone}.${o.txnId ? ' Its cash entry in the ledger is removed too.' : ''} Tip: use “Cancelled” instead if you want to keep a record.`, 'Delete order', () => {
+    const idx = sh.orders.indexOf(o);
+    const t = o.txnId ? b.txns.find(x => x.id === o.txnId) : null;
+    sh.orders.splice(idx, 1);
+    if (t) b.txns = b.txns.filter(x => x !== t);
+    saveDB(); renderAll();
+    toast('Order deleted', '', { label: 'Undo', fn: () => { sh.orders.splice(idx, 0, o); if (t) b.txns.push(t); saveDB(); renderAll(); } });
+  });
+}
+function exportOrdersCsv() {
+  closeMenus();
+  const b = B(), sh = b.shop;
+  const head = ['Order no', 'Date', 'Customer', 'Phone', 'Area', 'Code word', 'Items', 'Items total', 'Delivery fee', 'Customer pays', 'Goods cost', 'Delivery cost', 'Packaging', 'Messaging', 'Profit', 'Status', 'Status date', 'Note'];
+  const lines = [head.join(',')];
+  sh.orders.slice().sort((a, c) => a.no - c.no).forEach(o => {
+    const c = orderCalc(o, sh.settings);
+    lines.push([o.no, o.date, o.customer, o.phone, o.area, o.code, orderItemsText(o), c.itemsTotal, c.fee, c.pays, Math.round(c.goods), c.del, c.pack, c.msg, c.profit === null ? '' : Math.round(c.profit), o.status, (o.dates && o.dates[o.status]) || '', o.note || ''].map(csvCell).join(','));
+  });
+  downloadBlob(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv' }), `${b.name.replace(/[^\w\- ]+/g, '').trim() || 'orders'}-orders-${todayLocal()}.csv`);
+}
+
+/* ---------------- supplier tab ---------------- */
+function renderSupplier() {
+  const b = B(), sh = b.shop, td = todayLocal();
+  const data = supplierData(b);
+  if (!data.length) {
+    $('supBody').innerHTML = `<section class="card"><div class="empty">Nothing owed yet. When an order is marked <b>Delivered</b>, its goods cost (at your cost price) is added to what you owe the supplier. Set the supplier for each product, or a main supplier in Shop settings.</div></section>`;
+    return;
+  }
+  $('supBody').innerHTML = data.map((s, si) => `
+    <section class="card">
+      <div class="card-head">
+        <div><h3>${esc(s.name)}</h3><p>Goods cost of delivered orders, minus what you have paid</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
+          <button class="btn btn-sm" onclick="shareSupplierStatement(${si})">Send statement on WhatsApp</button>
+          <button class="btn btn-sm btn-primary" onclick="settleSupplier(${si})">Mark settled</button>
+        </div>
+      </div>
+      <div class="grid g4" style="margin-bottom:14px">
+        <div class="mini"><div class="k">You owe now</div><div class="v ${s.owed < 0 ? 'pos' : ''}">${fmt(Math.max(0, s.owed))}</div>${s.owed < -0.5 ? `<div class="small pos">You have paid ${fmt(-s.owed)} in advance</div>` : ''}</div>
+        <div class="mini"><div class="k">Oldest unpaid delivery</div><div class="v">${s.oldest ? fmtDate(s.oldest) : '—'}</div></div>
+        <div class="mini"><div class="k">Payment due</div><div class="v ${s.overdue ? 'neg' : ''}">${s.due ? fmtDate(s.due) : (s.owed > 0.5 ? '<span class="muted small">Set credit days in Shop settings</span>' : '—')}</div>${s.overdue ? `<div class="small neg">${daysBetween(s.due, td)} days overdue</div>` : ''}</div>
+        <div class="mini"><div class="k">Total bought / paid</div><div class="v">${num(s.cost)} / ${num(s.settled)}</div></div>
+      </div>
+      ${s.open.length ? `<div class="sub-h">Unpaid goods (${s.open.length} order${s.open.length > 1 ? 's' : ''})</div>
+      <div class="tbl-wrap"><table><thead><tr><th>Product</th><th class="num">Units</th><th class="num">At cost</th></tr></thead><tbody>
+        ${s.units.map(u => `<tr><td>${esc(u.name)}</td><td class="num">${num(u.qty)}</td><td class="num">${num(u.cost)}</td></tr>`).join('')}
+      </tbody></table></div>
+      <p class="muted small">Orders: ${s.open.map(d => `#${d.order.no}${d.partial ? ' (part-paid)' : ''}`).join(', ')}</p>` : '<p class="muted small">All delivered goods are paid for.</p>'}
+      <div class="sub-h" style="margin-top:12px">Settlement history</div>
+      ${s.settlements.length ? `<div class="tbl-wrap"><table><thead><tr><th>Date</th><th class="num">Amount</th><th class="hide-sm">Paid from</th><th class="hide-sm">Note</th><th class="act"></th></tr></thead><tbody>
+        ${s.settlements.map(x => `<tr><td class="nowrap">${fmtDate(x.date)}</td><td class="num"><b>${num(x.amount)}</b></td><td class="muted hide-sm">${esc(accName(b, x.account))}</td><td class="muted hide-sm">${esc(x.note || '')}</td><td class="act"><button class="lnk red" onclick="deleteSettlement('${x.id}')">Delete</button></td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="muted small">No settlements yet.</p>'}
+    </section>`).join('');
+  UI.supData = data;
+}
+function settleSupplier(i) {
+  const b = B(), sh = b.shop, s = (UI.supData || supplierData(b))[i];
+  if (!s) return;
+  const acc = b.accounts.find(a => a.id === 'cash') ? 'cash' : b.accounts[0].id;
+  openModal({
+    title: `Pay ${s.name}`,
+    body: `<p>You owe <b>${fmt(Math.max(0, s.owed))}</b> for delivered goods.</p>
+      <div class="form-grid">
+        <label class="fld"><span>Amount paid (PKR)</span><input type="number" min="0" step="any" id="m_amt" value="${Math.max(0, Math.round(s.owed))}"></label>
+        <label class="fld"><span>Date</span><input type="date" id="m_date" value="${todayLocal()}"></label>
+        <label class="fld"><span>Paid from</span><select id="m_acc">${accOptions(b, acc)}</select></label>
+        <label class="fld"><span>Note</span><input type="text" id="m_note" maxlength="100" placeholder="Week of…, cash / Raast"></label>
+      </div>
+      <p class="muted small">This records the settlement and adds a payment (“Inventory / Stock”) to your cash &amp; bank ledger.</p>`,
+    actions: [{ label: 'Cancel' }, {
+      label: 'Save', cls: 'btn-primary', onClick: () => {
+        const amt = parseFloat($('m_amt').value), date = $('m_date').value;
+        if (!(amt > 0)) { toast('Amount must be above zero', 'err'); return false; }
+        if (!parseDate(date)) { toast('Pick a valid date', 'err'); return false; }
+        const st = { id: uid(), supplier: s.name, date, amount: amt, account: $('m_acc').value, note: $('m_note').value.trim() };
+        const t = addTxn(b, { date, desc: `SUPPLIER PAYMENT: ${s.name}${st.note ? ' — ' + st.note : ''}`, amount: -amt, account: st.account, category: 'Inventory / Stock', catManual: true });
+        t.settlementId = st.id; st.txnId = t.id;
+        sh.settlements.push(st);
+        saveDB(); renderAll(); toast(`${fmt(amt)} paid to ${s.name} ✓`);
+      }
+    }]
+  });
+}
+function deleteSettlement(id) {
+  const b = B(), sh = b.shop, st = sh.settlements.find(x => x.id === id);
+  if (!st) return;
+  confirmBox('Delete this settlement?', `${fmt(st.amount)} to ${st.supplier} on ${fmtDate(st.date)}. Its payment entry in the ledger is removed too.`, 'Delete', () => {
+    const t = b.txns.find(x => x.settlementId === id);
+    sh.settlements = sh.settlements.filter(x => x !== st);
+    if (t) b.txns = b.txns.filter(x => x !== t);
+    saveDB(); renderAll();
+    toast('Settlement deleted', '', { label: 'Undo', fn: () => { sh.settlements.push(st); if (t) b.txns.push(t); saveDB(); renderAll(); } });
+  });
+}
+function shareSupplierStatement(i) {
+  const b = B(), s = (UI.supData || supplierData(b))[i];
+  if (!s) return;
+  const lines = [`*${b.name} — statement for ${s.name}* (${fmtDate(todayLocal())})`, ''];
+  if (s.units.length) { lines.push('Unpaid goods (delivered orders):'); s.units.forEach(u => lines.push(`• ${u.name} × ${num(u.qty)} = ${num(u.cost)}`)); lines.push(''); }
+  lines.push(`Total goods: ${fmt(s.open.reduce((a, d) => a + d.amt, 0))}`);
+  const partPaid = s.open.reduce((a, d) => a + (d.amt - d.left), 0);
+  if (partPaid > 0.5) lines.push(`Already paid against these: ${fmt(partPaid)}`);
+  lines.push(`*Balance due: ${fmt(Math.max(0, s.owed))}*`);
+  if (s.due) lines.push(`Due by: ${fmtDate(s.due)}`);
+  window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+}
+
+/* ---------------- reports ---------------- */
+function weekStart(iso) { const d = new Date(iso + 'T12:00:00'); return addDays(iso, -((d.getDay() + 6) % 7)); }
+function repRange() {
+  const td = todayLocal();
+  if (UI.repMode === 'all') return null;
+  if (UI.repMode === 'month') return [td.slice(0, 8) + '01', td];
+  const ws = addDays(weekStart(td), 7 * UI.repWeek);
+  return [ws, addDays(ws, 6)];
+}
+function computeReport(b, range) {
+  const sh = b.shop, st = sh.settings;
+  const inR = o => !range || (o.date >= range[0] && o.date <= range[1]);
+  const os = sh.orders.filter(inR);
+  const live = os.filter(o => o.status !== 'Cancelled');
+  const r = { orders: live.length, cancelled: os.length - live.length, delivered: 0, failed: 0, open: 0, revenue: 0, profit: 0, failLoss: 0, collected: 0, toCollect: 0, itemsRev: 0, feeRev: 0 };
+  const lines = {}, units = {}, codes = {}, areas = {}, cust = {};
+  os.forEach(o => {
+    const c = orderCalc(o, st);
+    const code = o.code ? normCode(o.code) : '(no code word)';
+    const area = o.area ? titleCase(o.area) : '(no area)';
+    codes[code] = codes[code] || { name: code, orders: 0, delivered: 0, failed: 0, revenue: 0, profit: 0 };
+    areas[area] = areas[area] || { name: area, orders: 0, delivered: 0, failed: 0, revenue: 0, profit: 0 };
+    if (o.status === 'Cancelled') return;
+    codes[code].orders++; areas[area].orders++;
+    if (OPEN_ST.has(o.status)) r.open++;
+    if (o.status === 'Refused/Failed') { r.failed++; r.failLoss += c.profit; r.profit += c.profit; codes[code].failed++; areas[area].failed++; codes[code].profit += c.profit; areas[area].profit += c.profit; }
+    if (DELIV_ST.has(o.status)) {
+      r.delivered++; r.revenue += c.revenue; r.profit += c.profit; r.itemsRev += c.itemsTotal; r.feeRev += c.fee;
+      if (o.status === 'Paid') r.collected += c.pays; else r.toCollect += c.pays;
+      codes[code].delivered++; codes[code].revenue += c.revenue; codes[code].profit += c.profit;
+      areas[area].delivered++; areas[area].revenue += c.revenue; areas[area].profit += c.profit;
+      o.items.forEach(l => {
+        const k = l.type + ':' + (l.refId || l.name);
+        lines[k] = lines[k] || { name: l.name, type: l.type, qty: 0, revenue: 0, margin: 0 };
+        const lc = (l.comps || []).reduce((a, x) => a + x.per * x.unitCost, 0) * (+l.qty || 0);
+        lines[k].qty += +l.qty || 0; lines[k].revenue += (+l.qty || 0) * (+l.unitPrice || 0); lines[k].margin += (+l.qty || 0) * (+l.unitPrice || 0) - lc;
+        (l.comps || []).forEach(x => { const uk = x.productId || x.name; units[uk] = units[uk] || { name: x.name, qty: 0 }; units[uk].qty += x.per * (+l.qty || 0); });
+      });
+    }
+  });
+  r.failPct = (r.delivered + r.failed) ? r.failed / (r.delivered + r.failed) * 100 : 0;
+  r.avgProfit = r.delivered ? r.profit / r.delivered : 0;
+  r.avgOrder = r.delivered ? r.revenue / r.delivered : 0;
+  r.lines = Object.values(lines).sort((a, c) => c.qty - a.qty || c.revenue - a.revenue);
+  r.units = Object.values(units).sort((a, c) => c.qty - a.qty);
+  r.codes = Object.values(codes).filter(x => x.orders).sort((a, c) => c.orders - a.orders);
+  r.areas = Object.values(areas).filter(x => x.orders).sort((a, c) => c.orders - a.orders);
+  // repeat customers: anyone with 2+ non-cancelled orders up to the end of the period, who ordered in the period
+  const end = range ? range[1] : '9999-12-31';
+  sh.orders.forEach(o => {
+    if (o.status === 'Cancelled' || o.date > end) return;
+    const k = normPhone(o.phone) || ('n:' + normTxt(o.customer));
+    if (k === 'n:') return;
+    cust[k] = cust[k] || { name: o.customer, phone: o.phone, orders: 0, spent: 0, inPeriod: false, last: o.date };
+    const cu = cust[k];
+    cu.orders++;
+    if (o.date >= cu.last) { cu.last = o.date; if (o.customer) cu.name = o.customer; }
+    if (DELIV_ST.has(o.status)) cu.spent += orderCalc(o, st).pays;
+    if (inR(o)) cu.inPeriod = true;
+  });
+  const active = Object.values(cust).filter(c => c.inPeriod);
+  r.customers = active.length;
+  r.repeat = active.filter(c => c.orders >= 2).sort((a, c) => c.orders - a.orders || c.spent - a.spent);
+  return r;
+}
+function renderReports() {
+  const b = B(), range = repRange();
+  const r = computeReport(b, range);
+  UI.lastReport = { r, range };
+  const label = !range ? 'Since start' : UI.repMode === 'month' ? `This month (${fmtDate(range[0]).slice(3)})` : `${fmtDate(range[0])} – ${fmtDate(range[1])}`;
+  const tile = (k, v, note, cls) => `<div class="card kpi"><div class="top"><span class="lbl">${k}</span></div><div class="val ${cls || ''}">${v}</div><div class="note">${note || ''}</div></div>`;
+  const tbl = (head, rows, empty) => rows.length ? `<div class="tbl-wrap"><table><thead><tr>${head}</tr></thead><tbody>${rows.join('')}</tbody></table></div>` : `<div class="empty">${empty}</div>`;
+  $('repBody').innerHTML = `
+    <section class="card no-print">
+      <div class="rep-ctl">
+        <div class="tabs" style="margin:0">
+          <button type="button" class="${UI.repMode === 'week' ? 'on' : ''}" onclick="UI.repMode='week';renderReports()">Weekly</button>
+          <button type="button" class="${UI.repMode === 'month' ? 'on' : ''}" onclick="UI.repMode='month';renderReports()">This month</button>
+          <button type="button" class="${UI.repMode === 'all' ? 'on' : ''}" onclick="UI.repMode='all';renderReports()">Since start</button>
+        </div>
+        ${UI.repMode === 'week' ? `<div class="wk"><button class="btn btn-sm" onclick="UI.repWeek--;renderReports()" aria-label="Previous week">‹</button><b>${label}</b><button class="btn btn-sm" onclick="UI.repWeek++;renderReports()" ${UI.repWeek >= 0 ? 'disabled' : ''} aria-label="Next week">›</button>${UI.repWeek ? '<button class="lnk" onclick="UI.repWeek=0;renderReports()">This week</button>' : ''}</div>` : `<b>${label}</b>`}
+        <button class="btn btn-sm wa" onclick="shareReport()">Share on WhatsApp</button>
+      </div>
+      <p class="muted small" style="margin:8px 0 0">Orders are counted by order date. Revenue and profit count delivered orders (Delivered + Paid); refused/failed deliveries count as a loss. Weeks run Monday to Sunday.</p>
+    </section>
+    <div class="print-only"><b>${esc(label)}</b></div>
+    <section class="grid g4">
+      ${tile('Orders', num(r.orders), `${r.delivered} delivered · ${r.open} in progress${r.cancelled ? ` · ${r.cancelled} cancelled` : ''}`)}
+      ${tile('Failed deliveries', r.failPct.toFixed(1) + '%', `${r.failed} refused/failed of ${r.delivered + r.failed} delivery attempts · loss ${fmt(-r.failLoss)}`, r.failPct >= 20 ? 'neg' : '')}
+      ${tile('Revenue', fmt(r.revenue), `Items ${num(r.itemsRev)} + delivery fees ${num(r.feeRev)} · avg order ${num(r.avgOrder)}`)}
+      ${tile('Total profit', fmt(r.profit), `Avg ${fmt(r.avgProfit)} per delivered order`, r.profit < 0 ? 'neg' : 'pos')}
+      ${tile('Cash collected', fmt(r.collected), 'Orders marked Paid')}
+      ${tile('Cash still to collect', fmt(r.toCollect), 'Delivered, not paid yet', 'gold-txt')}
+      ${tile('Customers', num(r.customers), `${r.repeat.length} repeat (${r.customers ? Math.round(r.repeat.length / r.customers * 100) : 0}%)`)}
+      ${tile('Units sold', num(r.units.reduce((s, u) => s + u.qty, 0)), 'Individual products, bundles opened up')}
+    </section>
+    <section class="grid g3-1 rep2">
+      <div class="card"><div class="card-head"><div><h3>Best sellers</h3><p>Bundles and products as sold (delivered orders)</p></div></div>
+        ${tbl('<th>Item</th><th class="hide-sm">Type</th><th class="num">Qty</th><th class="num">Revenue</th><th class="num">Margin</th>', r.lines.slice(0, 15).map(x => `<tr><td>${esc(x.name)}</td><td class="muted hide-sm">${x.type === 'bundle' ? 'Bundle' : 'Product'}</td><td class="num"><b>${num(x.qty)}</b></td><td class="num">${num(x.revenue)}</td><td class="num">${num(x.margin)}</td></tr>`), 'No delivered orders in this period.')}
+      </div>
+      <div class="card"><div class="card-head"><div><h3>Products moved</h3><p>Units incl. those inside bundles — use for restocking</p></div></div>
+        ${tbl('<th>Product</th><th class="num">Units</th>', r.units.slice(0, 15).map(u => `<tr><td>${esc(u.name)}</td><td class="num"><b>${num(u.qty)}</b></td></tr>`), 'Nothing delivered yet.')}
+      </div>
+    </section>
+    <section class="grid g2">
+      <div class="card"><div class="card-head"><div><h3>Orders per code word</h3><p>Which posts bring orders</p></div></div>
+        ${tbl('<th>Code word</th><th class="num">Orders</th><th class="num">Delivered</th><th class="num hide-sm">Failed</th><th class="num">Profit</th>', r.codes.map(x => `<tr><td>${x.name.startsWith('(') ? `<span class="muted">${esc(x.name)}</span>` : `<span class="chip">${esc(x.name)}</span>`}</td><td class="num"><b>${x.orders}</b></td><td class="num">${x.delivered}</td><td class="num hide-sm ${x.failed ? 'neg' : ''}">${x.failed}</td><td class="num">${num(x.profit)}</td></tr>`), 'No orders in this period.')}
+      </div>
+      <div class="card"><div class="card-head"><div><h3>Orders by area</h3><p>Where your customers are</p></div></div>
+        ${tbl('<th>Area</th><th class="num">Orders</th><th class="num">Delivered</th><th class="num">Failed %</th><th class="num hide-sm">Revenue</th>', r.areas.map(x => `<tr><td>${esc(x.name)}</td><td class="num"><b>${x.orders}</b></td><td class="num">${x.delivered}</td><td class="num ${x.failed ? 'neg' : ''}">${(x.delivered + x.failed) ? Math.round(x.failed / (x.delivered + x.failed) * 100) : 0}%</td><td class="num hide-sm">${num(x.revenue)}</td></tr>`), 'No orders in this period.')}
+      </div>
+    </section>
+    <section class="card"><div class="card-head"><div><h3>Repeat customers</h3><p>Same phone number, 2 or more orders (all time) — who ordered in this period</p></div></div>
+      ${tbl('<th>Customer</th><th>Phone</th><th class="num">Orders</th><th class="num">Spent</th><th class="hide-sm">Last order</th>', r.repeat.slice(0, 20).map(c => `<tr><td>${esc(c.name || '—')}</td><td class="muted">${esc(c.phone || '')}</td><td class="num"><b>${c.orders}</b></td><td class="num">${num(c.spent)}</td><td class="muted hide-sm">${fmtDate(c.last)}</td></tr>`), 'No repeat customers yet.')}
+    </section>`;
+}
+function shareReport() {
+  const b = B(), { r, range } = UI.lastReport || { r: computeReport(b, repRange()), range: repRange() };
+  const label = !range ? 'since start' : `${fmtDate(range[0])} – ${fmtDate(range[1])}`;
+  const lines = [
+    `*${b.name} — sales report* (${label})`,
+    `Orders: ${r.orders} · Delivered: ${r.delivered} · Failed: ${r.failed} (${r.failPct.toFixed(1)}%)`,
+    `Revenue: ${fmt(r.revenue)}`,
+    `Profit: *${fmt(r.profit)}* (avg ${fmt(r.avgProfit)} per delivered order)`,
+    `Cash collected: ${fmt(r.collected)} · Still to collect: ${fmt(r.toCollect)}`,
+    r.lines.length ? `Top seller: ${r.lines[0].name} (${r.lines[0].qty})` : null,
+    r.codes.length ? `Top code word: ${r.codes[0].name} (${r.codes[0].orders} order${r.codes[0].orders === 1 ? '' : 's'})` : null,
+    `Repeat customers: ${r.repeat.length} of ${r.customers}`,
+    '', '_Prepared from data entered by the business. Costs are estimates. Not audited; no assurance given._'
+  ].filter(x => x !== null);
+  window.open('https://wa.me/?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+}
+
+/* ---------------- demo shop data (demo book only) ---------------- */
+function addDemoShop(b) {
+  const sh = b.shop, st = sh.settings;
+  Object.assign(st, { deliveryFee: 250, freeAbove: 2500, deliveryCost: 250, packagingCost: 40, messagingCost: 50, creditDays: 7, defaultSupplier: 'Wholesale supplier', cashAccount: 'cash' });
+  const P = (name, size, cost, price) => { const p = { id: uid(), name, size, cost, price, supplier: '', active: true }; sh.products.push(p); return p; };
+  const sh1 = P('Herbal Shampoo', '400ml', 620, 850), lo = P('Body Lotion', '400ml', 690, 950), fw = P('Face Wash', '100ml', 410, 590),
+    so = P('Beauty Soap', '3 × 100g', 420, 600), de = P('Deodorant Spray', '150ml', 520, 750), pj = P('Petroleum Jelly', '100ml', 260, 380);
+  const BN = (name, code, price, items) => { const x = { id: uid(), name, code, price, active: true, items: items.map(([p, q]) => ({ productId: p.id, qty: q })) }; sh.bundles.push(x); return x; };
+  const glow = BN('Glow Kit', 'GLOW KIT', 1850, [[fw, 1], [lo, 1], [pj, 1]]), men = BN('Men Kit', 'MEN KIT', 1490, [[de, 1], [fw, 1]]), fam = BN('Family Box', 'FAMILY BOX', 2950, [[sh1, 1], [lo, 1], [so, 1], [pj, 2]]);
+  const areas = ['Gulshan-e-Iqbal', 'DHA', 'North Nazimabad', 'Clifton', 'PECHS', 'Malir'];
+  const people = [['Ayesha', '03001234567'], ['Bilal', '03211234567'], ['Sana', '03331234567'], ['Hamza', '03451234567'], ['Fatima', '03121234567'], ['Usman', '03091234567'], ['Mehwish', '03151234567']];
+  const td = todayLocal();
+  const spec = [
+    [-12, 0, 'b', glow, 1, 'Paid'], [-11, 1, 'b', men, 1, 'Paid'], [-10, 2, 'b', fam, 1, 'Paid'], [-10, 3, 'p', de, 2, 'Refused/Failed'],
+    [-9, 4, 'b', glow, 1, 'Paid'], [-8, 0, 'p', lo, 1, 'Paid'], [-7, 5, 'b', men, 1, 'Paid'], [-6, 6, 'b', glow, 2, 'Paid'],
+    [-5, 2, 'b', glow, 1, 'Paid'], [-4, 1, 'p', sh1, 1, 'Cancelled'], [-3, 3, 'b', fam, 1, 'Paid'], [-2, 4, 'b', men, 1, 'Delivered'],
+    [-1, 5, 'b', glow, 1, 'Delivered'], [-1, 6, 'p', fw, 2, 'Out for delivery'], [0, 0, 'b', fam, 1, 'Confirmed'], [0, 2, 'b', men, 1, 'New']
+  ];
+  spec.forEach(([off, pi, t, ref, qty, status], i) => {
+    const date = addDays(td, off);
+    const items = [{ type: t === 'b' ? 'bundle' : 'product', refId: ref.id, name: t === 'b' ? ref.name : prodLabel(ref), qty, unitPrice: ref.price, comps: lineComps(sh, t === 'b' ? 'bundle' : 'product', ref.id) }];
+    const itemsTotal = qty * ref.price;
+    const o = { id: uid(), no: st.nextOrderNo++, date, customer: people[pi][0], phone: people[pi][1], area: areas[(pi + i) % areas.length], code: t === 'b' ? ref.code : '', items, deliveryFee: autoFee(st, itemsTotal), feeAuto: true, status: 'New', dates: { New: date }, costs: { delivery: 250, packaging: 40, messaging: 50 }, note: '' };
+    sh.orders.push(o);
+    const flow = ['Confirmed', 'Out for delivery', 'Delivered', 'Paid'];
+    if (status === 'Refused/Failed') { applyStatus(b, o, 'Confirmed', { date }); applyStatus(b, o, 'Out for delivery', { date }); applyStatus(b, o, 'Refused/Failed', { date: addDays(date, 1) }); }
+    else if (status === 'Cancelled') applyStatus(b, o, 'Cancelled', { date });
+    else for (const s of flow) { if (ORDER_STATUSES.indexOf(s) > ORDER_STATUSES.indexOf(status)) break; applyStatus(b, o, s, { date: s === 'Delivered' || s === 'Paid' ? (off < 0 ? addDays(date, 1) : date) : date, account: 'cash' }); }
+  });
+  const due = supplierData(b)[0];
+  if (due) { const amt = Math.round(due.cost * 0.6); const s = { id: uid(), supplier: due.name, date: addDays(td, -5), amount: amt, account: 'cash', note: 'Weekly settlement' }; const t = addTxn(b, { date: s.date, desc: `SUPPLIER PAYMENT: ${due.name} — Weekly settlement`, amount: -amt, account: 'cash', category: 'Inventory / Stock', catManual: true }); t.settlementId = s.id; s.txnId = t.id; sh.settlements.push(s); }
+}
+
 /* ---------------- wire up ---------------- */
 function init() {
   DB = loadDB();
@@ -1750,6 +3028,10 @@ function init() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeMenus(); } });
   document.addEventListener('click', e => { document.querySelectorAll('details.menu[open]').forEach(d => { if (!d.contains(e.target)) d.removeAttribute('open'); }); });
   window.addEventListener('storage', e => { if (e.key === CONFIG.storageKey) { DB = loadDB(); renderAll(); } });
+  document.querySelectorAll('#tabBar button').forEach(btn => { btn.onclick = () => showTab(btn.dataset.tab); });
+  $('ordSearch').oninput = e => { UI.ordSearch = e.target.value; UI.ordLimit = 50; renderOrders(); };
+  $('prodSearch').oninput = e => { UI.prodSearch = e.target.value; renderProducts(); };
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch (e) { /* ignore */ }
   renderAll();
 }
 init();
